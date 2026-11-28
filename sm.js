@@ -14,6 +14,28 @@
   var day = function (ts) { var d = new Date(ts); return d.getFullYear() + "." + (d.getMonth() + 1) + "." + d.getDate(); };
   var digits = function (v) { return String(v || "").replace(/\D/g, ""); };
   function say(box, d, ok) { box.className = "sm-msg " + (d.ok ? "ok" : "err"); box.textContent = d.ok ? (ok || "") : (ERR[d.error] || "다시 시도해 주세요."); }
+  /* 인라인 오류: 틀린 칸 바로 아래에 이유를 적고 빨간 테두리·초점 — 맨 아래 한 줄만 보고 어디가 틀렸는지 찾지 않게 */
+  function fieldErr(inp, text) {
+    var wrap = inp.closest(".sm-f, .sm-agree") || inp.parentNode, p = wrap.querySelector(".field-err");
+    if (!p) { p = el("p", "field-err"); p.id = "fe-" + (inp.name || "x"); wrap.appendChild(p); }
+    p.textContent = text; inp.setAttribute("aria-invalid", "true"); inp.setAttribute("aria-describedby", p.id);
+    inp.focus();
+    var clear = function () { inp.removeAttribute("aria-invalid"); inp.removeAttribute("aria-describedby"); if (p.parentNode) p.remove(); inp.removeEventListener("input", clear); inp.removeEventListener("change", clear); };
+    inp.addEventListener("input", clear); inp.addEventListener("change", clear);
+  }
+  /* 버튼 로딩: 누른 뒤 응답까지 '하는 중' 글자 + 다시 못 누르게 */
+  function busy(b, on, text) {
+    if (on) { b.setAttribute("data-label", b.textContent); b.textContent = text; b.disabled = true; b.setAttribute("aria-busy", "true"); }
+    else { b.textContent = b.getAttribute("data-label") || b.textContent; b.disabled = false; b.removeAttribute("aria-busy"); }
+  }
+  /* 오류 화면: 무엇이 안 됐는지 + 다시 시도 */
+  function failBox(target, text, retry) {
+    target.textContent = "";
+    var bx = el("div", "state-box"), bt = el("button", "btn btn-secondary", "다시 시도");
+    bx.setAttribute("role", "alert");
+    bx.appendChild(el("b", "state-title", "잠시 문제가 생겼어요")); bx.appendChild(el("p", "state-desc", text));
+    bt.type = "button"; bt.onclick = retry; bx.appendChild(bt); target.appendChild(bx);
+  }
   function mine() { try { return JSON.parse(localStorage.getItem("sm_mine") || "[]"); } catch (e) { return []; } }
   function card(r, label, opt) {                                 /* 민원·청원 한 건 */
     opt = opt || {};
@@ -69,22 +91,25 @@
     $("smGo").onclick = function () { form.hidden = false; this.hidden = true; $("smDone").hidden = true; form.title.focus(); };
     form.body.oninput = function () { $("smCnt").textContent = this.value.length + " / 2000"; };
     $("smOtp").onclick = function () {
-      var b = this; b.disabled = true;
+      var b = this;
+      if (digits(form.phone.value).length < 10) { fieldErr(form.phone, "휴대폰 번호 10~11자리를 넣어 주세요."); return; }
+      busy(b, true, "보내는 중…");
       api("/sm/otp", { phone: digits(form.phone.value) }).then(function (d) {
-        b.disabled = false; say(msg, d, "문자로 6자리를 보냈습니다. 10분 안에 넣어 주세요.");
+        busy(b, false); say(msg, d, "문자로 6자리를 보냈습니다. 10분 안에 넣어 주세요.");
         if (d.ok) { form.code.hidden = false; b.textContent = "다시 받기"; if (d.dev) form.code.value = d.dev; form.code.focus(); }
       });
     };
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var f = form, pub = f.querySelector("input[name=pub]:checked").value === "1", cat = f.querySelector("input[name=cat]:checked").value;
-      var bad = f.title.value.trim().length < 4 ? "제목을 4자 이상 적어 주세요." : f.body.value.trim().length < 10 ? "내용을 10자 이상 적어 주세요."
-        : !f.code.value ? "휴대폰 인증번호를 받아 넣어 주세요." : !f.agree.checked ? "개인정보 수집·이용에 동의해 주세요." : "";
-      if (bad) { msg.className = "sm-msg err"; msg.textContent = bad; return; }
-      var b = f.querySelector(".sm-submit"); b.disabled = true;
+      var bad = f.title.value.trim().length < 4 ? [f.title, "제목을 4자 이상 적어 주세요."] : f.body.value.trim().length < 10 ? [f.body, "내용을 10자 이상 적어 주세요."]
+        : !f.code.value ? [f.code.hidden ? f.phone : f.code, "휴대폰 인증번호를 받아 넣어 주세요."] : !f.agree.checked ? [f.agree, "개인정보 수집·이용에 동의해 주세요."] : null;
+      if (bad) { msg.className = "sm-msg err"; msg.textContent = "빨간 칸을 확인해 주세요."; fieldErr(bad[0], bad[1]); return; }
+      msg.textContent = "";
+      var b = f.querySelector(".sm-submit"); busy(b, true, "접수하는 중…");
       api("/sm/post", { t: T, cat: cat, title: f.title.value, body: f.body.value, nick: f.nick.value, pub: pub, phone: digits(f.phone.value), code: digits(f.code.value), agree: true })
         .then(function (d) {
-          b.disabled = false;
+          busy(b, false);
           if (!d.ok) { say(msg, d); return; }
           try { var m = mine(); m.unshift({ k: d.k, title: f.title.value.slice(0, 40), to: LABEL, at: Date.now() }); localStorage.setItem("sm_mine", JSON.stringify(m.slice(0, 30))); } catch (x) {}
           form.hidden = true; form.reset(); f.code.hidden = true; $("smGo").hidden = false; msg.textContent = "";
@@ -133,8 +158,8 @@
         go();
       });
     });
-    api("/sm/recent").then(function (d) {
-      if (!d.ok) return;
+    var recent = function () { api("/sm/recent").then(function (d) {
+      if (!d.ok) { failBox($("smRecent"), "최근 청원을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.", recent); return; }
       $("smAllN").textContent = Number(d.n).toLocaleString("ko-KR"); $("smAllDone").textContent = Number(d.done).toLocaleString("ko-KR");
       var b = $("smRecent"); b.textContent = "";
       if (!d.rows.length) b.appendChild(el("p", "sm-empty", "아직 올라온 공개 청원이 없어요. 위에서 의원·단체장을 찾아 첫 번째로 남겨 주세요."));
@@ -143,6 +168,7 @@
         var t = el("div", "sm-top"); t.appendChild(el("span", "sm-cat", r.cat)); t.appendChild(el("span", "sm-st " + st[1], st[0])); a.appendChild(t);
         a.appendChild(el("b", "", r.title)); a.appendChild(el("small", "", r.label + " · 🤝 " + r.likes + " · " + day(r.at))); b.appendChild(a);
       });
-    });
+    }); };
+    recent();
   }
 })();
