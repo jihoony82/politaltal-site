@@ -4465,3 +4465,93 @@ details > summary { min-height: var(--tap); padding-top: 12px; padding-bottom: 1
 
 /* ── 10. 대비 보정 — 연회색(#94a3b8, 2.6:1) 글자를 보조 글자색으로 ── */
 .hr-d, .yt-chat-empty { color: var(--color-text-soft); }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   움직임 층 (11-29) — UI 미니 사전 '움직임' 9개 + 대표 시각물 기본 스타일(아래서 부드럽게 떠오르기 0.3~0.5초 감속).
+   규칙: transform·opacity 만 움직인다(자리 밀림 0). 무한 반복 장식·번쩍임·과한 튕김 없음. 내용은 처음부터 보인다.
+   '움직임 줄이기' 설정이면 맨 아래 묶음이 전부 끈다. 숨김(.mo-wait)은 motion.js 가 html.mo 를 붙였을 때만 효력이 있다.
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root {
+  --ease-out: cubic-bezier(.2, .8, .2, 1);     /* 이즈 아웃: 들어오는 것 — 빠르게 와서 살살 멈춤 */
+  --ease-in: cubic-bezier(.4, 0, 1, 1);        /* 이즈 인: 나가는 것 — 천천히 출발해 빠르게 사라짐 */
+  --ease-spring: cubic-bezier(.34, 1.3, .64, 1); /* 스프링: 2~3% 만 살짝 넘었다 돌아옴(보상 순간에만) */
+  --dur-1: .15s; --dur-2: .3s; --dur-3: .45s;
+}
+/* 하단 탭 표시 막대: 실제 요소로 바꿈(공유 요소 전환에 쓰려고). 모양은 예전 막대와 같다 */
+.bottom-nav a.active::before { content: none; }
+.bn-bar { display: none; }
+.bottom-nav a.active .bn-bar { display: block; position: absolute; top: -8px; left: 50%; width: 40px; margin-left: -20px; height: 3px;
+  border-radius: 0 0 3px 3px; background: var(--color-accent); }
+/* 맨 위로 버튼(motion.js 가 만든다 — 움직임 줄이기면 만들지 않음) */
+.to-top { position: fixed; right: 16px; bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 90; min-height: var(--tap); padding: 0 16px;
+  border: 1.5px solid #cbd5e1; border-radius: 999px; background: rgba(255,255,255,.97); color: var(--color-primary); box-shadow: var(--shadow-md);
+  font: 800 14px/1 inherit; cursor: pointer; opacity: 0; visibility: hidden; transform: translateY(12px); }
+.to-top.on { opacity: 1; visibility: visible; transform: none; }
+body:has(.write-btn-floating) .to-top { bottom: calc(148px + env(safe-area-inset-bottom)); }
+html.sheet-open .to-top { display: none; }
+/* 순차 등장 숨김: motion.js 가 html.mo 를 붙였을 때만. 움직임 줄이기면 숨기지 않는다 */
+html.mo .mo-wait { opacity: 0; transform: translateY(16px); }
+@media (prefers-reduced-motion: reduce) { html.mo .mo-wait { opacity: 1; transform: none; } }
+.sk { animation-duration: 1.6s; }   /* 스켈레톤 흐름은 더 느리고 은은하게(불러오는 동안만 있음, 움직임 줄이기면 이미 꺼짐) */
+
+/* ── 여기부터는 '움직임 줄이기'가 아닐 때만 ── */
+@media (prefers-reduced-motion: no-preference) {
+  /* 순차 등장: 아래 카드가 화면에 들어올 때 한 번만 떠오름 */
+  html.mo .mo-in { transition: opacity var(--dur-3) var(--ease-out) var(--mo-d, 0ms), transform var(--dur-3) var(--ease-out) var(--mo-d, 0ms); }
+
+  /* 눌림 반응: 누르는 동안 살짝 작아짐(0.15초) */
+  .btn, .sm-go, .sm-submit, .cost-cta-btn, .header-login, .header-donate, .war-chip, .member-row, .sm-pick, .sm-rrow, .ext-link-card, .bill-chip,
+  .hub-more, .fold-more, .home-app a, .war-acts a, .fb-donate-btn, .mini-cta-btn, .donate-banner > a, .pg-opt, .pg-btn, .pg-links a, .to-top,
+  .next-card, .pv-fav, .sm-like, .live-tab { transition: transform var(--dur-1) var(--ease-out); }
+  .btn:active, .sm-go:active, .sm-submit:active, .cost-cta-btn:active, .header-login:active, .header-donate:active, .war-chip:active, .sm-pick:active,
+  .sm-rrow:active, .ext-link-card:active, .bill-chip:active, .hub-more:active, .fold-more:active, .home-app a:active, .war-acts a:active,
+  .fb-donate-btn:active, .mini-cta-btn:active, .donate-banner > a:active, .pg-opt:not(:disabled):active, .pg-btn:active, .pg-links a:active, .to-top:active,
+  .next-card:active, .pv-fav:active, .sm-like:active, .live-tab:active { transform: scale(.97); }
+  .member-row:active { transform: scale(.985); }
+  .sm-cats span { transition: background-color var(--dur-1), color var(--dur-1), border-color var(--dur-1); }
+
+  /* 하단 탭 표시 막대(슬라이드 + 공유 요소 전환): 페이지를 옮기면 지원 브라우저에서 옛 칸 → 새 칸으로 미끄러진다 */
+  .bottom-nav a.active .bn-bar { view-transition-name: bn-bar; }
+  .bottom-nav { view-transition-name: bottom-nav; }
+  .pv-head .profile-avatar-img { view-transition-name: mp; }   /* 의원 목록 사진 → 의원 페이지 사진으로 이어짐 */
+  .pv-nav a { transition: background-color var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out); }
+
+  /* 페이지 전환(페이드): 같은 사이트 안에서 옮길 때 은은하게 — 지원 안 하는 브라우저는 그냥 바로 바뀐다 */
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: vtOut .16s var(--ease-in) both; }
+  ::view-transition-new(root) { animation: vtIn .26s var(--ease-out) both; }
+  ::view-transition-group(bn-bar), ::view-transition-group(mp) { animation-duration: .35s; animation-timing-function: var(--ease-out); }
+  @keyframes vtOut { to { opacity: 0; } }
+  @keyframes vtIn { from { opacity: 0; transform: translateY(8px); } }
+
+  /* 확대 전환: 박스 허브 카드 → 누른 자리에서 커지며 열림, 닫을 땐 살짝 작아지며 사라짐 */
+  .hub-js .hub-sheet.open { animation: hubZoom .32s var(--ease-out); transform-origin: var(--hub-ox, 50%) var(--hub-oy, 35%); }
+  .hub-js .hub-sheet.open.closing { animation: hubOut .2s var(--ease-in) forwards; }
+  @keyframes hubZoom { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
+  @keyframes hubOut { to { opacity: 0; transform: scale(.96); } }
+
+  /* 아코디언(자주 묻는 것): 펼칠 때 높이가 부드럽게 — 지원 브라우저만, 나머지는 원래처럼 바로 펼침 */
+  @supports selector(::details-content) {
+    :root { interpolate-size: allow-keywords; }
+    details::details-content { block-size: 0; overflow: clip; transition: block-size var(--dur-2) var(--ease-out), content-visibility var(--dur-2) allow-discrete; }
+    details[open]::details-content { block-size: auto; }
+  }
+
+  /* 토스트: 아래서 올라오기(감속) / 나갈 땐 빠르게 */
+  .war-toast { transition: opacity .2s var(--ease-in), transform .2s var(--ease-in); }
+  .war-toast.on { transition: opacity var(--dur-2) var(--ease-out), transform .35s var(--ease-out); }
+
+  /* 맨 위로 버튼: 아래서 떠오름(감속), 숨을 땐 빠르게 */
+  .to-top { transition: opacity .2s var(--ease-in), transform .2s var(--ease-in), visibility 0s linear .2s; }
+  .to-top.on { transition: opacity var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-out), visibility 0s; }
+
+  /* 바운스(보상): 접수 완료·정답 — 살짝 커졌다 제자리(2~4%), 한 번만 */
+  .sm-done:not([hidden]) { animation: moPop .4s var(--ease-spring); }
+  .pg-opt.ok { animation: moPop .4s var(--ease-spring); }
+  .pg-opt.no { animation: moNo .32s var(--ease-out); }       /* 오답: 좌우로 가볍게 한 번 */
+  .pg-fb:not(:empty), .pg-result:not([hidden]) { animation: moUp var(--dur-2) var(--ease-out); }
+  .pv-fav.active .heart { display: inline-block; animation: moPop .35s var(--ease-spring); }
+  @keyframes moPop { 0% { transform: scale(.96); } 60% { transform: scale(1.04); } 100% { transform: none; } }
+  @keyframes moNo { 25% { transform: translateX(-5px); } 60% { transform: translateX(4px); } 100% { transform: none; } }
+  @keyframes moUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+}
