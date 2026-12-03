@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T01:54:50",
+  "generated_at": "2026-12-03T12:09:35",
   "processed": [
     {
       "kind": "processed",
@@ -1171,11 +1171,657 @@
   "proposed": [
     {
       "kind": "proposed",
+      "bill_id": "PRC_4FFFA42527E34873AF2FC8A794EC27",
+      "bill_no": "2223514",
+      "bill_name": "기후테크 육성 및 생태계 조성에 관한 특별법안",
+      "propose_dt": "2026-12-02",
+      "committee": "",
+      "proposer": {
+        "mona_cd": "EMH4976E",
+        "name": "박지혜",
+        "party": "더불어민주당",
+        "district": "경기 의정부시갑",
+        "url": "/politician/EMH4976E.html",
+        "color": "#0a4ea2",
+        "text": "박지혜의원 등 10인"
+      },
+      "bill_url": "/bills/2223514.html",
+      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_4FFFA42527E34873AF2FC8A794EC27&ageFrom=22&ageTo=22"
+    },
+    {
+      "kind": "proposed",
+      "bill_id": "PRC_8B4BD5332B124E95A9D0D939F7D2F8",
+      "bill_no": "2223512",
+      "bill_name": "수소경제 육성 및 수소 안전관리에 관한 법률 일부개정법률안",
+      "propose_dt": "2026-12-02",
+      "committee": "",
+      "proposer": {
+        "mona_cd": "ZRF3039U",
+        "name": "윤재옥",
+        "party": "국민의힘",
+        "district": "대구 달서구을",
+        "url": "/politician/ZRF3039U.html",
+        "color": "#e2231a",
+        "text": "윤재옥의원 등 10인"
+      },
+      "bill_url": "/bills/2223512.html",
+      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_8B4BD5332B124E95A9D0D939F7D2F8&ageFrom=22&ageTo=22"
+    },
+    {
+      "kind": "proposed",
+      "bill_id": "PRC_63A056C061B94C0B91A281668F278F",
+      "bill_no": "2223511",
+      "bill_name": "산업안전보건법 일부개정법률안",
+      "propose_dt": "2026-12-02",
+      "committee": "",
+      "proposer": {
+        "mona_cd": "2S73768V",
+        "name": "이훈기",
+        "party": "더불어민주당",
+        "district": "인천 남동구을",
+        "url": "/politician/2S73768V.html",
+        "color": "#0a4ea2",
+        "text": "이훈기의원 등 10인"
+      },
+      "bill_url": "/bills/2223511.html",
+      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_63A056C061B94C0B91A281668F278F&ageFrom=22&ageTo=22"
+    },
+    {
+      "kind": "proposed",
+      "bill_id": "PRC_FEA1D039E99845859EFD20617E2101",
+      "bill_no": "2223510",
+      "bill_name": "청소년 보호법 일부개정법률안",
+      "propose_dt": "2026-12-02",
+      "committee": "",
+      "proposer": {
+        "mona_cd": "WI719547",
+        "name": "이주영",
+        "party": "개혁신당",
+        "district": "비례대표",
+        "url": "/politician/WI719547.html",
+        "color": "#ff7920",
+        "text": "이주영의원 등 10인"
+      },
+      "bill_url": "/bills/2223510.html",
+      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_FEA1D039E99845859EFD20617E2101&ageFrom=22&ageTo=22"
+    },
+    {
+      "kind": "proposed",
+      "bill_id": "PRC_EDFE29326586425B946145DC9A6ADC",
+      "bill_no": "2223509",
+      "bill_name": "법학전문대학원 설치·운영에 관한 법률 일부개정법률안",
+      "propose_dt": "2026-12-02",
+      "committee": "",
+      "proposer": {
+        "mona_cd": "MIS62075",
+        "name": "김동아",
+        "party": "더불어민주당",
+        "district": "서울 서대문구갑",
+        "url": "/politician/MIS62075.html",
+        "color": "#0a4ea2",
+        "text": "김동아의원 등 12인"
+      },
+      "bill_url": "/bills/2223509.html",
+      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_EDFE29326586425B946145DC9A6ADC&ageFrom=22&ageTo=22"
+    },
+    {
+      "kind": "proposed",
+      "bill_id": "PRC_693D1D914EB54E62B1A4BBDA0532C9",
+      "bill_no": "2223508",
+      "bill_name": "유료도로법 일부개정법률안",
+      "propose_dt": "2026-12-02",
+      "committee": "",
+      "proposer": {
+        "mona_cd": "6I88973D",
+        "name": "부승찬",
+        "party": "더불어민주당",
+        "district": "경기 용인시병",
+        "url": "/politician/6I88973D.html",
+        "color": "#0a4ea2",
+        "text": "부승찬의원 등 13인"
+      },
+      "bill_url": "/bills/2223508.html",
+      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_693D1D914EB54E62B1A4BBDA0532C9&ageFrom=22&ageTo=22"
+    },
+    {
+      "kind": "proposed",
+      "bill_id": "PRC_318D11F6E8954343A34281DC6C6462",
+      "bill_no": "2223507",
+      "bill_name": "형사소송법 일부개정법률안",
+      "propose_dt": "2026-12-02",
+      "committee": "",
+      "proposer": {
+        "mona_cd": "2KM3589W",
+        "name": "손솔",
+        "party": "진보당",
+        "district": "비례대표",
+        "url": "/politician/2KM3589W.html",
+        "color": "#d6001c",
+        "text": "손솔의원 등 11인"
+      },
+      "bill_url": "/bills/2223507.html",
+      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_318D11F6E8954343A34281DC6C6462&ageFrom=22&ageTo=22"
+    },
+    {
+      "kind": "proposed",
+      "bill_id": "PRC_C1DA4320B0934AF696E06AD8529C29",
+      "bill_no": "2223506",
+      "bill_name": "청소년활동 진흥법 일부개정법률안",
+      "propose_dt": "2026-12-02",
+      "committee": "",
+      "proposer": {
+        "mona_cd": "95J3282H",
+        "name": "이광희",
+        "party": "더불어민주당",
+        "district": "충북 청주시서원구",
+        "url": "/politician/95J3282H.html",
+        "color": "#0a4ea2",
+        "text": "이광희의원 등 11인"
+      },
+      "bill_url": "/bills/2223506.html",
+      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_C1DA4320B0934AF696E06AD8529C29&ageFrom=22&ageTo=22"
+    },
+    {
+      "kind": "proposed",
+      "bill_id": "PRC_3ACE35D2E94E48B8BBF4BC7F0EEE39",
+      "bill_no": "2223505",
+      "bill_name": "소득세법 일부개정법률안",
+      "propose_dt": "2026-12-02",
+      "committee": "",
+      "proposer": {
+        "mona_cd": "SLW27496",
+        "name": "나경원",
+        "party": "국민의힘",
+        "district": "서울 동작구을",
+        "url": "/politician/SLW27496.html",
+        "color": "#e2231a",
+        "text": "나경원의원 등 19인"
+      },
+      "bill_url": "/bills/2223505.html",
+      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_3ACE35D2E94E48B8BBF4BC7F0EEE39&ageFrom=22&ageTo=22"
+    },
+    {
+      "kind": "proposed",
+      "bill_id": "PRC_I2G5F0G6N0O5M1N7L2M6K4G3G0F7F9",
+      "bill_no": "2223504",
+      "bill_name": "국가재정법 일부개정법률안",
+      "propose_dt": "2026-12-02",
+      "committee": "",
+      "proposer": {
+        "mona_cd": "8SV6917G",
+        "name": "주호영",
+        "party": "국민의힘",
+        "district": "대구 수성구갑",
+        "url": "/politician/8SV6917G.html",
+        "color": "#e2231a",
+        "text": "주호영의원 등 10인"
+      },
+      "bill_url": "/bills/2223504.html",
+      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_I2G5F0G6N0O5M1N7L2M6K4G3G0F7F9&ageFrom=22&ageTo=22"
+    },
+    {
+      "kind": "proposed",
+      "bill_id": "PRC_C20802C5961048CB96754CCE759776",
+      "bill_no": "2223503",
+      "bill_name": "아동·청소년의 성보호에 관한 법률 일부개정법률안",
+      "propose_dt": "2026-12-02",
+      "committee": "",
+      "proposer": {
+        "mona_cd": "95J3282H",
+        "name": "이광희",
+        "party": "더불어민주당",
+        "district": "충북 청주시서원구",
+        "url": "/politician/95J3282H.html",
+        "color": "#0a4ea2",
+        "text": "이광희의원 등 13인"
+      },
+      "bill_url": "/bills/2223503.html",
+      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_C20802C5961048CB96754CCE759776&ageFrom=22&ageTo=22"
+    },
+    {
+      "kind": "proposed",
+      "bill_id": "PRC_34CF8F717CEF4B899A470FF84F7879",
+      "bill_no": "2223502",
+      "bill_name": "건강가정기본법 일부개정법률안",
+      "propose_dt": "2026-12-02",
+      "committee": "",
+      "proposer": {
+        "mona_cd": "95J3282H",
+        "name": "이광희",
+        "party": "더불어민주당",
+        "district": "충북 청주시서원구",
+        "url": "/politician/95J3282H.html",
+        "color": "#0a4ea2",
+        "text": "이광희의원 등 11인"
+      },
+      "bill_url": "/bills/2223502.html",
+      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_34CF8F717CEF4B899A470FF84F7879&ageFrom=22&ageTo=22"
+    },
+    {
+      "kind": "proposed",
+      "bill_id": "PRC_77FB57BF6FAD4E22B3386953A280FB",
+      "bill_no": "2223501",
+      "bill_name": "초·중등교육법 일부개정법률안",
+      "propose_dt": "2026-12-02",
+      "committee": "",
+      "proposer": {
+        "mona_cd": "MDC3257K",
+        "name": "백승아",
+        "party": "더불어민주당",
+        "district": "비례대표",
+        "url": "/politician/MDC3257K.html",
+        "color": "#0a4ea2",
+        "text": "백승아의원 등 10인"
+      },
+      "bill_url": "/bills/2223501.html",
+      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_77FB57BF6FAD4E22B3386953A280FB&ageFrom=22&ageTo=22"
+    },
+    {
+      "kind": "proposed",
+      "bill_id": "PRC_C2C5B0B6J0K5I1I7H2F7G4O1O6M5N2",
+      "bill_no": "2223500",
+      "bill_name": "신용보증기금법 일부개정법률안",
+      "propose_dt": "2026-12-02",
+      "committee": "",
+      "proposer": {
+        "mona_cd": "8SV6917G",
+        "name": "주호영",
+        "party": "국민의힘",
+        "district": "대구 수성구갑",
+        "url": "/politician/8SV6917G.html",
+        "color": "#e2231a",
+        "text": "주호영의원 등 10인"
+      },
+      "bill_url": "/bills/2223500.html",
+      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_C2C5B0B6J0K5I1I7H2F7G4O1O6M5N2&ageFrom=22&ageTo=22"
+    },
+    {
+      "kind": "proposed",
+      "bill_id": "PRC_813223B71C31413FBFD9453FD7C3DC",
+      "bill_no": "2223499",
+      "bill_name": "아이돌봄 지원법 일부개정법률안",
+      "propose_dt": "2026-12-02",
+      "committee": "",
+      "proposer": {
+        "mona_cd": "GJ56729D",
+        "name": "복기왕",
+        "party": "더불어민주당",
+        "district": "충남 아산시갑",
+        "url": "/politician/GJ56729D.html",
+        "color": "#0a4ea2",
+        "text": "복기왕의원 등 11인"
+      },
+      "bill_url": "/bills/2223499.html",
+      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_813223B71C31413FBFD9453FD7C3DC&ageFrom=22&ageTo=22"
+    },
+    {
+      "kind": "proposed",
+      "bill_id": "PRC_73EE024AE89A48A79540586DCC717E",
+      "bill_no": "2223498",
+      "bill_name": "병역법 일부개정법률안",
+      "propose_dt": "2026-12-02",
+      "committee": "",
+      "proposer": {
+        "mona_cd": "A494529E",
+        "name": "천준호",
+        "party": "더불어민주당",
+        "district": "서울 강북구갑",
+        "url": "/politician/A494529E.html",
+        "color": "#0a4ea2",
+        "text": "천준호의원 등 10인"
+      },
+      "bill_url": "/bills/2223498.html",
+      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_73EE024AE89A48A79540586DCC717E&ageFrom=22&ageTo=22"
+    },
+    {
+      "kind": "proposed",
+      "bill_id": "PRC_6220EF50B1014EEB81F7BE19F067B2",
+      "bill_no": "2223497",
+      "bill_name": "약사법 일부개정법률안",
+      "propose_dt": "2026-12-02",
+      "committee": "",
+      "proposer": {
+        "mona_cd": "OSV9142K",
+        "name": "이만희",
+        "party": "국민의힘",
+        "district": "경북 영천시청도군",
+        "url": "/politician/OSV9142K.html",
+        "color": "#e2231a",
+        "text": "이만희의원 등 11인"
+      },
+      "bill_url": "/bills/2223497.html",
+      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_6220EF50B1014EEB81F7BE19F067B2&ageFrom=22&ageTo=22"
+    },
+    {
+      "kind": "proposed",
+      "bill_id": "PRC_7AFB5425E2B64D8DA7F5C0AE732B9E",
+      "bill_no": "2223496",
+      "bill_name": "아동·청소년의 성보호에 관한 법률 일부개정법률안",
+      "propose_dt": "2026-12-02",
+      "committee": "",
+      "proposer": {
+        "mona_cd": "2KM3589W",
+        "name": "손솔",
+        "party": "진보당",
+        "district": "비례대표",
+        "url": "/politician/2KM3589W.html",
+        "color": "#d6001c",
+        "text": "손솔의원 등 11인"
+      },
+      "bill_url": "/bills/2223496.html",
+      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_7AFB5425E2B64D8DA7F5C0AE732B9E&ageFrom=22&ageTo=22"
+    },
+    {
+      "kind": "proposed",
+      "bill_id": "PRC_9A0E962D17C64718BCFC4E52901D85",
+      "bill_no": "2223495",
+      "bill_name": "전기사업법 일부개정법률안",
+      "propose_dt": "2026-12-02",
+      "committee": "",
+      "proposer": {
+        "mona_cd": "7YC6702R",
+        "name": "이건태",
+        "party": "더불어민주당",
+        "district": "경기 부천시병",
+        "url": "/politician/7YC6702R.html",
+        "color": "#0a4ea2",
+        "text": "이건태의원 등 11인"
+      },
+      "bill_url": "/bills/2223495.html",
+      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_9A0E962D17C64718BCFC4E52901D85&ageFrom=22&ageTo=22"
+    },
+    {
+      "kind": "proposed",
+      "bill_id": "PRC_47A67D3886CF4549AE4D738D816D11",
+      "bill_no": "2223494",
+      "bill_name": "상법 일부개정법률안",
+      "propose_dt": "2026-12-02",
+      "committee": "",
+      "proposer": {
+        "mona_cd": "FIC9046Z",
+        "name": "김의겸",
+        "party": "더불어민주당",
+        "district": "전북 군산시김제시부안군갑",
+        "url": "/politician/FIC9046Z.html",
+        "color": "#0a4ea2",
+        "text": "김의겸의원 등 12인"
+      },
+      "bill_url": "/bills/2223494.html",
+      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_47A67D3886CF4549AE4D738D816D11&ageFrom=22&ageTo=22"
+    },
+    {
+      "kind": "proposed",
+      "bill_id": "PRC_A6144D3EC4E74D4E8965C8E2604D32",
+      "bill_no": "2223493",
+      "bill_name": "변호사시험법 일부개정법률안",
+      "propose_dt": "2026-12-02",
+      "committee": "",
+      "proposer": {
+        "mona_cd": "MIS62075",
+        "name": "김동아",
+        "party": "더불어민주당",
+        "district": "서울 서대문구갑",
+        "url": "/politician/MIS62075.html",
+        "color": "#0a4ea2",
+        "text": "김동아의원 등 12인"
+      },
+      "bill_url": "/bills/2223493.html",
+      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_A6144D3EC4E74D4E8965C8E2604D32&ageFrom=22&ageTo=22"
+    },
+    {
+      "kind": "proposed",
+      "bill_id": "PRC_681412024BE14580B91175F7B563AD",
+      "bill_no": "2223492",
+      "bill_name": "위기 임신 및 보호출산 지원과 아동 보호에 관한 특별법 일부개정법률안",
+      "propose_dt": "2026-12-02",
+      "committee": "",
+      "proposer": {
+        "mona_cd": "OSV9142K",
+        "name": "이만희",
+        "party": "국민의힘",
+        "district": "경북 영천시청도군",
+        "url": "/politician/OSV9142K.html",
+        "color": "#e2231a",
+        "text": "이만희의원 등 13인"
+      },
+      "bill_url": "/bills/2223492.html",
+      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_681412024BE14580B91175F7B563AD&ageFrom=22&ageTo=22"
+    },
+    {
+      "kind": "proposed",
+      "bill_id": "PRC_B629566F21434594B493DA0C9460CD",
+      "bill_no": "2223491",
+      "bill_name": "의료법 일부개정법률안",
+      "propose_dt": "2026-12-02",
+      "committee": "",
+      "proposer": {
+        "mona_cd": "OSV9142K",
+        "name": "이만희",
+        "party": "국민의힘",
+        "district": "경북 영천시청도군",
+        "url": "/politician/OSV9142K.html",
+        "color": "#e2231a",
+        "text": "이만희의원 등 12인"
+      },
+      "bill_url": "/bills/2223491.html",
+      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_B629566F21434594B493DA0C9460CD&ageFrom=22&ageTo=22"
+    },
+    {
+      "kind": "proposed",
+      "bill_id": "PRC_2D9ECC462A0E428C9CE76EF7F2B1CD",
+      "bill_no": "2223490",
+      "bill_name": "석탄산업법 일부개정법률안",
+      "propose_dt": "2026-12-02",
+      "committee": "",
+      "proposer": {
+        "mona_cd": "ATB59635",
+        "name": "김승원",
+        "party": "더불어민주당",
+        "district": "경기 수원시갑",
+        "url": "/politician/ATB59635.html",
+        "color": "#0a4ea2",
+        "text": "김승원의원 등 11인"
+      },
+      "bill_url": "/bills/2223490.html",
+      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_2D9ECC462A0E428C9CE76EF7F2B1CD&ageFrom=22&ageTo=22"
+    },
+    {
+      "kind": "proposed",
+      "bill_id": "PRC_E2C6D0B9J2K1I1J0H4I1G3O5P5N7O8",
+      "bill_no": "2223489",
+      "bill_name": "전자문서 및 전자거래 기본법 일부개정법률안",
+      "propose_dt": "2026-12-02",
+      "committee": "",
+      "proposer": {
+        "mona_cd": "LH97552Q",
+        "name": "김도읍",
+        "party": "국민의힘",
+        "district": "부산 강서구",
+        "url": "/politician/LH97552Q.html",
+        "color": "#e2231a",
+        "text": "김도읍의원 등 10인"
+      },
+      "bill_url": "/bills/2223489.html",
+      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_E2C6D0B9J2K1I1J0H4I1G3O5P5N7O8&ageFrom=22&ageTo=22"
+    },
+    {
+      "kind": "proposed",
+      "bill_id": "PRC_F2G6N0M9N2L1L1J0L4G0H4F8D7E8C0",
+      "bill_no": "2223488",
+      "bill_name": "연구실 안전환경 조성에 관한 법률 일부개정법률안",
+      "propose_dt": "2026-12-02",
+      "committee": "",
+      "proposer": {
+        "mona_cd": "LH97552Q",
+        "name": "김도읍",
+        "party": "국민의힘",
+        "district": "부산 강서구",
+        "url": "/politician/LH97552Q.html",
+        "color": "#e2231a",
+        "text": "김도읍의원 등 10인"
+      },
+      "bill_url": "/bills/2223488.html",
+      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_F2G6N0M9N2L1L1J0L4G0H4F8D7E8C0&ageFrom=22&ageTo=22"
+    },
+    {
+      "kind": "proposed",
+      "bill_id": "PRC_49CC24ADA0E04DBBBBC8EA779E0834",
+      "bill_no": "2223487",
+      "bill_name": "지방자치단체를 당사자로 하는 계약에 관한 법률 일부개정법률안",
+      "propose_dt": "2026-12-02",
+      "committee": "",
+      "proposer": {
+        "mona_cd": "80C5885Z",
+        "name": "서왕진",
+        "party": "조국혁신당",
+        "district": "비례대표",
+        "url": "/politician/80C5885Z.html",
+        "color": "#0b8f8a",
+        "text": "서왕진의원 등 10인"
+      },
+      "bill_url": "/bills/2223487.html",
+      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_49CC24ADA0E04DBBBBC8EA779E0834&ageFrom=22&ageTo=22"
+    },
+    {
+      "kind": "proposed",
+      "bill_id": "PRC_C0CDC63954AE4200AACF109D611ED5",
+      "bill_no": "2223486",
+      "bill_name": "국가를 당사자로 하는 계약에 관한 법률 일부개정법률안",
+      "propose_dt": "2026-12-02",
+      "committee": "",
+      "proposer": {
+        "mona_cd": "80C5885Z",
+        "name": "서왕진",
+        "party": "조국혁신당",
+        "district": "비례대표",
+        "url": "/politician/80C5885Z.html",
+        "color": "#0b8f8a",
+        "text": "서왕진의원 등 10인"
+      },
+      "bill_url": "/bills/2223486.html",
+      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_C0CDC63954AE4200AACF109D611ED5&ageFrom=22&ageTo=22"
+    },
+    {
+      "kind": "proposed",
+      "bill_id": "PRC_AAE78AD243304EDF908E46D5806A85",
+      "bill_no": "2223485",
+      "bill_name": "파견근로자 보호 등에 관한 법률 일부개정법률안",
+      "propose_dt": "2026-12-02",
+      "committee": "",
+      "proposer": {
+        "mona_cd": "80C5885Z",
+        "name": "서왕진",
+        "party": "조국혁신당",
+        "district": "비례대표",
+        "url": "/politician/80C5885Z.html",
+        "color": "#0b8f8a",
+        "text": "서왕진의원 등 10인"
+      },
+      "bill_url": "/bills/2223485.html",
+      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_AAE78AD243304EDF908E46D5806A85&ageFrom=22&ageTo=22"
+    },
+    {
+      "kind": "proposed",
+      "bill_id": "PRC_D29531D815DD480D8F320EEDC50956",
+      "bill_no": "2223484",
+      "bill_name": "국토의 계획 및 이용에 관한 법률 일부개정법률안",
+      "propose_dt": "2026-12-02",
+      "committee": "",
+      "proposer": {
+        "mona_cd": "57B28032",
+        "name": "김재섭",
+        "party": "국민의힘",
+        "district": "서울 도봉구갑",
+        "url": "/politician/57B28032.html",
+        "color": "#e2231a",
+        "text": "김재섭의원 등 11인"
+      },
+      "bill_url": "/bills/2223484.html",
+      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_D29531D815DD480D8F320EEDC50956&ageFrom=22&ageTo=22"
+    },
+    {
+      "kind": "proposed",
+      "bill_id": "PRC_E024AE2DE0114E31941BD5FB6372D8",
+      "bill_no": "2223483",
+      "bill_name": "특정 금융거래정보의 보고 및 이용 등에 관한 법률 일부개정법률안",
+      "propose_dt": "2026-12-02",
+      "committee": "",
+      "proposer": {
+        "mona_cd": "ROS6754L",
+        "name": "이달희",
+        "party": "국민의힘",
+        "district": "비례대표",
+        "url": "/politician/ROS6754L.html",
+        "color": "#e2231a",
+        "text": "이달희의원 등 10인"
+      },
+      "bill_url": "/bills/2223483.html",
+      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_E024AE2DE0114E31941BD5FB6372D8&ageFrom=22&ageTo=22"
+    },
+    {
+      "kind": "proposed",
+      "bill_id": "PRC_601B978AB1824539BBDCD4AC2051AC",
+      "bill_no": "2223482",
+      "bill_name": "병역법 일부개정법률안",
+      "propose_dt": "2026-12-02",
+      "committee": "",
+      "proposer": {
+        "mona_cd": "GF286398",
+        "name": "김병주",
+        "party": "더불어민주당",
+        "district": "경기 남양주시을",
+        "url": "/politician/GF286398.html",
+        "color": "#0a4ea2",
+        "text": "김병주의원 등 13인"
+      },
+      "bill_url": "/bills/2223482.html",
+      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_601B978AB1824539BBDCD4AC2051AC&ageFrom=22&ageTo=22"
+    },
+    {
+      "kind": "proposed",
+      "bill_id": "PRC_7016FD9AC0314E66875DB24CC1C8BF",
+      "bill_no": "2223481",
+      "bill_name": "채무자 회생 및 파산에 관한 법률 일부개정법률안",
+      "propose_dt": "2026-12-02",
+      "committee": "",
+      "proposer": {
+        "mona_cd": "FIC9046Z",
+        "name": "김의겸",
+        "party": "더불어민주당",
+        "district": "전북 군산시김제시부안군갑",
+        "url": "/politician/FIC9046Z.html",
+        "color": "#0a4ea2",
+        "text": "김의겸의원 등 11인"
+      },
+      "bill_url": "/bills/2223481.html",
+      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_7016FD9AC0314E66875DB24CC1C8BF&ageFrom=22&ageTo=22"
+    },
+    {
+      "kind": "proposed",
+      "bill_id": "PRC_DFB80E9D0691494589B76A0F967894",
+      "bill_no": "2223480",
+      "bill_name": "형사소송법 일부개정법률안",
+      "propose_dt": "2026-12-02",
+      "committee": "",
+      "proposer": {
+        "mona_cd": "LG63087O",
+        "name": "권영세",
+        "party": "국민의힘",
+        "district": "서울 용산구",
+        "url": "/politician/LG63087O.html",
+        "color": "#e2231a",
+        "text": "권영세의원 등 10인"
+      },
+      "bill_url": "/bills/2223480.html",
+      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_DFB80E9D0691494589B76A0F967894&ageFrom=22&ageTo=22"
+    },
+    {
+      "kind": "proposed",
       "bill_id": "PRC_B4B688C06D0E4B69899FDD848DD755",
       "bill_no": "2223479",
       "bill_name": "형사소송법 일부개정법률안",
       "propose_dt": "2026-12-01",
-      "committee": "",
+      "committee": "법제사법위원회",
       "proposer": {
         "mona_cd": "YOG1280B",
         "name": "안철수",
@@ -1194,7 +1840,7 @@
       "bill_no": "2223478",
       "bill_name": "도로법 일부개정법률안",
       "propose_dt": "2026-12-01",
-      "committee": "",
+      "committee": "국토교통위원회",
       "proposer": {
         "mona_cd": "MU69217P",
         "name": "유상범",
@@ -1213,7 +1859,7 @@
       "bill_no": "2223477",
       "bill_name": "지방자치법 일부개정법률안",
       "propose_dt": "2026-12-01",
-      "committee": "",
+      "committee": "행정안전위원회",
       "proposer": {
         "mona_cd": "8TU8443O",
         "name": "조계원",
@@ -1232,7 +1878,7 @@
       "bill_no": "2223476",
       "bill_name": "전남광주통합특별시 설치를 위한 특별법 일부개정법률안",
       "propose_dt": "2026-12-01",
-      "committee": "",
+      "committee": "행정안전위원회",
       "proposer": {
         "mona_cd": "8TU8443O",
         "name": "조계원",
@@ -1251,7 +1897,7 @@
       "bill_no": "2223475",
       "bill_name": "형사소송법 일부개정법률안",
       "propose_dt": "2026-12-01",
-      "committee": "",
+      "committee": "법제사법위원회",
       "proposer": {
         "mona_cd": "LG63087O",
         "name": "권영세",
@@ -1270,7 +1916,7 @@
       "bill_no": "2223474",
       "bill_name": "국민연금법 일부개정법률안",
       "propose_dt": "2026-12-01",
-      "committee": "",
+      "committee": "보건복지위원회",
       "proposer": {
         "mona_cd": "HE08888N",
         "name": "김기웅",
@@ -1282,652 +1928,6 @@
       },
       "bill_url": "/bills/2223474.html",
       "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_98681CD50D9B484EB7617DEABB5DCB&ageFrom=22&ageTo=22"
-    },
-    {
-      "kind": "proposed",
-      "bill_id": "PRC_9C3FA43D0D8344BE9422922BB04582",
-      "bill_no": "2223473",
-      "bill_name": "형사소송법 일부개정법률안",
-      "propose_dt": "2026-12-01",
-      "committee": "",
-      "proposer": {
-        "mona_cd": "TKJ4800F",
-        "name": "서영교",
-        "party": "더불어민주당",
-        "district": "서울 중랑구갑",
-        "url": "/politician/TKJ4800F.html",
-        "color": "#0a4ea2",
-        "text": "서영교의원 등 10인"
-      },
-      "bill_url": "/bills/2223473.html",
-      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_9C3FA43D0D8344BE9422922BB04582&ageFrom=22&ageTo=22"
-    },
-    {
-      "kind": "proposed",
-      "bill_id": "PRC_1B877D8F54454C6FA185A174F80934",
-      "bill_no": "2223472",
-      "bill_name": "노인장기요양보험법 일부개정법률안",
-      "propose_dt": "2026-12-01",
-      "committee": "",
-      "proposer": {
-        "mona_cd": "HE08888N",
-        "name": "김기웅",
-        "party": "국민의힘",
-        "district": "대구 중구남구",
-        "url": "/politician/HE08888N.html",
-        "color": "#e2231a",
-        "text": "김기웅의원 등 12인"
-      },
-      "bill_url": "/bills/2223472.html",
-      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_1B877D8F54454C6FA185A174F80934&ageFrom=22&ageTo=22"
-    },
-    {
-      "kind": "proposed",
-      "bill_id": "PRC_5251B62714A046C096E11AD4B2BD29",
-      "bill_no": "2223471",
-      "bill_name": "전자장치 부착 등에 관한 법률 일부개정법률안",
-      "propose_dt": "2026-12-01",
-      "committee": "",
-      "proposer": {
-        "mona_cd": "TKJ4800F",
-        "name": "서영교",
-        "party": "더불어민주당",
-        "district": "서울 중랑구갑",
-        "url": "/politician/TKJ4800F.html",
-        "color": "#0a4ea2",
-        "text": "서영교의원 등 11인"
-      },
-      "bill_url": "/bills/2223471.html",
-      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_5251B62714A046C096E11AD4B2BD29&ageFrom=22&ageTo=22"
-    },
-    {
-      "kind": "proposed",
-      "bill_id": "PRC_937FF71D90F24268839C8A370F85E3",
-      "bill_no": "2223470",
-      "bill_name": "출입국관리법 일부개정법률안",
-      "propose_dt": "2026-12-01",
-      "committee": "",
-      "proposer": {
-        "mona_cd": "JNL7001A",
-        "name": "김선교",
-        "party": "국민의힘",
-        "district": "경기 여주시양평군",
-        "url": "/politician/JNL7001A.html",
-        "color": "#e2231a",
-        "text": "김선교의원 등 10인"
-      },
-      "bill_url": "/bills/2223470.html",
-      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_937FF71D90F24268839C8A370F85E3&ageFrom=22&ageTo=22"
-    },
-    {
-      "kind": "proposed",
-      "bill_id": "PRC_4A018E679CB644C9B8252A9ED16C51",
-      "bill_no": "2223469",
-      "bill_name": "디자인보호법 일부개정법률안",
-      "propose_dt": "2026-12-01",
-      "committee": "",
-      "proposer": {
-        "mona_cd": "JG77046J",
-        "name": "이언주",
-        "party": "더불어민주당",
-        "district": "경기 용인시정",
-        "url": "/politician/JG77046J.html",
-        "color": "#0a4ea2",
-        "text": "이언주의원 등 11인"
-      },
-      "bill_url": "/bills/2223469.html",
-      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_4A018E679CB644C9B8252A9ED16C51&ageFrom=22&ageTo=22"
-    },
-    {
-      "kind": "proposed",
-      "bill_id": "PRC_55662A0E8C8541169378AFCDAD9FC7",
-      "bill_no": "2223468",
-      "bill_name": "형사소송법 일부개정법률안",
-      "propose_dt": "2026-12-01",
-      "committee": "",
-      "proposer": {
-        "mona_cd": "NXB3178C",
-        "name": "김남희",
-        "party": "더불어민주당",
-        "district": "경기 광명시을",
-        "url": "/politician/NXB3178C.html",
-        "color": "#0a4ea2",
-        "text": "김남희의원 등 10인"
-      },
-      "bill_url": "/bills/2223468.html",
-      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_55662A0E8C8541169378AFCDAD9FC7&ageFrom=22&ageTo=22"
-    },
-    {
-      "kind": "proposed",
-      "bill_id": "PRC_E92AD30C693B4F1096A2BACF332B9D",
-      "bill_no": "2223467",
-      "bill_name": "지방공기업법 일부개정법률안",
-      "propose_dt": "2026-12-01",
-      "committee": "",
-      "proposer": {
-        "mona_cd": "LCZ1711I",
-        "name": "김위상",
-        "party": "국민의힘",
-        "district": "비례대표",
-        "url": "/politician/LCZ1711I.html",
-        "color": "#e2231a",
-        "text": "김위상의원 등 12인"
-      },
-      "bill_url": "/bills/2223467.html",
-      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_E92AD30C693B4F1096A2BACF332B9D&ageFrom=22&ageTo=22"
-    },
-    {
-      "kind": "proposed",
-      "bill_id": "PRC_6EA66A96773342EDAC5AE944CDC536",
-      "bill_no": "2223466",
-      "bill_name": "산업기술혁신 촉진법 일부개정법률안",
-      "propose_dt": "2026-12-01",
-      "committee": "",
-      "proposer": {
-        "mona_cd": "43Q3892U",
-        "name": "박희승",
-        "party": "더불어민주당",
-        "district": "전북 남원시장수군임실군순창군",
-        "url": "/politician/43Q3892U.html",
-        "color": "#0a4ea2",
-        "text": "박희승의원 등 11인"
-      },
-      "bill_url": "/bills/2223466.html",
-      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_6EA66A96773342EDAC5AE944CDC536&ageFrom=22&ageTo=22"
-    },
-    {
-      "kind": "proposed",
-      "bill_id": "PRC_FA03FC6002B6432A95E2538AC7897C",
-      "bill_no": "2223465",
-      "bill_name": "농어촌정비법 일부개정법률안",
-      "propose_dt": "2026-12-01",
-      "committee": "",
-      "proposer": {
-        "mona_cd": "JNL7001A",
-        "name": "김선교",
-        "party": "국민의힘",
-        "district": "경기 여주시양평군",
-        "url": "/politician/JNL7001A.html",
-        "color": "#e2231a",
-        "text": "김선교의원 등 10인"
-      },
-      "bill_url": "/bills/2223465.html",
-      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_FA03FC6002B6432A95E2538AC7897C&ageFrom=22&ageTo=22"
-    },
-    {
-      "kind": "proposed",
-      "bill_id": "PRC_886EDF236CBA4A6F9202E1AC8795C1",
-      "bill_no": "2223464",
-      "bill_name": "재난 및 안전관리 기본법 일부개정법률안",
-      "propose_dt": "2026-12-01",
-      "committee": "",
-      "proposer": {
-        "mona_cd": "JNL7001A",
-        "name": "김선교",
-        "party": "국민의힘",
-        "district": "경기 여주시양평군",
-        "url": "/politician/JNL7001A.html",
-        "color": "#e2231a",
-        "text": "김선교의원 등 10인"
-      },
-      "bill_url": "/bills/2223464.html",
-      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_886EDF236CBA4A6F9202E1AC8795C1&ageFrom=22&ageTo=22"
-    },
-    {
-      "kind": "proposed",
-      "bill_id": "PRC_50517128DB554AE5B43161DEFC1296",
-      "bill_no": "2223463",
-      "bill_name": "공공기관의 운영에 관한 법률 일부개정법률안",
-      "propose_dt": "2026-12-01",
-      "committee": "",
-      "proposer": {
-        "mona_cd": "LCZ1711I",
-        "name": "김위상",
-        "party": "국민의힘",
-        "district": "비례대표",
-        "url": "/politician/LCZ1711I.html",
-        "color": "#e2231a",
-        "text": "김위상의원 등 12인"
-      },
-      "bill_url": "/bills/2223463.html",
-      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_50517128DB554AE5B43161DEFC1296&ageFrom=22&ageTo=22"
-    },
-    {
-      "kind": "proposed",
-      "bill_id": "PRC_30EBEBEE8A2C4D00836DEB620E01FF",
-      "bill_no": "2223462",
-      "bill_name": "종자산업법 일부개정법률안",
-      "propose_dt": "2026-12-01",
-      "committee": "",
-      "proposer": {
-        "mona_cd": "JNL7001A",
-        "name": "김선교",
-        "party": "국민의힘",
-        "district": "경기 여주시양평군",
-        "url": "/politician/JNL7001A.html",
-        "color": "#e2231a",
-        "text": "김선교의원 등 10인"
-      },
-      "bill_url": "/bills/2223462.html",
-      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_30EBEBEE8A2C4D00836DEB620E01FF&ageFrom=22&ageTo=22"
-    },
-    {
-      "kind": "proposed",
-      "bill_id": "PRC_3CF9EBB411A94A2CB0B091D97C2A03",
-      "bill_no": "2223461",
-      "bill_name": "소재ㆍ부품ㆍ장비산업 경쟁력 강화 및 공급망 안정화를 위한 특별조치법 일부개정법률안",
-      "propose_dt": "2026-12-01",
-      "committee": "",
-      "proposer": {
-        "mona_cd": "JNL7001A",
-        "name": "김선교",
-        "party": "국민의힘",
-        "district": "경기 여주시양평군",
-        "url": "/politician/JNL7001A.html",
-        "color": "#e2231a",
-        "text": "김선교의원 등 10인"
-      },
-      "bill_url": "/bills/2223461.html",
-      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_3CF9EBB411A94A2CB0B091D97C2A03&ageFrom=22&ageTo=22"
-    },
-    {
-      "kind": "proposed",
-      "bill_id": "PRC_1C1E812134094C039FB524CFFD1CC4",
-      "bill_no": "2223460",
-      "bill_name": "지방자치단체 출자·출연 기관의 운영에 관한 법률 일부개정법률안",
-      "propose_dt": "2026-12-01",
-      "committee": "",
-      "proposer": {
-        "mona_cd": "LCZ1711I",
-        "name": "김위상",
-        "party": "국민의힘",
-        "district": "비례대표",
-        "url": "/politician/LCZ1711I.html",
-        "color": "#e2231a",
-        "text": "김위상의원 등 11인"
-      },
-      "bill_url": "/bills/2223460.html",
-      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_1C1E812134094C039FB524CFFD1CC4&ageFrom=22&ageTo=22"
-    },
-    {
-      "kind": "proposed",
-      "bill_id": "PRC_12338A65CB4245A0B07623AA9979D3",
-      "bill_no": "2223459",
-      "bill_name": "형사소송법 일부개정법률안",
-      "propose_dt": "2026-12-01",
-      "committee": "",
-      "proposer": {
-        "mona_cd": "CK143054",
-        "name": "양부남",
-        "party": "더불어민주당",
-        "district": "전남광주통합특별시 서구을",
-        "url": "/politician/CK143054.html",
-        "color": "#0a4ea2",
-        "text": "양부남의원 등 10인"
-      },
-      "bill_url": "/bills/2223459.html",
-      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_12338A65CB4245A0B07623AA9979D3&ageFrom=22&ageTo=22"
-    },
-    {
-      "kind": "proposed",
-      "bill_id": "PRC_A4D922E411FD4C069FAFE7A9BCE97B",
-      "bill_no": "2223458",
-      "bill_name": "주민등록법 일부개정법률안",
-      "propose_dt": "2026-12-01",
-      "committee": "",
-      "proposer": {
-        "mona_cd": "CK143054",
-        "name": "양부남",
-        "party": "더불어민주당",
-        "district": "전남광주통합특별시 서구을",
-        "url": "/politician/CK143054.html",
-        "color": "#0a4ea2",
-        "text": "양부남의원 등 13인"
-      },
-      "bill_url": "/bills/2223458.html",
-      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_A4D922E411FD4C069FAFE7A9BCE97B&ageFrom=22&ageTo=22"
-    },
-    {
-      "kind": "proposed",
-      "bill_id": "PRC_55B551DA8F9B4079B68F2B2C07FF0A",
-      "bill_no": "2223457",
-      "bill_name": "결핵예방법 일부개정법률안",
-      "propose_dt": "2026-12-01",
-      "committee": "",
-      "proposer": {
-        "mona_cd": "CK143054",
-        "name": "양부남",
-        "party": "더불어민주당",
-        "district": "전남광주통합특별시 서구을",
-        "url": "/politician/CK143054.html",
-        "color": "#0a4ea2",
-        "text": "양부남의원 등 13인"
-      },
-      "bill_url": "/bills/2223457.html",
-      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_55B551DA8F9B4079B68F2B2C07FF0A&ageFrom=22&ageTo=22"
-    },
-    {
-      "kind": "proposed",
-      "bill_id": "PRC_9EF6204BD2964E73A88327044ED169",
-      "bill_no": "2223456",
-      "bill_name": "반도체산업 경쟁력 강화 및 지원에 관한 특별법 일부개정법률안",
-      "propose_dt": "2026-12-01",
-      "committee": "",
-      "proposer": {
-        "mona_cd": "JNL7001A",
-        "name": "김선교",
-        "party": "국민의힘",
-        "district": "경기 여주시양평군",
-        "url": "/politician/JNL7001A.html",
-        "color": "#e2231a",
-        "text": "김선교의원 등 10인"
-      },
-      "bill_url": "/bills/2223456.html",
-      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_9EF6204BD2964E73A88327044ED169&ageFrom=22&ageTo=22"
-    },
-    {
-      "kind": "proposed",
-      "bill_id": "PRC_3AC0E8B9670340EA9ED3702B3577A7",
-      "bill_no": "2223455",
-      "bill_name": "상법 일부개정법률안",
-      "propose_dt": "2026-12-01",
-      "committee": "",
-      "proposer": {
-        "mona_cd": "TKJ4800F",
-        "name": "서영교",
-        "party": "더불어민주당",
-        "district": "서울 중랑구갑",
-        "url": "/politician/TKJ4800F.html",
-        "color": "#0a4ea2",
-        "text": "서영교의원 등 10인"
-      },
-      "bill_url": "/bills/2223455.html",
-      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_3AC0E8B9670340EA9ED3702B3577A7&ageFrom=22&ageTo=22"
-    },
-    {
-      "kind": "proposed",
-      "bill_id": "PRC_AB04620DAC974E56BE7FA98050AFF9",
-      "bill_no": "2223454",
-      "bill_name": "건축법 일부개정법률안",
-      "propose_dt": "2026-12-01",
-      "committee": "",
-      "proposer": {
-        "mona_cd": "E1J8836Y",
-        "name": "김정재",
-        "party": "국민의힘",
-        "district": "경북 포항시북구",
-        "url": "/politician/E1J8836Y.html",
-        "color": "#e2231a",
-        "text": "김정재의원 등 10인"
-      },
-      "bill_url": "/bills/2223454.html",
-      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_AB04620DAC974E56BE7FA98050AFF9&ageFrom=22&ageTo=22"
-    },
-    {
-      "kind": "proposed",
-      "bill_id": "PRC_F84973055CE04E37A603D5E80C09DF",
-      "bill_no": "2223453",
-      "bill_name": "청년고용촉진 특별법 일부개정법률안",
-      "propose_dt": "2026-12-01",
-      "committee": "",
-      "proposer": {
-        "mona_cd": "LCZ1711I",
-        "name": "김위상",
-        "party": "국민의힘",
-        "district": "비례대표",
-        "url": "/politician/LCZ1711I.html",
-        "color": "#e2231a",
-        "text": "김위상의원 등 11인"
-      },
-      "bill_url": "/bills/2223453.html",
-      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_F84973055CE04E37A603D5E80C09DF&ageFrom=22&ageTo=22"
-    },
-    {
-      "kind": "proposed",
-      "bill_id": "PRC_M2T6R0Q6M1M0K0J9R2Q8Q1O3X8W1U3",
-      "bill_no": "2223452",
-      "bill_name": "첨단산업 인재혁신 특별법 일부개정법률안",
-      "propose_dt": "2026-12-01",
-      "committee": "",
-      "proposer": {
-        "mona_cd": "7469929V",
-        "name": "구자근",
-        "party": "국민의힘",
-        "district": "경북 구미시갑",
-        "url": "/politician/7469929V.html",
-        "color": "#e2231a",
-        "text": "구자근의원 등 12인"
-      },
-      "bill_url": "/bills/2223452.html",
-      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_M2T6R0Q6M1M0K0J9R2Q8Q1O3X8W1U3&ageFrom=22&ageTo=22"
-    },
-    {
-      "kind": "proposed",
-      "bill_id": "PRC_3ED88D0E9A954BB6A281C3B29C1716",
-      "bill_no": "2223451",
-      "bill_name": "산업기술의 유출방지 및 보호에 관한 법률 일부개정법률안",
-      "propose_dt": "2026-12-01",
-      "committee": "",
-      "proposer": {
-        "mona_cd": "43Q3892U",
-        "name": "박희승",
-        "party": "더불어민주당",
-        "district": "전북 남원시장수군임실군순창군",
-        "url": "/politician/43Q3892U.html",
-        "color": "#0a4ea2",
-        "text": "박희승의원 등 11인"
-      },
-      "bill_url": "/bills/2223451.html",
-      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_3ED88D0E9A954BB6A281C3B29C1716&ageFrom=22&ageTo=22"
-    },
-    {
-      "kind": "proposed",
-      "bill_id": "PRC_E2N6L0K6J1R0Q0P9O3I1H0G0O7N6L2",
-      "bill_no": "2223450",
-      "bill_name": "관광진흥법 일부개정법률안",
-      "propose_dt": "2026-12-01",
-      "committee": "",
-      "proposer": {
-        "mona_cd": "7469929V",
-        "name": "구자근",
-        "party": "국민의힘",
-        "district": "경북 구미시갑",
-        "url": "/politician/7469929V.html",
-        "color": "#e2231a",
-        "text": "구자근의원 등 13인"
-      },
-      "bill_url": "/bills/2223450.html",
-      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_E2N6L0K6J1R0Q0P9O3I1H0G0O7N6L2&ageFrom=22&ageTo=22"
-    },
-    {
-      "kind": "proposed",
-      "bill_id": "PRC_1371B6A130B8485AAC6EA628A48C1B",
-      "bill_no": "2223449",
-      "bill_name": "지능형 로봇 개발 및 보급 촉진법 일부개정법률안",
-      "propose_dt": "2026-12-01",
-      "committee": "",
-      "proposer": {
-        "mona_cd": "7469929V",
-        "name": "구자근",
-        "party": "국민의힘",
-        "district": "경북 구미시갑",
-        "url": "/politician/7469929V.html",
-        "color": "#e2231a",
-        "text": "구자근의원 등 13인"
-      },
-      "bill_url": "/bills/2223449.html",
-      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_1371B6A130B8485AAC6EA628A48C1B&ageFrom=22&ageTo=22"
-    },
-    {
-      "kind": "proposed",
-      "bill_id": "PRC_C0AE33B9BFDD4461BD319C1F068AF5",
-      "bill_no": "2223448",
-      "bill_name": "제품안전기본법 일부개정법률안",
-      "propose_dt": "2026-12-01",
-      "committee": "",
-      "proposer": {
-        "mona_cd": "7469929V",
-        "name": "구자근",
-        "party": "국민의힘",
-        "district": "경북 구미시갑",
-        "url": "/politician/7469929V.html",
-        "color": "#e2231a",
-        "text": "구자근의원 등 14인"
-      },
-      "bill_url": "/bills/2223448.html",
-      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_C0AE33B9BFDD4461BD319C1F068AF5&ageFrom=22&ageTo=22"
-    },
-    {
-      "kind": "proposed",
-      "bill_id": "PRC_4B55FDD1402B46D8B1F5DC2191544F",
-      "bill_no": "2223447",
-      "bill_name": "중견기업 성장촉진 및 경쟁력 강화에 관한 특별법 일부개정법률안",
-      "propose_dt": "2026-12-01",
-      "committee": "",
-      "proposer": {
-        "mona_cd": "7469929V",
-        "name": "구자근",
-        "party": "국민의힘",
-        "district": "경북 구미시갑",
-        "url": "/politician/7469929V.html",
-        "color": "#e2231a",
-        "text": "구자근의원 등 13인"
-      },
-      "bill_url": "/bills/2223447.html",
-      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_4B55FDD1402B46D8B1F5DC2191544F&ageFrom=22&ageTo=22"
-    },
-    {
-      "kind": "proposed",
-      "bill_id": "PRC_0B847A672D9F41DE9325B4DE9645E9",
-      "bill_no": "2223446",
-      "bill_name": "산업안전보건법 일부개정법률안",
-      "propose_dt": "2026-12-01",
-      "committee": "",
-      "proposer": {
-        "mona_cd": "HSW1214Q",
-        "name": "이종배",
-        "party": "국민의힘",
-        "district": "충북 충주시",
-        "url": "/politician/HSW1214Q.html",
-        "color": "#e2231a",
-        "text": "이종배의원 등 10인"
-      },
-      "bill_url": "/bills/2223446.html",
-      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_0B847A672D9F41DE9325B4DE9645E9&ageFrom=22&ageTo=22"
-    },
-    {
-      "kind": "proposed",
-      "bill_id": "PRC_A2Z6X0X8W1W3E1D4D2B5C3B9B0J8H7",
-      "bill_no": "2223445",
-      "bill_name": "여객자동차 운수사업법 일부개정법률안",
-      "propose_dt": "2026-12-01",
-      "committee": "",
-      "proposer": {
-        "mona_cd": "MQK9493H",
-        "name": "윤종군",
-        "party": "더불어민주당",
-        "district": "경기 안성시",
-        "url": "/politician/MQK9493H.html",
-        "color": "#0a4ea2",
-        "text": "윤종군의원 등 13인"
-      },
-      "bill_url": "/bills/2223445.html",
-      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_A2Z6X0X8W1W3E1D4D2B5C3B9B0J8H7&ageFrom=22&ageTo=22"
-    },
-    {
-      "kind": "proposed",
-      "bill_id": "PRC_85D2B2843510433C9E832A190C9423",
-      "bill_no": "2223444",
-      "bill_name": "가족관계의 등록 등에 관한 법률 일부개정법률안",
-      "propose_dt": "2026-12-01",
-      "committee": "",
-      "proposer": {
-        "mona_cd": "1Y73132H",
-        "name": "김상훈",
-        "party": "국민의힘",
-        "district": "대구 서구",
-        "url": "/politician/1Y73132H.html",
-        "color": "#e2231a",
-        "text": "김상훈의원 등 11인"
-      },
-      "bill_url": "/bills/2223444.html",
-      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_85D2B2843510433C9E832A190C9423&ageFrom=22&ageTo=22"
-    },
-    {
-      "kind": "proposed",
-      "bill_id": "PRC_5D844B04B6AA4A34B79CA38C1B7F28",
-      "bill_no": "2223443",
-      "bill_name": "관세법 일부개정법률안",
-      "propose_dt": "2026-12-01",
-      "committee": "",
-      "proposer": {
-        "mona_cd": "FU87526G",
-        "name": "박수영",
-        "party": "국민의힘",
-        "district": "부산 남구",
-        "url": "/politician/FU87526G.html",
-        "color": "#e2231a",
-        "text": "박수영의원 등 10인"
-      },
-      "bill_url": "/bills/2223443.html",
-      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_5D844B04B6AA4A34B79CA38C1B7F28&ageFrom=22&ageTo=22"
-    },
-    {
-      "kind": "proposed",
-      "bill_id": "PRC_85E6197CAB4E4FF082130D86ADFC85",
-      "bill_no": "2223442",
-      "bill_name": "공익신고자 보호법 일부개정법률안",
-      "propose_dt": "2026-12-01",
-      "committee": "",
-      "proposer": {
-        "mona_cd": "1Y73132H",
-        "name": "김상훈",
-        "party": "국민의힘",
-        "district": "대구 서구",
-        "url": "/politician/1Y73132H.html",
-        "color": "#e2231a",
-        "text": "김상훈의원 등 11인"
-      },
-      "bill_url": "/bills/2223442.html",
-      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_85E6197CAB4E4FF082130D86ADFC85&ageFrom=22&ageTo=22"
-    },
-    {
-      "kind": "proposed",
-      "bill_id": "PRC_8A9B9BA66B20482EBAE4C414BA8281",
-      "bill_no": "2223441",
-      "bill_name": "부패방지 및 국민권익위원회의 설치와 운영에 관한 법률 일부개정법률안",
-      "propose_dt": "2026-12-01",
-      "committee": "",
-      "proposer": {
-        "mona_cd": "1Y73132H",
-        "name": "김상훈",
-        "party": "국민의힘",
-        "district": "대구 서구",
-        "url": "/politician/1Y73132H.html",
-        "color": "#e2231a",
-        "text": "김상훈의원 등 10인"
-      },
-      "bill_url": "/bills/2223441.html",
-      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_8A9B9BA66B20482EBAE4C414BA8281&ageFrom=22&ageTo=22"
-    },
-    {
-      "kind": "proposed",
-      "bill_id": "PRC_47E1681B70F64A4BABA16091074D8B",
-      "bill_no": "2223440",
-      "bill_name": "농어업경영체 육성 및 지원에 관한 법률 일부개정법률안",
-      "propose_dt": "2026-12-01",
-      "committee": "",
-      "proposer": {
-        "mona_cd": "3249208I",
-        "name": "송옥주",
-        "party": "더불어민주당",
-        "district": "경기 화성시갑",
-        "url": "/politician/3249208I.html",
-        "color": "#0a4ea2",
-        "text": "송옥주의원 등 10인"
-      },
-      "bill_url": "/bills/2223440.html",
-      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_47E1681B70F64A4BABA16091074D8B&ageFrom=22&ageTo=22"
     }
   ],
   "upcoming": [
