@@ -2183,6 +2183,27 @@ a:hover { text-decoration: underline; }
 .pc-pin { font-size: 11px; font-weight: 800; color: #b45309; margin-bottom: 3px; }
 .pc-ofc-cta { display: block; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--color-border); font-size: 12.5px; font-weight: 700; color: var(--color-text-soft); text-decoration: none; }
 .pc-ofc-cta:hover { color: var(--color-primary); }
+/* 한마디를 의원실·단체장실 공식 창구에 직접 전달(시민이 자기 메일·게시판으로 보낸다 — 우리가 대신 보내지 않음). 웹 전용 */
+.pc-relay-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; }
+.pc-relay { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 44px; padding: 0 14px; border-radius: 999px;
+  background: #f6f4f3; border: 1px solid #e2e8f0; color: var(--color-primary); font-size: 13px; font-weight: 800; text-decoration: none; cursor: pointer; font-family: inherit; }
+.pc-relay:hover { border-color: var(--color-primary); }
+.pc-relay.ghost { background: #fff; color: #556274; font-weight: 700; }
+.pc-relay[hidden] { display: none; }
+.pc-relay-out { flex-basis: 100%; margin: 0; font-size: 13px; font-weight: 700; color: #9a3412; line-height: 1.5; }
+.pc-relay-out:empty { display: none; }
+.pcr-card { position: relative; margin: 12px 0 4px; padding: 16px 16px 14px; border-radius: 18px; background: #fff; border: 1px solid #e2e8f0;
+  box-shadow: 0 6px 18px rgba(10,37,64,.08); overflow: hidden; }
+.pcr-card::before { content: "📨"; position: absolute; right: 12px; top: 8px; font-size: 44px; opacity: .14; pointer-events: none; }
+.pcr-card b.pcr-card-h { display: block; padding-right: 40px; font-size: 17px; font-weight: 900; line-height: 1.4; color: var(--color-primary); }
+.pcr-card p.pcr-card-s { margin: 6px 0 0; font-size: 13.5px; color: #556274; line-height: 1.55; }
+.pcr-card .pcr-body { font-size: 16px; }
+.pcr-card .pc-relay { display: flex; width: 100%; min-height: 52px; font-size: 16px; margin-top: 8px; }
+.pcr-card .pc-relay.main { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+.pcr-card .pc-relay-out { margin-top: 8px; }
+.pcr-card-x { position: absolute; right: 4px; top: 4px; min-width: 44px; min-height: 44px; background: none; border: 0; font-size: 20px; color: #94a3b8; cursor: pointer; }
+.pcr-card.done { border-color: #bfdbfe; background: #f0f6ff; }
+.in-app .pc-relay, .in-app .pc-relay-row, .in-app .pcr-card { display: none !important; }
 /* 의원 페이지(10-29 재배치): 프로필 → 훅 → 바로가기 → 소통 → 의정활동 → 재산 → 법안 → 연락처. 모바일 첫 화면에 한마디 입력칸이 보이게 프로필을 줄였다 */
 .pv-head { background: #fff; border-radius: 16px; padding: 16px; box-shadow: var(--shadow-sm); margin: 4px 0 10px; }
 .pv-row { display: flex; gap: 14px; align-items: flex-start; }

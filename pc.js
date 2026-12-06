@@ -21,6 +21,79 @@
   }
   function answered(r) { return (kids[r.id] || []).some(function (c) { return c.off; }); }
 
+  /* ── 공식 창구에 직접 전달(웹 전용): 시민이 자기 메일 앱·지자체 게시판으로 보낸다 — 우리가 대신 보내지 않는다.
+     의원 = mailto:열린국회 공개 이메일 / 단체장 = 시민 의견 게시판 새 창 + 글 복사. 의원실이 인증했으면(office) 버튼 대신 안내. */
+  var R = null, ofcOn = false, H = document.documentElement;
+  try { R = JSON.parse(box.getAttribute("data-relay") || "null"); } catch (e) {}
+  function relayOk() { return !!R && !ofcOn && !H.classList.contains("in-app"); }
+  function relayText(body) {
+    return body + "\n\n정치탈탈 " + R.page + " 페이지에 남긴 글입니다: " + R.link +
+      "\n" + R.short + " 이름으로 답하시려면(무료 인증): " + R.ofc;
+  }
+  function relaySubject() { return "[정치탈탈 시민 한마디] " + R.dear + "께"; }
+  function copyText(t, done) {
+    function legacy() {
+      var ta = el("textarea"); ta.value = t; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+      ta.remove(); done(ok);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(function () { done(true); }, legacy);
+    else legacy();
+  }
+  /* 전달 버튼 묶음: [보내기(메일 열기 / 게시판 열기+복사)] [복사] + 안내 한 줄. big = 등록 직후 안내 카드 */
+  function relayButtons(body, wrap, big) {
+    var out = el("p", "pc-relay-out"), main = el("a", "pc-relay" + (big ? " main" : "")), cp;
+    out.setAttribute("role", "status");
+    if (R.k === "mail") {
+      main.textContent = big ? "📨 " + R.office + "에 메일 보내기" : "📨 " + R.short + "에 전달";
+      main.href = "mailto:" + R.to + "?subject=" + encodeURIComponent(relaySubject()) + "&body=" + encodeURIComponent(relayText(body).replace(/\n/g, "\r\n"));   /* RFC 6068 줄바꿈 */
+      main.setAttribute("data-ck", "relay-mail");
+      cp = el("button", "pc-relay ghost", "📋 주소·내용 복사");
+      main.addEventListener("click", function () {
+        cp.hidden = false;
+        out.textContent = "내 메일 앱이 열립니다. 열리지 않으면 '주소·내용 복사'를 눌러 메일에 붙여 넣어 주세요.";
+      });
+      cp.onclick = function () {
+        copyText("받는 사람: " + R.to + "\n제목: " + relaySubject() + "\n\n" + relayText(body), function (ok) {
+          out.textContent = ok ? "받는 사람·제목·내용을 복사했습니다. 메일에 붙여 넣어 " + R.to + " 로 보내 주세요." : "복사하지 못했습니다. 받는 사람: " + R.to;
+        });
+      };
+    } else {
+      main.textContent = big ? "📨 " + R.bname + "에 올리기" : "📨 " + R.short + "에 전달";
+      main.href = R.url; main.target = "_blank"; main.rel = "noopener";
+      main.setAttribute("data-ck", "relay-board");
+      cp = el("button", "pc-relay ghost", "📋 글 복사");
+      var paste = function (ok) {
+        out.textContent = ok ? "글을 복사했습니다. 열린 게시판에 붙여 넣어 주세요(실명 확인이 필요할 수 있어요)."
+                             : "복사하지 못했습니다. 이 글을 길게 눌러 복사한 뒤 열린 게시판에 붙여 넣어 주세요.";
+      };
+      main.addEventListener("click", function () { cp.hidden = false; copyText(relayText(body), paste); });   /* 새 창은 링크가 연다 */
+      cp.onclick = function () { copyText(relayText(body), paste); };
+    }
+    cp.type = "button"; cp.setAttribute("data-ck", "relay-copy"); cp.hidden = !big;
+    wrap.appendChild(main); wrap.appendChild(cp); wrap.appendChild(out);
+  }
+  /* 내 글 등록 직후 안내 카드 — 이 페이지에서 기기당 한 번만 */
+  function relayCard(row) {
+    if (!R || H.classList.contains("in-app")) return;
+    var key = "pt_relay_card:" + T;
+    try { if (localStorage.getItem(key)) return; localStorage.setItem(key, "1"); } catch (e) {}
+    var old = $("pcRelayCard"); if (old) old.remove();
+    var c = el("div", "pcr-card web-only" + (ofcOn ? " done" : "")); c.id = "pcRelayCard";
+    c.appendChild(btn("pcr-card-x", "×", function () { c.remove(); })).setAttribute("aria-label", "닫기");
+    if (ofcOn) {
+      c.appendChild(el("b", "pcr-card-h", "✅ " + R.office + "이 직접 답하는 곳입니다"));
+      c.appendChild(el("p", "pcr-card-s", "따로 보내지 않아도 " + R.office + "이 이 한마디를 읽고 공식 답글로 답합니다."));
+    } else {
+      c.appendChild(el("b", "pcr-card-h", "방금 쓴 한마디를 " + R.office + "에 직접 보내 보세요"));
+      c.appendChild(el("p", "pcr-card-s", R.office + "에 직접 알려 주세요. 시민의 목소리가 공식 창구로 전달됩니다. " +
+        (R.k === "mail" ? "보내기는 내 메일 앱에서 내가 직접 합니다." : R.bname + "에 내 이름으로 올립니다.")));
+      c.appendChild(el("div", "pcr-body", "“" + row.body + "”"));
+      relayButtons(row.body, c, true);
+    }
+    msg.parentNode.insertBefore(c, msg.nextSibling);
+  }
+
   function post(text, parent, button, out, done) {
     button.disabled = true; out.textContent = "";
     var sup = ""; try { sup = localStorage.getItem("pt_sup") || ""; } catch (e) {}   /* 후원자의 벽에 이름을 남긴 기기 — 승인됐으면 배지 */
@@ -30,6 +103,7 @@
       if (!d.ok) { out.textContent = ERR[d.error] || "올리지 못했습니다. 다시 시도해 주세요."; return; }
       if (parent) { (kids[parent] = kids[parent] || []).push(d.row); shown[parent] = true; } else tops.unshift(d.row);
       total++; done(); draw();
+      if (!parent) relayCard(d.row);
     }).catch(function () { button.disabled = false; out.textContent = "올리지 못했습니다. 연결을 확인해 주세요."; });
   }
 
@@ -58,6 +132,7 @@
       send("/pc/report", { id: r.id }).then(function () { rep.textContent = "신고됨"; rep.disabled = true; }).catch(function () {});
     });
     acts.appendChild(rep); it.appendChild(acts);
+    if (!isReply && !r.off && relayOk()) { var rr = el("div", "pc-relay-row web-only"); relayButtons(r.body, rr, false); it.appendChild(rr); }
     if (!isReply && shown[r.id]) {
       var wrap = el("div", "pc-replies");
       (kids[r.id] || []).forEach(function (c) { wrap.appendChild(item(c, true)); });
@@ -98,6 +173,7 @@
 
   function office(o) {                                          /* 인증된 의원실이 있으면 배지·안내를 바꾼다 */
     var on = !!o;
+    ofcOn = on;                                                 /* 인증한 곳은 '전달' 버튼 대신 '직접 답하는 곳' 안내 */
     [].forEach.call(document.querySelectorAll("[data-ofc-on]"), function (e) { e.hidden = !on; });
     [].forEach.call(document.querySelectorAll("[data-ofc-off]"), function (e) { e.hidden = on; });
     var nb = $("ofcNews");
