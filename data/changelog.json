@@ -1,6 +1,19 @@
 {
   "updates": [
     {
+      "timestamp": "2026-12-07T22:51:45",
+      "deltas": {
+        "politicians": 0,
+        "bills": 0,
+        "passed": 0,
+        "votes": 0
+      },
+      "narrative": [
+        "📊 데이터 변동 없음 (지난주와 동일)"
+      ],
+      "no_change": true
+    },
+    {
       "timestamp": "2026-12-07T22:35:29",
       "deltas": {
         "politicians": 0,
