@@ -36,20 +36,20 @@
   <meta name="twitter:description" content="공공데이터로 검증하는 제22대 국회 300명의 진짜 의정활동. 내가 뽑은 의원, 진짜 일하고 있나요?">
   <meta name="twitter:image" content="https://politaltal.com/images/og-bigdata.png?v=2">
 
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=202612070211">
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png?v=202612070211">
-  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16.png?v=202612070211">
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png?v=202612070211">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=202612071118">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png?v=202612071118">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16.png?v=202612071118">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png?v=202612071118">
   <meta name="theme-color" content="#0a2540">
-  <link rel="stylesheet" href="/styles.css?v=202612070211">
+  <link rel="stylesheet" href="/styles.css?v=202612071118">
   <script>document.documentElement.classList.add("hub-js")</script><!-- 박스→카드: JS 없는 검색로봇은 전체 내용을 그대로 읽는다 -->
   <!-- PWA manifest (홈 화면 추가 시 사용 — 캐시 무력화 헬퍼) -->
-  <link rel="manifest" href="/manifest.json?v=202612070211">
+  <link rel="manifest" href="/manifest.json?v=202612071118">
   <!-- 캐시 무력화 (홈 화면 추가 사용자의 PWA 캐시도 강제 갱신) -->
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <meta name="build-id" content="202612070211">
+  <meta name="build-id" content="202612071118">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="정치탈탈">
@@ -284,6 +284,74 @@
     </section>
 
     <div class="container">
+      <section class="pb web-only" id="pbBox" aria-label="국민 게시판">
+        <span class="pb-kick">📌 국민 게시판</span>
+        <h2 class="pb-title">정치는 <em>국민이 스스로</em><br>만들어 갑니다</h2>
+        <p class="pb-sub">정치인에게, 또는 우리 모두에게 하고 싶은 말을 붙여 주세요.<br>한마디가 붙을 때마다 정치탈탈이 공익자금 100원을 모읍니다.</p>
+        <div class="pb-fund"><span class="pbf-ic">🪙</span><div><small>시민 한마디로 모인 공익자금</small><b id="pbFund">0원</b><span class="pbf-m" id="pbFundM"></span></div></div>
+        <form class="pb-form" id="pbForm">
+          <textarea name="body" maxlength="300" placeholder="모두에게 하고 싶은 말을 적어 주세요 (예: 우리 동네 버스 노선, 이렇게 바뀌면 좋겠어요)" required></textarea>
+          <input type="text" name="hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+          <div class="pb-row"><a href="/region.html" data-ck="pb-to-pol">특정 정치인에게 쓰기 →</a><button type="submit" data-ck="pb-post">📌 포스트잇 붙이기</button></div>
+          <p class="pb-msg" id="pbMsg" role="status"></p>
+        </form>
+        <div class="pb-wall" id="pbWall"></div>
+        <button type="button" class="pb-more" id="pbMore" hidden>포스트잇 더 보기</button>
+        <p class="pb-rule">· 공익자금은 정치탈탈 운영사가 부담하며, 한 사람이 하루 3개까지 적립됩니다. 신고로 숨겨진 글은 빠집니다.<br>· 모인 금액과 쓰인 곳은 매달 이 자리에 공개합니다. · 욕설·개인정보·광고는 자동으로 막히고, 3명이 신고하면 숨겨집니다.</p>
+      </section>
+      <script>
+      (function () {
+        var box = document.getElementById('pbBox'); if (!box) return;
+        var wall = document.getElementById('pbWall'), more = document.getElementById('pbMore'), form = document.getElementById('pbForm'), msg = document.getElementById('pbMsg');
+        var fund = 0, month = 0, unit = 100, names = {}, shown = 8;
+        var won = function (n) { return n.toLocaleString('ko-KR') + '원'; };
+        var paint = function () { document.getElementById('pbFund').textContent = won(fund); document.getElementById('pbFundM').textContent = '이번 달 ' + won(month) + ' · 한마디 1개 = ' + unit + '원'; };
+        var ago = function (t) { var m = Math.floor((Date.now() - t) / 60000); return m < 1 ? '방금' : m < 60 ? m + '분 전' : m < 1440 ? Math.floor(m / 60) + '시간 전' : Math.floor(m / 1440) + '일 전'; };
+        var note = function (r, i, fresh) {
+          var nm = names[r.target], all = r.target === 'a:all';
+          if (!all && !nm) return null;
+          var a = document.createElement(all ? 'div' : 'a'), id = r.target.slice(2);
+          a.className = 'pb-note c' + (r.id % 4) + (fresh ? ' new' : '');
+          a.style.setProperty('--r', ((r.id * 37 % 7) - 3) * 0.6 + 'deg'); a.style.setProperty('--d', Math.min(i, 8) * 0.05 + 's');
+          if (!all) { a.href = (r.target[0] === 'p' ? '/politician/' : '/local/') + id + '.html#pcBox'; a.dataset.ck = 'pb-note'; }
+          var to = document.createElement('div'); to.className = 'pb-to'; to.textContent = all ? '📢 모두에게' : '✉️ ' + nm + '에게';
+          var b = document.createElement('div'); b.className = 'pb-body'; b.textContent = r.body.length > 90 ? r.body.slice(0, 89) + '…' : r.body;
+          var by = document.createElement('div'); by.className = 'pb-by';
+          var w = document.createElement('span'); w.textContent = r.nick; var t = document.createElement('span'); t.textContent = ago(r.at);
+          by.appendChild(w); by.appendChild(t); a.appendChild(to); a.appendChild(b); a.appendChild(by);
+          return a;
+        };
+        var rows = [];
+        var draw = function () {
+          wall.textContent = ''; var k = 0;
+          rows.forEach(function (r, i) { if (k >= shown) return; var n = note(r, i, r._new); if (n) { wall.appendChild(n); k++; } });
+          more.hidden = rows.length <= shown;
+        };
+        more.onclick = function () { shown += 12; draw(); };
+        window.__pcN = window.__pcN || fetch('/data/pc-names.json').then(function (r) { return r.json(); });
+        Promise.all([fetch('/pc/board').then(function (r) { return r.json(); }), window.__pcN]).then(function (res) {
+          var d = res[0]; names = res[1] || {};
+          if (!d.ok) return;
+          fund = d.fund || 0; month = d.month || 0; unit = d.unit || 100; paint();
+          rows = (d.rows || []).filter(function (r) { return r.target === 'a:all' || names[r.target]; }); draw();
+          if (d.open === false) { form.hidden = true; }
+        }).catch(function () {});
+        var ERR = { slow: '잠시 뒤에 다시 붙여 주세요 (30초에 1개, 하루 20개까지).', link: '주소(링크)는 붙일 수 없어요.', bad: '욕설·혐오 표현은 붙일 수 없어요.', closed: '지금은 글 받기를 잠시 멈췄어요.', invalid: '두 글자 이상 300자 이하로 적어 주세요.' };
+        form.onsubmit = function (e) {
+          e.preventDefault();
+          var text = form.body.value.trim(); if (text.length < 2) { msg.textContent = ERR.invalid; return; }
+          var btn = form.querySelector('button'); btn.disabled = true; msg.textContent = '';
+          fetch('/pc/post', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ t: 'a:all', body: text, hp: form.hp.value }) })
+            .then(function (r) { return r.json(); }).then(function (d) {
+              btn.disabled = false;
+              if (!d.ok) { msg.textContent = ERR[d.error] || '붙이지 못했어요. 잠시 뒤 다시 해 주세요.'; return; }
+              var r = d.row; r.target = 'a:all'; r._new = 1; rows.unshift(r); shown = Math.max(shown, 8); draw();
+              fund += unit; month += unit; paint();
+              form.body.value = ''; msg.textContent = '📌 붙였어요! 공익자금 ' + unit + '원이 더해졌어요. 고맙습니다.';
+            }).catch(function () { btn.disabled = false; msg.textContent = '연결이 불안정해요. 잠시 뒤 다시 해 주세요.'; });
+        };
+      })();
+      </script>
       <!-- 박스 허브(대표 10-29): 아래로 늘어놓지 않고 주제별 박스 → 누르면 전체 화면 카드, 뒤로가기로 돌아온다 -->
       <a class="hub-tile wide hero" href="/sinmungo.html" data-ck="home-sm" style="margin-top:14px;"><span class="hi">📮</span><b>정치탈탈 신문고</b>
         <small>국회의원 300명 · 시도지사·시장·군수·구청장 243명에게 민원·청원을 직접 — 인증된 곳이 공식 답변합니다</small><span class="hub-cta">민원·청원 넣기 ›</span></a>
@@ -350,7 +418,7 @@
       <a class="hub-tile wide" href="/games.html" data-ck="home-games" style="margin:4px 0 14px;"><span class="hi">🎮</span><b>게임 모음</b><small>높을까 낮을까 · 오늘의 국회 3문제 · 초성 퀴즈 등 6가지 — 로그인 없이 한 판 1분</small></a>
       <div class="rail-block">
         <div class="rail-head"><div><h2 class="rail-title">오늘의 정치 핫이슈</h2><div class="rail-sub">12월 7일 · 국회 공식 기록에서 뽑은 숫자</div></div></div>
-        <div class="iss-rail"><a class="iss-card" href="/bills/2221142.html" data-ck="home-issue"><span class="iss-k">⚔️ 찬반 갈린 법안</span><strong class="iss-big">반대 70표</strong><span class="iss-t">농업발전기금법안 · 찬성 156표로 통과</span></a><a class="iss-card" href="/live.html" data-ck="home-issue"><span class="iss-k">🏛 최근 2주 본회의</span><strong class="iss-big">11건 통과</strong><span class="iss-t">내 생활에 걸리는 법이 있을까요?</span></a><a class="iss-card" href="/history.html#v=kDk_tAnIvNU" data-ck="home-issue"><span class="iss-k">📼 새 정치 비사</span><strong class="iss-big">▶ 영상</strong><span class="iss-t">군사분계선을 걸어서 넘은 대통령, 그리고 고향</span></a><a class="iss-card" href="/money.html" data-ck="home-issue"><span class="iss-k">💰 국회의원 재산 1위</span><strong class="iss-big">1,368억</strong><span class="iss-t">안철수 의원 · 꼴찌는 얼마일까요?</span></a><a class="iss-card" href="/politician/JC14718Q.html" data-ck="home-issue"><span class="iss-k">📜 대표발의 1위</span><strong class="iss-big">368건</strong><span class="iss-t">윤준병 의원 · 그대로 통과한 건 6건</span></a></div>
+        <div class="iss-rail"><a class="iss-card" href="/bills/2221142.html" data-ck="home-issue"><span class="iss-k">⚔️ 찬반 갈린 법안</span><strong class="iss-big">반대 70표</strong><span class="iss-t">농업발전기금법안 · 찬성 156표로 통과</span></a><a class="iss-card" href="/live.html" data-ck="home-issue"><span class="iss-k">🏛 최근 2주 본회의</span><strong class="iss-big">11건 통과</strong><span class="iss-t">내 생활에 걸리는 법이 있을까요?</span></a><a class="iss-card" href="/history.html#v=BdU3IYsy1Gc" data-ck="home-issue"><span class="iss-k">📼 새 정치 비사</span><strong class="iss-big">▶ 영상</strong><span class="iss-t">당선되고 보니 나라 금고가 비어 있었다</span></a><a class="iss-card" href="/money.html" data-ck="home-issue"><span class="iss-k">💰 국회의원 재산 1위</span><strong class="iss-big">1,368억</strong><span class="iss-t">안철수 의원 · 꼴찌는 얼마일까요?</span></a><a class="iss-card" href="/politician/JC14718Q.html" data-ck="home-issue"><span class="iss-k">📜 대표발의 1위</span><strong class="iss-big">368건</strong><span class="iss-t">윤준병 의원 · 그대로 통과한 건 6건</span></a></div>
       </div>
       <section class="nw-box" id="nwBox" hidden>
         <div class="nw-head"><h2>같은 날, 다른 헤드라인</h2><a href="/news.html" data-ck="home-news-all">전체 &rsaquo;</a></div>
@@ -362,11 +430,11 @@
         <p class="nw-note">한겨레·경향신문·오마이뉴스 / 조선일보·동아일보·데일리안 정치면. 성향은 흔히 쓰는 분류이고, 제목은 언론사가 쓴 그대로입니다.</p>
         <button type="button" class="fold-more" onclick="var b=document.getElementById('nwBox');b.classList.toggle('all');this.textContent=b.classList.contains('all')?'접기':'더보기'">더보기</button>
       </section>
-      <script src="/news.js?v=202612070211" defer></script>
+      <script src="/news.js?v=202612071118" defer></script>
       <div class="rail-block">
-        <div class="rail-head"><div><h2 class="rail-title">정치 비사</h2><div class="rail-sub">교과서엔 한 줄, 그날의 기록은 훨씬 길다 · 40편</div></div>
+        <div class="rail-head"><div><h2 class="rail-title">정치 비사</h2><div class="rail-sub">교과서엔 한 줄, 그날의 기록은 훨씬 길다 · 41편</div></div>
           <a href="/history.html" class="rail-more">전체 &rsaquo;</a></div>
-        <div class="hs-rail"><a class="hs-rcard" href="/history.html#v=kDk_tAnIvNU" data-ck="home-hist"><span class="hs-rthumb" style="background-image:url('https://i.ytimg.com/vi/kDk_tAnIvNU/mqdefault.jpg')"></span><span class="hs-rtit">군사분계선을 걸어서 넘은 대통령, 그리고 고향</span></a><a class="hs-rcard" href="/history.html#v=YuLX6ZmakWE" data-ck="home-hist"><span class="hs-rthumb" style="background-image:url('https://i.ytimg.com/vi/YuLX6ZmakWE/mqdefault.jpg')"></span><span class="hs-rtit">시장 골목과 논두렁에서 찍힌 대통령</span></a><a class="hs-rcard" href="/history.html#v=0hBoLxgHy5w" data-ck="home-hist"><span class="hs-rthumb" style="background-image:url('https://i.ytimg.com/vi/0hBoLxgHy5w/mqdefault.jpg')"></span><span class="hs-rtit">대통령이 63일 동안 멈췄던 봄</span></a><a class="hs-rcard" href="/history.html#v=X5HrcZpICQU" data-ck="home-hist"><span class="hs-rthumb" style="background-image:url('https://i.ytimg.com/vi/X5HrcZpICQU/mqdefault.jpg')"></span><span class="hs-rtit">IMF 담화와 같은 날짜에 떠난 대통령</span></a><a class="hs-rcard" href="/history.html#v=NxjOHzvSsqg" data-ck="home-hist"><span class="hs-rthumb" style="background-image:url('https://i.ytimg.com/vi/NxjOHzvSsqg/mqdefault.jpg')"></span><span class="hs-rtit">취임 11일째, 육군참모총장이 바뀐 날</span></a><a class="hs-rcard" href="/history.html#v=1nXL_yihBz8" data-ck="home-hist"><span class="hs-rthumb" style="background-image:url('https://i.ytimg.com/vi/1nXL_yihBz8/mqdefault.jpg')"></span><span class="hs-rtit">중학생이 책상 앞에 붙인 붓글씨</span></a><a class="hs-rcard" href="/history.html#v=naJayDGoowg" data-ck="home-hist"><span class="hs-rthumb" style="background-image:url('https://i.ytimg.com/vi/naJayDGoowg/mqdefault.jpg')"></span><span class="hs-rtit">증인석으로 명패를 던진 초선 의원</span></a><a class="hs-rcard" href="/history.html#v=cU-ufms_MyM" data-ck="home-hist"><span class="hs-rthumb" style="background-image:url('https://i.ytimg.com/vi/cU-ufms_MyM/mqdefault.jpg')"></span><span class="hs-rtit">거절 못 해 맡은 사건이 인생을 바꿨다</span></a><a class="hs-rcard" href="/history.html#v=Tft6zbHOmTI" data-ck="home-hist"><span class="hs-rthumb" style="background-image:url('https://i.ytimg.com/vi/Tft6zbHOmTI/mqdefault.jpg')"></span><span class="hs-rtit">장인의 과거를 알고도 결혼한 남자</span></a><a class="hs-rcard" href="/history.html#v=Klb2-S2jlxo" data-ck="home-hist"><span class="hs-rthumb" style="background-image:url('https://i.ytimg.com/vi/Klb2-S2jlxo/mqdefault.jpg')"></span><span class="hs-rtit">&quot;못난 노태우&quot; 9분의 사과, 그리고 28일</span></a></div>
+        <div class="hs-rail"><a class="hs-rcard" href="/history.html#v=BdU3IYsy1Gc" data-ck="home-hist"><span class="hs-rthumb" style="background-image:url('https://i.ytimg.com/vi/BdU3IYsy1Gc/mqdefault.jpg')"></span><span class="hs-rtit">당선되고 보니 나라 금고가 비어 있었다</span></a><a class="hs-rcard" href="/history.html#v=kDk_tAnIvNU" data-ck="home-hist"><span class="hs-rthumb" style="background-image:url('https://i.ytimg.com/vi/kDk_tAnIvNU/mqdefault.jpg')"></span><span class="hs-rtit">군사분계선을 걸어서 넘은 대통령, 그리고 고향</span></a><a class="hs-rcard" href="/history.html#v=YuLX6ZmakWE" data-ck="home-hist"><span class="hs-rthumb" style="background-image:url('https://i.ytimg.com/vi/YuLX6ZmakWE/mqdefault.jpg')"></span><span class="hs-rtit">시장 골목과 논두렁에서 찍힌 대통령</span></a><a class="hs-rcard" href="/history.html#v=0hBoLxgHy5w" data-ck="home-hist"><span class="hs-rthumb" style="background-image:url('https://i.ytimg.com/vi/0hBoLxgHy5w/mqdefault.jpg')"></span><span class="hs-rtit">대통령이 63일 동안 멈췄던 봄</span></a><a class="hs-rcard" href="/history.html#v=X5HrcZpICQU" data-ck="home-hist"><span class="hs-rthumb" style="background-image:url('https://i.ytimg.com/vi/X5HrcZpICQU/mqdefault.jpg')"></span><span class="hs-rtit">IMF 담화와 같은 날짜에 떠난 대통령</span></a><a class="hs-rcard" href="/history.html#v=NxjOHzvSsqg" data-ck="home-hist"><span class="hs-rthumb" style="background-image:url('https://i.ytimg.com/vi/NxjOHzvSsqg/mqdefault.jpg')"></span><span class="hs-rtit">취임 11일째, 육군참모총장이 바뀐 날</span></a><a class="hs-rcard" href="/history.html#v=1nXL_yihBz8" data-ck="home-hist"><span class="hs-rthumb" style="background-image:url('https://i.ytimg.com/vi/1nXL_yihBz8/mqdefault.jpg')"></span><span class="hs-rtit">중학생이 책상 앞에 붙인 붓글씨</span></a><a class="hs-rcard" href="/history.html#v=naJayDGoowg" data-ck="home-hist"><span class="hs-rthumb" style="background-image:url('https://i.ytimg.com/vi/naJayDGoowg/mqdefault.jpg')"></span><span class="hs-rtit">증인석으로 명패를 던진 초선 의원</span></a><a class="hs-rcard" href="/history.html#v=cU-ufms_MyM" data-ck="home-hist"><span class="hs-rthumb" style="background-image:url('https://i.ytimg.com/vi/cU-ufms_MyM/mqdefault.jpg')"></span><span class="hs-rtit">거절 못 해 맡은 사건이 인생을 바꿨다</span></a><a class="hs-rcard" href="/history.html#v=Tft6zbHOmTI" data-ck="home-hist"><span class="hs-rthumb" style="background-image:url('https://i.ytimg.com/vi/Tft6zbHOmTI/mqdefault.jpg')"></span><span class="hs-rtit">장인의 과거를 알고도 결혼한 남자</span></a></div>
       </div>
       </div>
       <a class="home-wall" href="/supporters.html" data-ck="home-wall">
@@ -1818,8 +1886,8 @@
     else window.addEventListener("load", start);
   })();
   </script>
-  <script src="/war.js?v=202612070211" defer></script>
-  <script src="/hub.js?v=202612070211" defer></script>
-  <script src="/motion.js?v=202612070211" defer></script>
+  <script src="/war.js?v=202612071118" defer></script>
+  <script src="/hub.js?v=202612071118" defer></script>
+  <script src="/motion.js?v=202612071118" defer></script>
 </body>
 </html>
