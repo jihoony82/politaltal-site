@@ -659,7 +659,9 @@ const PC_NICKS = ["관심시민", "데이터러버", "우리동네유권자", "�
 const PC_BAD = ["씨발", "시발", "씨바", "ㅅㅂ", "병신", "ㅂㅅ", "좆", "지랄", "개새끼", "썅", "닥쳐", "죽여", "죽인다", "살해", "테러",
   "미친놈", "미친년", "창녀", "걸레", "빨갱이", "토착왜구", "홍어", "틀딱"];
 const PC_LINK = /https?:|www\.|\.(com|net|kr|io|me|co)\b|open\.kakao/i;
-const PC_TARGET = /^(?:[pl]:[A-Za-z0-9]{4,12}|n:[a-f0-9]{16})$/;   // p:의원 코드 · l:지자체장 번호 · n:뉴스 헤드라인
+const PC_TARGET = /^(?:[pl]:[A-Za-z0-9]{4,12}|n:[a-f0-9]{16}|a:all)$/;   // p:의원 코드 · l:지자체장 번호 · n:뉴스 헤드라인 · a:all 국민 게시판(모두에게)
+// 공익자금: 시민 한마디 1개 = 100원(운영사 부담, 대표 12-07). 숨겨진 글·공식 답글·뉴스 댓글은 빼고, 한 사람이 하루 3개까지만 센다(도배로 부풀리기 방지).
+const PC_FUND_WON = 100, PC_FUND_DAY_MAX = 3;
 let PC_READY = false, PC_SALT = "";
 async function pcReady(env) {
   if (PC_READY) return;
@@ -693,6 +695,18 @@ async function handlePc(request, env, url) {
       "SELECT target, nick, body FROM pc WHERE status = 'visible' AND parent = 0 AND reports = 0 AND target NOT LIKE 'n:%' AND created_at > ? ORDER BY id DESC LIMIT 3")
       .bind(Date.now() - 7 * 86400e3).all();
     return pj({ ok: true, rows: results });
+  }
+  if (path === "/pc/board" && request.method === "GET") {         // 홈 첫머리 '국민 게시판' — 포스트잇 40장 + 공익자금 적립액
+    const { results } = await env.PUSH_DB.prepare(
+      "SELECT id, target, nick, body, likes, created_at AS at FROM pc WHERE status = 'visible' AND parent = 0 AND off = 0 AND reports < 2 AND target NOT LIKE 'n:%' ORDER BY id DESC LIMIT 40").all();
+    const f = await env.PUSH_DB.prepare(
+      "SELECT COALESCE(SUM(MIN(c, ?)), 0) AS n, COUNT(DISTINCT ip_hash) AS people FROM (SELECT ip_hash, COUNT(*) AS c FROM pc WHERE status = 'visible' AND off = 0 AND target NOT LIKE 'n:%' GROUP BY ip_hash, (created_at + 32400000) / 86400000)")
+      .bind(PC_FUND_DAY_MAX).first();
+    const k = new Date(Date.now() + 9 * 3600e3), m0 = Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), 1) - 9 * 3600e3;   // 이번 달 1일 0시(한국 시각)
+    const fm = await env.PUSH_DB.prepare(
+      "SELECT COALESCE(SUM(MIN(c, ?)), 0) AS n FROM (SELECT COUNT(*) AS c FROM pc WHERE status = 'visible' AND off = 0 AND target NOT LIKE 'n:%' AND created_at >= ? GROUP BY ip_hash, (created_at + 32400000) / 86400000)")
+      .bind(PC_FUND_DAY_MAX, m0).first();
+    return pj({ ok: true, rows: results, fund: f.n * PC_FUND_WON, month: fm.n * PC_FUND_WON, n: f.n, unit: PC_FUND_WON, open: await pcOpen(env) });
   }
   if (path === "/pc/list" && request.method === "GET") {
     const t = url.searchParams.get("t") || "";
