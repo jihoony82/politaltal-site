@@ -3924,6 +3924,21 @@ a.post-card .post-cta {
 .lh-rate-fill { height:100%; background:linear-gradient(90deg,#14b8a6,#0f766e); border-radius:7px; }
 .lh-rate-num { font-size:14px; font-weight:900; color:#0f766e; width:58px; text-align:right; }
 .lh-meta { font-size:11.5px; color:var(--color-text-soft); margin-bottom:10px; }
+/* 숫자로 보는 우리 지역(대표 12-07: 단체장 페이지가 비어 보인다 → 공공데이터) */
+.lnum { margin: 14px 0 12px; padding: 14px; border-radius: 18px; background: #f6f4f3; border: 1px solid #e1dcd2; }
+.lnum-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 10px; }
+.lnum-h b { font-size: 16px; font-weight: 900; color: #354846; }
+.lnum-h small { font-size: 11.5px; color: #6b7472; }
+.lnum-g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.lnum-c { padding: 11px 12px; border-radius: 14px; background: #fff; box-shadow: 0 2px 8px rgba(53,72,70,.07); animation: hubIn .45s cubic-bezier(.2,.7,.2,1) both; }
+.lnum-c:nth-child(2) { animation-delay: .06s; } .lnum-c:nth-child(3) { animation-delay: .12s; } .lnum-c:nth-child(4) { animation-delay: .18s; }
+.lnum-c span { display: block; font-size: 12px; color: #5b6664; font-weight: 700; }
+.lnum-c b { display: block; margin: 2px 0 1px; font-size: 21px; font-weight: 900; color: #1f2a29; letter-spacing: -.02em; }
+.lnum-c b.hl { color: #f08a3c; }
+.lnum-c em { display: block; font-style: normal; font-size: 11.5px; color: #6b7472; line-height: 1.4; }
+.lnum-bar { height: 6px; margin-top: 6px; border-radius: 99px; background: #e1dcd2; overflow: hidden; }
+.lnum-bar i { display: block; height: 100%; background: #354846; border-radius: 99px; }
+.lnum-src { margin: 10px 2px 0; font-size: 11px; color: #6b7472; line-height: 1.5; }
 .lh-index-hero { background: linear-gradient(135deg,#0f766e 0%,#115e59 100%); color:#fff; border-radius:16px; padding:22px 20px; margin:6px 0 14px; }
 .lh-ih-kicker { font-size:12px; font-weight:700; color:#a7f3d0; margin-bottom:6px; }
 .lh-ih-title { font-size:24px; font-weight:900; margin:0 0 8px; letter-spacing:-.5px; }
