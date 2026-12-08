@@ -671,6 +671,10 @@ async function pcReady(env) {
     env.PUSH_DB.prepare("CREATE TABLE IF NOT EXISTS pc_likes (cid INTEGER NOT NULL, ip_hash TEXT NOT NULL, PRIMARY KEY (cid, ip_hash))"),
     env.PUSH_DB.prepare("CREATE TABLE IF NOT EXISTS pc_reports (cid INTEGER NOT NULL, ip_hash TEXT NOT NULL, PRIMARY KEY (cid, ip_hash))"),
     env.PUSH_DB.prepare("CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT NOT NULL)"),
+    // 글쓴이 차단(앱 심사 1.2, 12-08): dv = 차단한 기기(브라우저 저장 무작위 번호), au = 차단당한 글쓴이 ip_hash — 그 기기에서만 그 사람 글이 안 보인다
+    env.PUSH_DB.prepare("CREATE TABLE IF NOT EXISTS pc_blocks (dv TEXT NOT NULL, au TEXT NOT NULL, cid INTEGER NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (dv, au))"),
+    // 운영자가 막은 글쓴이 — 새 글을 못 쓴다
+    env.PUSH_DB.prepare("CREATE TABLE IF NOT EXISTS pc_ban (ip_hash TEXT PRIMARY KEY, cid INTEGER NOT NULL, at INTEGER NOT NULL)"),
   ]);
   await env.PUSH_DB.prepare("ALTER TABLE pc ADD COLUMN badge INTEGER NOT NULL DEFAULT 0").run().catch(() => {});   // 후원자 자리 번호(0=없음)
   await env.PUSH_DB.prepare("ALTER TABLE pc ADD COLUMN team TEXT NOT NULL DEFAULT ''").run().catch(() => {});        // 글쓴이 진영 b·w·r
@@ -690,15 +694,17 @@ async function handlePc(request, env, url) {
   await pcReady(env);
   const path = url.pathname.replace(/\/+$/, "");
   const who = await sha16(PC_SALT + (request.headers.get("cf-connecting-ip") || "local"));
+  const dvRaw = request.headers.get("x-pt-dv") || "", dv = /^[a-f0-9-]{36}$/.test(dvRaw) ? dvRaw : "-";
+  const NOBLK = " AND ip_hash NOT IN (SELECT au FROM pc_blocks WHERE dv = ?)";
   if (path === "/pc/recent" && request.method === "GET") {        // 홈 '방금 올라온 한마디' — 신고 없는 최근 7일 댓글 3개
     const { results } = await env.PUSH_DB.prepare(
-      "SELECT target, nick, body FROM pc WHERE status = 'visible' AND parent = 0 AND reports = 0 AND target NOT LIKE 'n:%' AND created_at > ? ORDER BY id DESC LIMIT 3")
-      .bind(Date.now() - 7 * 86400e3).all();
+      "SELECT target, nick, body FROM pc WHERE status = 'visible' AND parent = 0 AND reports = 0 AND target NOT LIKE 'n:%' AND created_at > ?" + NOBLK + " ORDER BY id DESC LIMIT 3")
+      .bind(Date.now() - 7 * 86400e3, dv).all();
     return pj({ ok: true, rows: results });
   }
   if (path === "/pc/board" && request.method === "GET") {         // 홈 첫머리 '국민 게시판' — 포스트잇 40장 + 공익자금 적립액
     const { results } = await env.PUSH_DB.prepare(
-      "SELECT id, target, nick, body, likes, created_at AS at FROM pc WHERE status = 'visible' AND parent = 0 AND off = 0 AND reports < 2 AND target NOT LIKE 'n:%' ORDER BY id DESC LIMIT 40").all();
+      "SELECT id, target, nick, body, likes, created_at AS at FROM pc WHERE status = 'visible' AND parent = 0 AND off = 0 AND reports < 2 AND target NOT LIKE 'n:%'" + NOBLK + " ORDER BY id DESC LIMIT 40").bind(dv).all();
     const f = await env.PUSH_DB.prepare(
       "SELECT COALESCE(SUM(MIN(c, ?)), 0) AS n, COUNT(DISTINCT ip_hash) AS people FROM (SELECT ip_hash, COUNT(*) AS c FROM pc WHERE status = 'visible' AND off = 0 AND target NOT LIKE 'n:%' GROUP BY ip_hash, (created_at + 32400000) / 86400000)")
       .bind(PC_FUND_DAY_MAX).first();
@@ -714,7 +720,7 @@ async function handlePc(request, env, url) {
     // ponytail: 댓글·답글 합쳐 최근 300개만 내려보낸다 — 넘어서면 '이전 댓글 더 보기'(페이지 나눔)를 붙일 것
     const { results } = await env.PUSH_DB.prepare(
       "SELECT id, parent, nick, body, likes, badge, team, off, pin, created_at AS at, EXISTS(SELECT 1 FROM pc_likes l WHERE l.cid = pc.id AND l.ip_hash = ?) AS liked " +
-      "FROM pc WHERE target = ? AND status = 'visible' ORDER BY id DESC LIMIT 300").bind(who, t).all();
+      "FROM pc WHERE target = ? AND status = 'visible'" + NOBLK + " ORDER BY id DESC LIMIT 300").bind(who, t, dv).all();
     const { n } = await env.PUSH_DB.prepare("SELECT COUNT(*) AS n FROM pc WHERE target = ? AND status = 'visible'").bind(t).first();
     return pj({ ok: true, open: await pcOpen(env), total: n, rows: results, office: await ofcPublic(env, t, url.origin) });
   }
@@ -727,6 +733,7 @@ async function handlePc(request, env, url) {
     const parent = b.parent == null ? 0 : b.parent;
     if (b.hp || !PC_TARGET.test(t) || body.length < 2 || body.length > 300 || !Number.isInteger(parent) || parent < 0) return pj({ ok: false, error: "invalid" }, 400);
     if (!(await pcOpen(env))) return pj({ ok: false, error: "closed" }, 403);
+    if (await env.PUSH_DB.prepare("SELECT 1 FROM pc_ban WHERE ip_hash = ?").bind(who).first()) return pj({ ok: false, error: "banned" }, 403);
     if (t.startsWith("n:")) { await newsReady(env); if (!(await env.PUSH_DB.prepare("SELECT id FROM news WHERE id = ?").bind(t.slice(2)).first())) return pj({ ok: false, error: "invalid" }, 400); }
     if (parent && !(await env.PUSH_DB.prepare("SELECT id FROM pc WHERE id = ? AND target = ? AND parent = 0 AND status = 'visible'").bind(parent, t).first()))
       return pj({ ok: false, error: "invalid" }, 400);
@@ -753,6 +760,19 @@ async function handlePc(request, env, url) {
     if (!liked) await env.PUSH_DB.prepare("DELETE FROM pc_likes WHERE cid = ? AND ip_hash = ?").bind(b.id, who).run();
     const row = await env.PUSH_DB.prepare("UPDATE pc SET likes = MAX(0, likes + ?) WHERE id = ? RETURNING likes").bind(liked ? 1 : -1, b.id).first();
     return pj({ ok: true, liked, likes: row.likes });
+  }
+  if (path === "/pc/block" && Number.isInteger(b.id) && /^[a-f0-9-]{36}$/.test(String(b.dv || ""))) {   // 글쓴이 차단 = 이 기기에서 그 사람 글 전부 숨김 + 운영자에게 신고로 알림
+    const c = await env.PUSH_DB.prepare("SELECT ip_hash FROM pc WHERE id = ? AND off = 0").bind(b.id).first();
+    if (!c || c.ip_hash === who) return pj({ ok: false, error: "invalid" }, 400);
+    await env.PUSH_DB.prepare("INSERT OR IGNORE INTO pc_blocks (dv, au, cid, at) VALUES (?, ?, ?, ?)").bind(b.dv, c.ip_hash, b.id, Date.now()).run();
+    const ins = await env.PUSH_DB.prepare("INSERT OR IGNORE INTO pc_reports (cid, ip_hash) VALUES (?, ?)").bind(b.id, who).run();
+    if (ins.meta.changes) await env.PUSH_DB.prepare(
+      "UPDATE pc SET reports = reports + 1, status = CASE WHEN reports + 1 >= 3 AND off = 0 THEN 'hidden' ELSE status END WHERE id = ?").bind(b.id).run();
+    return pj({ ok: true });
+  }
+  if (path === "/pc/unblock" && /^[a-f0-9-]{36}$/.test(String(b.dv || ""))) {   // 이 기기의 차단 모두 풀기
+    await env.PUSH_DB.prepare("DELETE FROM pc_blocks WHERE dv = ?").bind(b.dv).run();
+    return pj({ ok: true });
   }
   if (path === "/pc/report" && Number.isInteger(b.id)) {
     const ins = await env.PUSH_DB.prepare("INSERT OR IGNORE INTO pc_reports (cid, ip_hash) VALUES (?, ?)").bind(b.id, who).run();
@@ -1710,9 +1730,16 @@ async function handleLedger(request, env, url) {
         "SELECT id, target, parent, nick, body, status, reports, likes, off, orep, created_at FROM pc ORDER BY (status = 'visible' AND orep != '') DESC, (status = 'visible' AND reports > 0) DESC, id DESC LIMIT 200").all();
       return pj({ ok: true, open: await pcOpen(env), rows: results });
     }
-    if (body.op === "pc_act" && Number.isInteger(body.id) && ["hide", "show", "delete"].includes(body.action)) {
+    if (body.op === "pc_act" && Number.isInteger(body.id) && ["hide", "show", "delete", "ban"].includes(body.action)) {
       await pcReady(env);
       const id = body.id, db = env.PUSH_DB;
+      if (body.action === "ban") {                                            // 글쓴이 막기: 새 글 금지 + 그 사람 글 전부 숨김
+        const c = await db.prepare("SELECT ip_hash FROM pc WHERE id = ? AND off = 0").bind(id).first();
+        if (!c) return pj({ ok: false, error: "invalid" }, 400);
+        await db.batch([db.prepare("INSERT OR REPLACE INTO pc_ban (ip_hash, cid, at) VALUES (?, ?, ?)").bind(c.ip_hash, id, Date.now()),
+          db.prepare("UPDATE pc SET status = 'hidden' WHERE ip_hash = ? AND off = 0").bind(c.ip_hash)]);
+        return pj({ ok: true });
+      }
       if (body.action === "hide") await db.prepare("UPDATE pc SET status = 'hidden' WHERE id = ?").bind(id).run();
       else if (body.action === "show") await db.batch([                      // 다시 공개하면 신고 기록도 비운다(곧바로 또 숨지 않게)
         db.prepare("DELETE FROM pc_reports WHERE cid = ?").bind(id),

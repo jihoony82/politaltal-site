@@ -687,6 +687,7 @@
           const btn = (cls, text, action) => { const x = document.createElement('button'); x.className = cls; x.textContent = text; x.onclick = () => pcAct(r.id, action); acts.appendChild(x); };
           r.status === 'hidden' ? btn('unhide', '다시 공개', 'show') : btn('hide', '숨기기', 'hide');
           btn('delete', '삭제', 'delete');
+          if (!r.off) btn('delete', '글쓴이 막기', 'ban');
           it.appendChild(acts); box.appendChild(it);
         }
         if (!more && d.rows.length > 10) {
@@ -700,6 +701,7 @@
       const r = PC_ROWS.find(x => x.id === id);
       if (!r) return;
       if (action === 'delete' && !confirm('이 글을 지울까요? 달린 답글도 함께 지워지고 되돌릴 수 없습니다.')) return;
+      if (action === 'ban' && !confirm('이 글쓴이를 막을까요? 새 글을 쓸 수 없고, 지금까지 쓴 글도 모두 숨겨집니다.')) return;
       await lgApi({ op:'pc_act', id, action });
       pcLoad();
     }
