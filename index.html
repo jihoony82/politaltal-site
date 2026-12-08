@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <script>if(/PolitaltalApp/.test(navigator.userAgent)){var E=document.documentElement,L={ios:true,android:true},S={ios:false,android:false},P=/iPhone|iPad|iPod/.test(navigator.userAgent)?'ios':'android';E.classList.add('in-app');if(!L[P])E.classList.add('no-iap');if(!S[P])E.classList.add('no-sm');if(/^[/](community|post|login|data([.]html)?$)/.test(location.pathname)||(!L[P]&&/^[/](donate|transparency|supporters)/.test(location.pathname))||(!S[P]&&/^[/]sinmungo/.test(location.pathname)))location.replace('/');}</script>
+  <script>if(/PolitaltalApp/.test(navigator.userAgent)){var E=document.documentElement,L={ios:true,android:true},S={ios:false,android:false},U={ios:false,android:false},P=/iPhone|iPad|iPod/.test(navigator.userAgent)?'ios':'android';E.classList.add('in-app');if(!L[P])E.classList.add('no-iap');if(!S[P])E.classList.add('no-sm');if(!U[P])E.classList.add('no-ugc');if(/^[/](community|post|login|data([.]html)?$)/.test(location.pathname)||(!L[P]&&/^[/](donate|transparency|supporters)/.test(location.pathname))||(!S[P]&&/^[/]sinmungo/.test(location.pathname)))location.replace('/');}</script>
   <title>정치탈탈 - 내 지역구 의원, 진짜 일하고 있나요?</title>
   <meta name="description" content="공공데이터로 검증하는 제22대 국회 300명의 진짜 의정활동. 내가 뽑은 의원, 진짜 일하고 있나요?">
   <meta name="keywords" content="정치탈탈,국회의원 검색,내 지역구 의원,22대 국회의원,의정활동,출석률,발의 법안,표결,재산공개,공공데이터">
@@ -36,20 +36,20 @@
   <meta name="twitter:description" content="공공데이터로 검증하는 제22대 국회 300명의 진짜 의정활동. 내가 뽑은 의원, 진짜 일하고 있나요?">
   <meta name="twitter:image" content="https://politaltal.com/images/og-bigdata.png?v=2">
 
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=202612081615">
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png?v=202612081615">
-  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16.png?v=202612081615">
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png?v=202612081615">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=202612081924">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png?v=202612081924">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16.png?v=202612081924">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png?v=202612081924">
   <meta name="theme-color" content="#0a2540">
-  <link rel="stylesheet" href="/styles.css?v=202612081615">
+  <link rel="stylesheet" href="/styles.css?v=202612081924">
   <script>document.documentElement.classList.add("hub-js")</script><!-- 박스→카드: JS 없는 검색로봇은 전체 내용을 그대로 읽는다 -->
   <!-- PWA manifest (홈 화면 추가 시 사용 — 캐시 무력화 헬퍼) -->
-  <link rel="manifest" href="/manifest.json?v=202612081615">
+  <link rel="manifest" href="/manifest.json?v=202612081924">
   <!-- 캐시 무력화 (홈 화면 추가 사용자의 PWA 캐시도 강제 갱신) -->
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <meta name="build-id" content="202612081615">
+  <meta name="build-id" content="202612081924">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="정치탈탈">
@@ -284,7 +284,7 @@
     </section>
 
     <div class="container">
-      <section class="pb web-only" id="pbBox" aria-label="국민 게시판">
+      <section class="pb" id="pbBox" aria-label="국민 게시판">
         <span class="pb-kick">📌 국민 게시판</span>
         <h2 class="pb-title">정치는 <em>국민이 스스로</em><br>만들어 갑니다</h2>
         <p class="pb-sub">정치인에게, 또는 우리 모두에게 하고 싶은 말을 붙여 주세요.<br>한마디가 붙을 때마다 정치탈탈이 공익자금 100원을 모읍니다.</p>
@@ -300,7 +300,30 @@
         <p class="pb-rule">· 공익자금은 정치탈탈 운영사가 부담하며, 한 사람이 하루 3개까지 적립됩니다. 신고로 숨겨진 글은 빠집니다.<br>· 모인 금액과 쓰인 곳은 매달 이 자리에 공개합니다. · 욕설·개인정보·광고는 자동으로 막히고, 3명이 신고하면 숨겨집니다.</p>
       </section>
       <script>
-      (function () {
+      window.PTU = window.PTU || (function () {   /* 시민 글 공용(12-08 앱 심사 1.2): 기기 번호·차단·앱 이용수칙 동의 */
+  var H = document.documentElement;
+  function dv() { try { var v = localStorage.getItem('pt_dv'); if (!v) { v = crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, function () { return (Math.random() * 16 | 0).toString(16); }); localStorage.setItem('pt_dv', v); } return v; } catch (e) { return ''; } }
+  return {
+    get: function (u) { return fetch(u, { headers: { 'x-pt-dv': dv() } }).then(function (r) { return r.json(); }); },
+    report: function (id) {
+      if (!confirm('이 글을 신고할까요?\n운영자가 확인해 지웁니다.')) return Promise.resolve(false);
+      return fetch('/pc/report', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: id }) }).then(function () { return true; }, function () { return false; });
+    },
+    block: function (id) {
+      if (!confirm('이 글쓴이를 차단할까요?\n이 기기에서 이 사람이 쓴 글이 모두 안 보이고, 운영자에게도 신고로 알려집니다.')) return Promise.resolve(false);
+      return fetch('/pc/block', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: id, dv: dv() }) })
+        .then(function (r) { return r.json(); }).then(function (d) { if (!d.ok) alert('차단하지 못했습니다. 잠시 뒤 다시 해 주세요.'); return !!d.ok; }, function () { return false; });
+    },
+    agree: function () {
+      if (!H.classList.contains('in-app')) return true;
+      try { if (localStorage.getItem('pt_agree')) return true; } catch (e) {}
+      var ok = confirm('시민 글 이용수칙\n\n· 욕설·혐오·비방·허위사실·개인정보·광고는 올릴 수 없습니다.\n· 어긴 글은 운영자가 24시간 안에 지우고, 글쓴이는 글을 쓸 수 없게 됩니다.\n· 불쾌한 글은 「신고」나 「차단」으로 알려 주세요.\n\n이 수칙에 동의하고 글을 올릴까요?');
+      if (ok) try { localStorage.setItem('pt_agree', '1'); } catch (e) {}
+      return ok;
+    }
+  };
+})();
+(function () {
         var box = document.getElementById('pbBox'); if (!box) return;
         var wall = document.getElementById('pbWall'), more = document.getElementById('pbMore'), form = document.getElementById('pbForm'), msg = document.getElementById('pbMsg');
         var fund = 0, month = 0, unit = 100, names = {}, shown = 8;
@@ -319,6 +342,11 @@
           var by = document.createElement('div'); by.className = 'pb-by';
           var w = document.createElement('span'); w.textContent = r.nick; var t = document.createElement('span'); t.textContent = ago(r.at);
           by.appendChild(w); by.appendChild(t); a.appendChild(to); a.appendChild(b); a.appendChild(by);
+          var ac = document.createElement('div'); ac.className = 'pb-acts';
+          var mk = function (label, fn) { var x = document.createElement('button'); x.type = 'button'; x.textContent = label; x.onclick = function (e) { e.preventDefault(); e.stopPropagation(); fn(x); }; ac.appendChild(x); };
+          mk('신고', function (x) { PTU.report(r.id).then(function (ok) { if (ok) { x.textContent = '신고됨'; x.disabled = true; } }); });
+          mk('차단', function () { PTU.block(r.id).then(function (ok) { if (ok) load(); }); });
+          a.appendChild(ac);
           return a;
         };
         var rows = [];
@@ -329,17 +357,19 @@
         };
         more.onclick = function () { shown += 12; draw(); };
         window.__pcN = window.__pcN || fetch('/data/pc-names.json').then(function (r) { return r.json(); });
-        Promise.all([fetch('/pc/board').then(function (r) { return r.json(); }), window.__pcN]).then(function (res) {
+        var load = function () { Promise.all([PTU.get('/pc/board'), window.__pcN]).then(function (res) {
           var d = res[0]; names = res[1] || {};
           if (!d.ok) return;
           fund = d.fund || 0; month = d.month || 0; unit = d.unit || 100; paint();
           rows = (d.rows || []).filter(function (r) { return r.target === 'a:all' || names[r.target]; }); draw();
           if (d.open === false) { form.hidden = true; }
-        }).catch(function () {});
-        var ERR = { slow: '잠시 뒤에 다시 붙여 주세요 (30초에 1개, 하루 20개까지).', link: '주소(링크)는 붙일 수 없어요.', bad: '욕설·혐오 표현은 붙일 수 없어요.', closed: '지금은 글 받기를 잠시 멈췄어요.', invalid: '두 글자 이상 300자 이하로 적어 주세요.' };
+        }).catch(function () {}); };
+        load();
+        var ERR = { banned: '이용수칙을 어겨 글을 쓸 수 없어요.', slow: '잠시 뒤에 다시 붙여 주세요 (30초에 1개, 하루 20개까지).', link: '주소(링크)는 붙일 수 없어요.', bad: '욕설·혐오 표현은 붙일 수 없어요.', closed: '지금은 글 받기를 잠시 멈췄어요.', invalid: '두 글자 이상 300자 이하로 적어 주세요.' };
         form.onsubmit = function (e) {
           e.preventDefault();
           var text = form.body.value.trim(); if (text.length < 2) { msg.textContent = ERR.invalid; return; }
+          if (!PTU.agree()) return;
           var btn = form.querySelector('button'); btn.disabled = true; msg.textContent = '';
           fetch('/pc/post', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ t: 'a:all', body: text, hp: form.hp.value }) })
             .then(function (r) { return r.json(); }).then(function (d) {
@@ -363,10 +393,33 @@
         <div id="pcrList"></div>
       </div>
       <script>
-      (function () {
+      window.PTU = window.PTU || (function () {   /* 시민 글 공용(12-08 앱 심사 1.2): 기기 번호·차단·앱 이용수칙 동의 */
+  var H = document.documentElement;
+  function dv() { try { var v = localStorage.getItem('pt_dv'); if (!v) { v = crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, function () { return (Math.random() * 16 | 0).toString(16); }); localStorage.setItem('pt_dv', v); } return v; } catch (e) { return ''; } }
+  return {
+    get: function (u) { return fetch(u, { headers: { 'x-pt-dv': dv() } }).then(function (r) { return r.json(); }); },
+    report: function (id) {
+      if (!confirm('이 글을 신고할까요?\n운영자가 확인해 지웁니다.')) return Promise.resolve(false);
+      return fetch('/pc/report', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: id }) }).then(function () { return true; }, function () { return false; });
+    },
+    block: function (id) {
+      if (!confirm('이 글쓴이를 차단할까요?\n이 기기에서 이 사람이 쓴 글이 모두 안 보이고, 운영자에게도 신고로 알려집니다.')) return Promise.resolve(false);
+      return fetch('/pc/block', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: id, dv: dv() }) })
+        .then(function (r) { return r.json(); }).then(function (d) { if (!d.ok) alert('차단하지 못했습니다. 잠시 뒤 다시 해 주세요.'); return !!d.ok; }, function () { return false; });
+    },
+    agree: function () {
+      if (!H.classList.contains('in-app')) return true;
+      try { if (localStorage.getItem('pt_agree')) return true; } catch (e) {}
+      var ok = confirm('시민 글 이용수칙\n\n· 욕설·혐오·비방·허위사실·개인정보·광고는 올릴 수 없습니다.\n· 어긴 글은 운영자가 24시간 안에 지우고, 글쓴이는 글을 쓸 수 없게 됩니다.\n· 불쾌한 글은 「신고」나 「차단」으로 알려 주세요.\n\n이 수칙에 동의하고 글을 올릴까요?');
+      if (ok) try { localStorage.setItem('pt_agree', '1'); } catch (e) {}
+      return ok;
+    }
+  };
+})();
+(function () {
         var box = document.getElementById('pcRecent');
         window.__pcN = window.__pcN || fetch('/data/pc-names.json').then(function (r) { return r.json(); });
-        Promise.all([fetch('/pc/recent').then(function (r) { return r.json(); }), window.__pcN])
+        Promise.all([PTU.get('/pc/recent'), window.__pcN])
           .then(function (res) {
             var rows = (res[0].rows || []).filter(function (r) { return res[1][r.target]; }), list = document.getElementById('pcrList');
             if (rows.length < 3) return;
@@ -427,7 +480,7 @@
         <p class="nw-note">한겨레·경향신문·오마이뉴스 / 조선일보·동아일보·데일리안 정치면. 성향은 흔히 쓰는 분류이고, 제목은 언론사가 쓴 그대로입니다.</p>
         <button type="button" class="fold-more" onclick="var b=document.getElementById('nwBox');b.classList.toggle('all');this.textContent=b.classList.contains('all')?'접기':'더보기'">더보기</button>
       </section>
-      <script src="/news.js?v=202612081615" defer></script>
+      <script src="/news.js?v=202612081924" defer></script>
       <div class="rail-block">
         <div class="rail-head"><div><h2 class="rail-title">정치 비사</h2><div class="rail-sub">교과서엔 한 줄, 그날의 기록은 훨씬 길다 · 46편</div></div>
           <a href="/history.html" class="rail-more">전체 &rsaquo;</a></div>
@@ -1883,8 +1936,8 @@
     else window.addEventListener("load", start);
   })();
   </script>
-  <script src="/war.js?v=202612081615" defer></script>
-  <script src="/hub.js?v=202612081615" defer></script>
-  <script src="/motion.js?v=202612081615" defer></script>
+  <script src="/war.js?v=202612081924" defer></script>
+  <script src="/hub.js?v=202612081924" defer></script>
+  <script src="/motion.js?v=202612081924" defer></script>
 </body>
 </html>

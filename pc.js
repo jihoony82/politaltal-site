@@ -1,4 +1,27 @@
 /* 정치인 한마디: 댓글·답글·공감 + 인증된 의원실 공식 답글 — prototype/generate.py 의 PC_JS 에서 만든다. 저장은 worker.js /pc/* · 의원실은 /ofc/* */
+window.PTU = window.PTU || (function () {   /* 시민 글 공용(12-08 앱 심사 1.2): 기기 번호·차단·앱 이용수칙 동의 */
+  var H = document.documentElement;
+  function dv() { try { var v = localStorage.getItem('pt_dv'); if (!v) { v = crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, function () { return (Math.random() * 16 | 0).toString(16); }); localStorage.setItem('pt_dv', v); } return v; } catch (e) { return ''; } }
+  return {
+    get: function (u) { return fetch(u, { headers: { 'x-pt-dv': dv() } }).then(function (r) { return r.json(); }); },
+    report: function (id) {
+      if (!confirm('이 글을 신고할까요?\n운영자가 확인해 지웁니다.')) return Promise.resolve(false);
+      return fetch('/pc/report', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: id }) }).then(function () { return true; }, function () { return false; });
+    },
+    block: function (id) {
+      if (!confirm('이 글쓴이를 차단할까요?\n이 기기에서 이 사람이 쓴 글이 모두 안 보이고, 운영자에게도 신고로 알려집니다.')) return Promise.resolve(false);
+      return fetch('/pc/block', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: id, dv: dv() }) })
+        .then(function (r) { return r.json(); }).then(function (d) { if (!d.ok) alert('차단하지 못했습니다. 잠시 뒤 다시 해 주세요.'); return !!d.ok; }, function () { return false; });
+    },
+    agree: function () {
+      if (!H.classList.contains('in-app')) return true;
+      try { if (localStorage.getItem('pt_agree')) return true; } catch (e) {}
+      var ok = confirm('시민 글 이용수칙\n\n· 욕설·혐오·비방·허위사실·개인정보·광고는 올릴 수 없습니다.\n· 어긴 글은 운영자가 24시간 안에 지우고, 글쓴이는 글을 쓸 수 없게 됩니다.\n· 불쾌한 글은 「신고」나 「차단」으로 알려 주세요.\n\n이 수칙에 동의하고 글을 올릴까요?');
+      if (ok) try { localStorage.setItem('pt_agree', '1'); } catch (e) {}
+      return ok;
+    }
+  };
+})();
 (function () {
   var box = document.getElementById("pcBox");
   if (!box) return;
@@ -7,7 +30,7 @@
       count = $("pcCount"), sortBtn = $("pcSort");
   var tops = [], kids = {}, total = 0, all = false, byLikes = false, open = true, shown = {};
   var ERR = { bad: "욕설·비방 표현이 들어 있어 올릴 수 없습니다.", link: "링크는 올릴 수 없습니다.", slow: "잠시 뒤에 다시 남겨 주세요.",
-              closed: "지금은 댓글을 받지 않습니다.", invalid: "2자 이상 300자 이하로 적어 주세요." };
+              closed: "지금은 댓글을 받지 않습니다.", invalid: "2자 이상 300자 이하로 적어 주세요.", banned: "이용수칙을 어겨 글을 쓸 수 없습니다." };
 
   function send(path, body) {
     return fetch(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
@@ -95,6 +118,7 @@
   }
 
   function post(text, parent, button, out, done) {
+    if (!PTU.agree()) return;
     button.disabled = true; out.textContent = "";
     var sup = ""; try { sup = localStorage.getItem("pt_sup") || ""; } catch (e) {}   /* 후원자의 벽에 이름을 남긴 기기 — 승인됐으면 배지 */
     var team = (window.PTW && PTW.team()) || "";                                     /* 내 편 색으로 댓글 테두리 + 진영 화력 +2 */
@@ -128,10 +152,17 @@
     acts.appendChild(like);
     if (!isReply) acts.appendChild(btn("pc-act", shown[r.id] ? "답글 접기" : "답글" + (n ? " " + n : ""), function () { shown[r.id] = !shown[r.id]; draw(); }));
     var rep = btn("pc-report", "신고", function () {
-      if (!confirm("이 글을 신고할까요?")) return;
-      send("/pc/report", { id: r.id }).then(function () { rep.textContent = "신고됨"; rep.disabled = true; }).catch(function () {});
+      PTU.report(r.id).then(function (ok) { if (ok) { rep.textContent = "신고됨"; rep.disabled = true; } });
     });
-    acts.appendChild(rep); it.appendChild(acts);
+    acts.appendChild(rep);
+    if (!r.off) acts.appendChild(btn("pc-report pc-block", "차단", function () {      /* 같은 페이지에선 같은 별명 = 같은 사람 → 바로 걷어낸다 */
+      PTU.block(r.id).then(function (ok) {
+        if (!ok) return;
+        var gone = function (x) { return x.nick !== r.nick || x.off; };
+        tops = tops.filter(gone); Object.keys(kids).forEach(function (k) { kids[k] = kids[k].filter(gone); }); draw();
+      });
+    }));
+    it.appendChild(acts);
     if (!isReply && !r.off && relayOk()) { var rr = el("div", "pc-relay-row web-only"); relayButtons(r.body, rr, false); it.appendChild(rr); }
     if (!isReply && shown[r.id]) {
       var wrap = el("div", "pc-replies");
@@ -220,7 +251,7 @@
     ev.preventDefault();
     post(form.body.value, 0, form.querySelector("button"), msg, function () { form.body.value = ""; });
   });
-  fetch("/pc/list?t=" + encodeURIComponent(T)).then(function (r) { return r.json(); }).then(function (d) {
+  PTU.get("/pc/list?t=" + encodeURIComponent(T)).then(function (d) {
     if (!d.ok) return;
     open = d.open; total = d.total;
     tops = d.rows.filter(function (r) { return !r.parent; });                     // 최신순으로 내려온다
