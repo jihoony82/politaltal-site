@@ -1724,6 +1724,12 @@ async function handleLedger(request, env, url) {
       return pj({ ok: true });
     }
     if (body.op === "stats") return pj(await statsSummary(env));
+    if (body.op === "stats_day" && /^\d{4}-\d{2}-\d{2}$/.test(String(body.day || ""))) {   // 하루치 유입·페이지·클릭(방문 급증 원인 보기)
+      await statsReady(env);
+      const { results } = await env.PUSH_DB.prepare(
+        "SELECT kind, key, n FROM (SELECT kind, key, n, ROW_NUMBER() OVER (PARTITION BY kind ORDER BY n DESC) AS rk FROM stats WHERE day = ?) WHERE rk <= 40").bind(body.day).all();
+      return pj({ ok: true, rows: results });
+    }
     if (body.op === "pc_list") {
       await pcReady(env);
       const { results } = await env.PUSH_DB.prepare(
