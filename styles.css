@@ -2226,6 +2226,10 @@ a:hover { text-decoration: underline; }
 .pv-nav a[aria-current="true"] { background: var(--color-primary); color: #fff; }
 .pv-sec { padding: 0; scroll-margin-top: calc(124px + env(safe-area-inset-top)); }
 .in-app .pv-nav { top: env(safe-area-inset-top); }
+.ofc-ask { background: var(--color-primary, #0f2a4a); color: #fff; border-radius: 16px; padding: 16px 18px; margin: 4px 0 14px; box-shadow: 0 6px 18px rgba(15,42,74,.18); }
+.ofc-ask p { font-size: 13.5px; line-height: 1.65; margin: 0 0 12px; color: rgba(255,255,255,.88); word-break: keep-all; }
+.ofc-ask p b { display: block; font-size: 16px; color: #fff; margin-bottom: 4px; }
+.ofc-ask-btn { display: block; text-align: center; background: #f08a3c; color: #fff !important; border-radius: 12px; padding: 12px 14px; font-size: 15px; font-weight: 800; text-decoration: none; }
 .ofc-cta { background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 14px; padding: 16px; margin: 0 0 12px; }
 .ofc-cta b { font-size: 15px; }
 .ofc-cta p { font-size: 13px; color: var(--color-text-soft); line-height: 1.6; margin: 6px 0 10px; }

@@ -4027,23 +4027,23 @@
     </image:image>
   </url>
   <url>
-    <loc>https://politaltal.com/politician/H7X3372O</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://politaltal.com/images/politicians/H7X3372O.jpg</image:loc>
-      <image:title>박지원 의원</image:title>
-      <image:caption>제22대 국회의원 박지원 의정활동 데이터</image:caption>
-    </image:image>
-  </url>
-  <url>
     <loc>https://politaltal.com/politician/8BF5855P</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <image:image>
       <image:loc>https://politaltal.com/images/politicians/8BF5855P.jpg</image:loc>
+      <image:title>박지원 의원</image:title>
+      <image:caption>제22대 국회의원 박지원 의정활동 데이터</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://politaltal.com/politician/H7X3372O</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://politaltal.com/images/politicians/H7X3372O.jpg</image:loc>
       <image:title>박지원 의원</image:title>
       <image:caption>제22대 국회의원 박지원 의정활동 데이터</image:caption>
     </image:image>
