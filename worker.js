@@ -1730,6 +1730,13 @@ async function handleLedger(request, env, url) {
         "SELECT kind, key, n FROM (SELECT kind, key, n, ROW_NUMBER() OVER (PARTITION BY kind ORDER BY n DESC) AS rk FROM stats WHERE day = ?) WHERE rk <= 40").bind(body.day).all();
       return pj({ ok: true, rows: results });
     }
+    if (body.op === "stats_sect" && /^\d{4}-\d{2}-\d{2}$/.test(String(body.day || ""))) {   // 하루치 페이지 조회를 첫 갈래(/politician·/bills…)별로: 쪽수·조회수·한 쪽 최대
+      await statsReady(env);
+      const { results } = await env.PUSH_DB.prepare(
+        "SELECT CASE WHEN instr(substr(key, 2), '/') > 0 THEN substr(key, 1, instr(substr(key, 2), '/')) ELSE key END AS sect, COUNT(*) AS pages, SUM(n) AS n, MAX(n) AS top, SUM(n = 1) AS once " +
+        "FROM stats WHERE day = ? AND kind = 'path' GROUP BY sect ORDER BY n DESC LIMIT 30").bind(body.day).all();
+      return pj({ ok: true, rows: results });
+    }
     if (body.op === "pc_list") {
       await pcReady(env);
       const { results } = await env.PUSH_DB.prepare(
