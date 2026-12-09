@@ -3,6 +3,7 @@ window.PTU = window.PTU || (function () {   /* 시민 글 공용(12-08 앱 심�
   var H = document.documentElement;
   function dv() { try { var v = localStorage.getItem('pt_dv'); if (!v) { v = crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, function () { return (Math.random() * 16 | 0).toString(16); }); localStorage.setItem('pt_dv', v); } return v; } catch (e) { return ''; } }
   return {
+    dv: dv,
     get: function (u) { return fetch(u, { headers: { 'x-pt-dv': dv() } }).then(function (r) { return r.json(); }); },
     report: function (id) {
       if (!confirm('이 글을 신고할까요?\n운영자가 확인해 지웁니다.')) return Promise.resolve(false);

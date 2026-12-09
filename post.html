@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <script>if(/PolitaltalApp/.test(navigator.userAgent)){var E=document.documentElement,L={ios:true,android:true},S={ios:false,android:false},U={ios:true,android:true},P=/iPhone|iPad|iPod/.test(navigator.userAgent)?'ios':'android';E.classList.add('in-app');if(!L[P])E.classList.add('no-iap');if(!S[P])E.classList.add('no-sm');if(!U[P])E.classList.add('no-ugc');if(/^[/](community|post|login|data([.]html)?$)/.test(location.pathname)||(!L[P]&&/^[/](donate|transparency|supporters)/.test(location.pathname))||(!S[P]&&/^[/]sinmungo/.test(location.pathname)))location.replace('/');}</script>
+  <script>if(/PolitaltalApp/.test(navigator.userAgent)){var E=document.documentElement,L={ios:true,android:true},S={ios:false,android:false},U={ios:true,android:true},C={ios:false,android:true},P=/iPhone|iPad|iPod/.test(navigator.userAgent)?'ios':'android';E.classList.add('in-app');if(!L[P])E.classList.add('no-iap');if(!S[P])E.classList.add('no-sm');if(!U[P])E.classList.add('no-ugc');if(!C[P])E.classList.add('no-cm');if(/^[/](login|data([.]html)?$)/.test(location.pathname)||(!C[P]&&/^[/](community|post)/.test(location.pathname))||(!L[P]&&/^[/](donate|transparency|supporters)/.test(location.pathname))||(!S[P]&&/^[/]sinmungo/.test(location.pathname)))location.replace('/');}</script>
   <title>게시글 - 정치탈탈 커뮤니티</title>
   <meta name="description" content="정치탈탈 정책토론 게시판">
   <meta name="keywords" content="정치탈탈,국회의원,의정활동,출석률,발의 법안,표결,재산공개,지역구,공공데이터,22대 국회,국회의원 검색,내 지역구 의원">
@@ -36,20 +36,20 @@
   <meta name="twitter:description" content="정치탈탈 정책토론 게시판">
   <meta name="twitter:image" content="https://politaltal.com/images/og-bigdata.png?v=2">
 
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=202612092342">
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png?v=202612092342">
-  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16.png?v=202612092342">
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png?v=202612092342">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=202612100005">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png?v=202612100005">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16.png?v=202612100005">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png?v=202612100005">
   <meta name="theme-color" content="#0a2540">
-  <link rel="stylesheet" href="/styles.css?v=202612092342">
+  <link rel="stylesheet" href="/styles.css?v=202612100005">
   <script>document.documentElement.classList.add("hub-js")</script><!-- 박스→카드: JS 없는 검색로봇은 전체 내용을 그대로 읽는다 -->
   <!-- PWA manifest (홈 화면 추가 시 사용 — 캐시 무력화 헬퍼) -->
-  <link rel="manifest" href="/manifest.json?v=202612092342">
+  <link rel="manifest" href="/manifest.json?v=202612100005">
   <!-- 캐시 무력화 (홈 화면 추가 사용자의 PWA 캐시도 강제 갱신) -->
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <meta name="build-id" content="202612092342">
+  <meta name="build-id" content="202612100005">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="정치탈탈">
@@ -217,6 +217,49 @@
       </div>
     </div>
 
+    <script>window.PTU = window.PTU || (function () {   /* 시민 글 공용(12-08 앱 심사 1.2): 기기 번호·차단·앱 이용수칙 동의 */
+  var H = document.documentElement;
+  function dv() { try { var v = localStorage.getItem('pt_dv'); if (!v) { v = crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, function () { return (Math.random() * 16 | 0).toString(16); }); localStorage.setItem('pt_dv', v); } return v; } catch (e) { return ''; } }
+  return {
+    dv: dv,
+    get: function (u) { return fetch(u, { headers: { 'x-pt-dv': dv() } }).then(function (r) { return r.json(); }); },
+    report: function (id) {
+      if (!confirm('이 글을 신고할까요?\n운영자가 확인해 지웁니다.')) return Promise.resolve(false);
+      return fetch('/pc/report', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: id }) }).then(function () { return true; }, function () { return false; });
+    },
+    block: function (id) {
+      if (!confirm('이 글쓴이를 차단할까요?\n이 기기에서 이 사람이 쓴 글이 모두 안 보이고, 운영자에게도 신고로 알려집니다.')) return Promise.resolve(false);
+      return fetch('/pc/block', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: id, dv: dv() }) })
+        .then(function (r) { return r.json(); }).then(function (d) { if (!d.ok) alert('차단하지 못했습니다. 잠시 뒤 다시 해 주세요.'); return !!d.ok; }, function () { return false; });
+    },
+    agree: function () {
+      if (!H.classList.contains('in-app')) return true;
+      try { if (localStorage.getItem('pt_agree')) return true; } catch (e) {}
+      var ok = confirm('시민 글 이용수칙\n\n· 욕설·혐오·비방·허위사실·개인정보·광고는 올릴 수 없습니다.\n· 어긴 글은 운영자가 24시간 안에 지우고, 글쓴이는 글을 쓸 수 없게 됩니다.\n· 불쾌한 글은 「신고」나 「차단」으로 알려 주세요.\n\n이 수칙에 동의하고 글을 올릴까요?');
+      if (ok) try { localStorage.setItem('pt_agree', '1'); } catch (e) {}
+      return ok;
+    }
+  };
+})();
+window.CM = window.CM || (function () {
+  var hide = { c: [], p: [], k: [] };
+  var ready = fetch('/cm/hide', { headers: { 'x-pt-dv': PTU.dv() }, cache: 'no-store' }).then(function (r) { return r.json(); })
+    .then(function (d) { if (d && d.ok && d.hide) hide = d.hide; }, function () {});
+  return {
+    ready: ready,
+    hidden: function (k, id) { return (hide[k] || []).indexOf(Number(id)) >= 0; },
+    own: function (k, id) { if (id) fetch('/cm/own', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ kind: k, id: Number(id) }) }).catch(function () {}); },
+    block: function (k, id) {
+      if (!confirm('이 글쓴이를 차단할까요?\n이 기기에서 이 사람이 쓴 글이 안 보이고, 운영자에게도 신고로 알려집니다.')) return Promise.resolve(false);
+      return fetch('/cm/block', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ kind: k, id: Number(id), dv: PTU.dv() }) })
+        .then(function (r) { return r.json(); }).then(function (d) {
+          if (!d.ok) { alert(d.error === 'self' ? '내가 쓴 글은 차단할 수 없어요.' : '차단하지 못했습니다. 잠시 뒤 다시 해 주세요.'); return false; }
+          (hide[k] = hide[k] || []).push(Number(id)); return true;
+        }, function () { return false; });
+    }
+  };
+})();
+</script>
     <script>
       (function(){
         const API_BASE = 'https://politaltal-comments.jihoony821209.workers.dev';
@@ -298,6 +341,7 @@
               '<span class="comment-nick">' + esc(c.nickname||'') + '</span>' +
               '<span class="comment-time">' + esc(timeAgo(c.created_at)) + '</span>' +
               '<button class="comment-report" onclick="reportComment(' + c.id + ', this)" title="신고">🚩</button>' +
+              '<button class="comment-report" onclick="blockPostComment(' + c.id + ', this)" title="차단">⛔</button>' +
             '</div>' +
             '<div class="comment-body">' + esc(c.body||'') + '</div>' +
           '</div>';
@@ -310,7 +354,7 @@
             list.innerHTML = '<div style="text-align:center;padding:20px;color:#64748b;font-size:12.5px;">첫 번째 댓글을 남겨보세요.</div>';
             return;
           }
-          list.innerHTML = comments.map(renderComment).join('');
+          list.innerHTML = comments.filter(function(c){ return !CM.hidden('k', c.id); }).map(renderComment).join('');
         }
 
         async function loadPost(){
@@ -332,6 +376,8 @@
           }
           if (!d || !d.ok || !d.post) { renderNotFound(c, '서버 응답이 비정상입니다.'); return; }
           const p = d.post;
+          await CM.ready;
+          if (CM.hidden('p', p.id)) { renderNotFound(c, '차단한 글쓴이의 글입니다.'); return; }
 
           try { document.title = p.title + ' — 정치탈탈 커뮤니티'; } catch(e){}
 
@@ -341,6 +387,7 @@
                 '<span class="post-category">' + esc(p.category||'') + '</span>' +
                 '<span>👤 ' + esc(p.nickname||'') + ' · ' + esc(timeAgo(p.created_at)) + '</span>' +
                 '<button class="post-report-btn" onclick="reportPostDetail(' + p.id + ', this)" title="신고">🚩 신고</button>' +
+                '<button class="post-report-btn" onclick="blockPostDetail(' + p.id + ', this)" title="차단">⛔ 차단</button>' +
               '</div>' +
               '<h1 class="post-detail-title">' + esc(p.title||'') + '</h1>' +
               '<div class="post-detail-body">' + renderPostBody(p.body||'') + '</div>' +
@@ -377,6 +424,17 @@
             })
             .catch(function(){});
         }
+
+        window.blockPostDetail = async function(id, btn){
+          if (!(await CM.block('p', id))) return;
+          fetch(REPORT_POST_API, { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ id: id }) }).catch(function(){});
+          location.href = '/community.html';
+        };
+        window.blockPostComment = async function(id, btn){
+          if (!(await CM.block('k', id))) return;
+          fetch(REPORT_COMMENT_API, { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ id: id }) }).catch(function(){});
+          const item = btn && btn.closest('.comment-item'); if (item) item.remove();
+        };
 
         window.reportPostDetail = async function(id, btn){
           if (!confirm('이 글을 신고할까요? (비방·허위사실·명예훼손 등)')) return;
@@ -425,6 +483,7 @@
           const ta = document.getElementById('commentInput');
           const body = (ta && ta.value || '').trim();
           if (!body) { ta && ta.focus(); return; }
+          if (!PTU.agree()) return;
           const btn = document.querySelector('.comment-submit');
           if (btn) { btn.disabled = true; btn.textContent = '등록 중…'; }
           try {
@@ -444,6 +503,7 @@
               return;
             }
             if (!d || !d.ok) { alert('등록 실패: ' + (d && d.error || '서버 오류')); return; }
+            CM.own('k', d.comment && d.comment.id);
             ta.value = '';
             // 댓글 목록 다시 불러오기
             const rr = await fetch(POST_API + '?id=' + CURRENT_POST_ID + '&_=' + Date.now(), { cache: 'no-store' });
@@ -630,8 +690,8 @@
     else window.addEventListener("load", start);
   })();
   </script>
-  <script src="/war.js?v=202612092342" defer></script>
-  <script src="/hub.js?v=202612092342" defer></script>
-  <script src="/motion.js?v=202612092342" defer></script>
+  <script src="/war.js?v=202612100005" defer></script>
+  <script src="/hub.js?v=202612100005" defer></script>
+  <script src="/motion.js?v=202612100005" defer></script>
 </body>
 </html>

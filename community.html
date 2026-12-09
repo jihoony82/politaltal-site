@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <script>if(/PolitaltalApp/.test(navigator.userAgent)){var E=document.documentElement,L={ios:true,android:true},S={ios:false,android:false},U={ios:true,android:true},P=/iPhone|iPad|iPod/.test(navigator.userAgent)?'ios':'android';E.classList.add('in-app');if(!L[P])E.classList.add('no-iap');if(!S[P])E.classList.add('no-sm');if(!U[P])E.classList.add('no-ugc');if(/^[/](community|post|login|data([.]html)?$)/.test(location.pathname)||(!L[P]&&/^[/](donate|transparency|supporters)/.test(location.pathname))||(!S[P]&&/^[/]sinmungo/.test(location.pathname)))location.replace('/');}</script>
+  <script>if(/PolitaltalApp/.test(navigator.userAgent)){var E=document.documentElement,L={ios:true,android:true},S={ios:false,android:false},U={ios:true,android:true},C={ios:false,android:true},P=/iPhone|iPad|iPod/.test(navigator.userAgent)?'ios':'android';E.classList.add('in-app');if(!L[P])E.classList.add('no-iap');if(!S[P])E.classList.add('no-sm');if(!U[P])E.classList.add('no-ugc');if(!C[P])E.classList.add('no-cm');if(/^[/](login|data([.]html)?$)/.test(location.pathname)||(!C[P]&&/^[/](community|post)/.test(location.pathname))||(!L[P]&&/^[/](donate|transparency|supporters)/.test(location.pathname))||(!S[P]&&/^[/]sinmungo/.test(location.pathname)))location.replace('/');}</script>
   <title>커뮤니티 - 정치탈탈</title>
   <meta name="description" content="정치탈탈 커뮤니티 - 데이터 기반 클린 토론 공간 (Stage 3 출시 예정)">
   <meta name="keywords" content="정치탈탈,국회의원,의정활동,출석률,발의 법안,표결,재산공개,지역구,공공데이터,22대 국회,국회의원 검색,내 지역구 의원">
@@ -36,20 +36,20 @@
   <meta name="twitter:description" content="정치탈탈 커뮤니티 - 데이터 기반 클린 토론 공간 (Stage 3 출시 예정)">
   <meta name="twitter:image" content="https://politaltal.com/images/og-bigdata.png?v=2">
 
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=202612092342">
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png?v=202612092342">
-  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16.png?v=202612092342">
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png?v=202612092342">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=202612100005">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png?v=202612100005">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16.png?v=202612100005">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png?v=202612100005">
   <meta name="theme-color" content="#0a2540">
-  <link rel="stylesheet" href="/styles.css?v=202612092342">
+  <link rel="stylesheet" href="/styles.css?v=202612100005">
   <script>document.documentElement.classList.add("hub-js")</script><!-- 박스→카드: JS 없는 검색로봇은 전체 내용을 그대로 읽는다 -->
   <!-- PWA manifest (홈 화면 추가 시 사용 — 캐시 무력화 헬퍼) -->
-  <link rel="manifest" href="/manifest.json?v=202612092342">
+  <link rel="manifest" href="/manifest.json?v=202612100005">
   <!-- 캐시 무력화 (홈 화면 추가 사용자의 PWA 캐시도 강제 갱신) -->
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <meta name="build-id" content="202612092342">
+  <meta name="build-id" content="202612100005">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="정치탈탈">
@@ -227,7 +227,7 @@
             
             <div class="cl-tv-tabs">
               <button class="cl-tv-tab active" data-key="ktv" data-channel="UCIMOytYIzaUpoAM2bpT4JZQ" data-vid="Iv7mG4I_-rk" data-name="KTV 국민방송" onclick="switchTV(this)">📡 KTV 🔴 LIVE</button>
-              <button class="cl-tv-tab" data-key="natv" data-channel="UCL-WOj1FxKR8Hlzg5tvnWKg" data-vid="acp6SJKWTls" data-name="국회방송 NATV" onclick="switchTV(this)">📺 국회방송(NATV)</button>
+              <button class="cl-tv-tab" data-key="natv" data-channel="UCL-WOj1FxKR8Hlzg5tvnWKg" data-vid="pmxzwDwGGCc" data-name="국회방송 NATV" onclick="switchTV(this)">📺 국회방송(NATV)</button>
             </div>
             <div class="cl-video-wrap">
               <iframe id="clTvFrame" src="https://www.youtube.com/embed/Iv7mG4I_-rk?rel=0" title="국회 생중계" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
@@ -260,6 +260,49 @@
         </div>
       </div>
       
+    <script>window.PTU = window.PTU || (function () {   /* 시민 글 공용(12-08 앱 심사 1.2): 기기 번호·차단·앱 이용수칙 동의 */
+  var H = document.documentElement;
+  function dv() { try { var v = localStorage.getItem('pt_dv'); if (!v) { v = crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, function () { return (Math.random() * 16 | 0).toString(16); }); localStorage.setItem('pt_dv', v); } return v; } catch (e) { return ''; } }
+  return {
+    dv: dv,
+    get: function (u) { return fetch(u, { headers: { 'x-pt-dv': dv() } }).then(function (r) { return r.json(); }); },
+    report: function (id) {
+      if (!confirm('이 글을 신고할까요?\n운영자가 확인해 지웁니다.')) return Promise.resolve(false);
+      return fetch('/pc/report', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: id }) }).then(function () { return true; }, function () { return false; });
+    },
+    block: function (id) {
+      if (!confirm('이 글쓴이를 차단할까요?\n이 기기에서 이 사람이 쓴 글이 모두 안 보이고, 운영자에게도 신고로 알려집니다.')) return Promise.resolve(false);
+      return fetch('/pc/block', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: id, dv: dv() }) })
+        .then(function (r) { return r.json(); }).then(function (d) { if (!d.ok) alert('차단하지 못했습니다. 잠시 뒤 다시 해 주세요.'); return !!d.ok; }, function () { return false; });
+    },
+    agree: function () {
+      if (!H.classList.contains('in-app')) return true;
+      try { if (localStorage.getItem('pt_agree')) return true; } catch (e) {}
+      var ok = confirm('시민 글 이용수칙\n\n· 욕설·혐오·비방·허위사실·개인정보·광고는 올릴 수 없습니다.\n· 어긴 글은 운영자가 24시간 안에 지우고, 글쓴이는 글을 쓸 수 없게 됩니다.\n· 불쾌한 글은 「신고」나 「차단」으로 알려 주세요.\n\n이 수칙에 동의하고 글을 올릴까요?');
+      if (ok) try { localStorage.setItem('pt_agree', '1'); } catch (e) {}
+      return ok;
+    }
+  };
+})();
+window.CM = window.CM || (function () {
+  var hide = { c: [], p: [], k: [] };
+  var ready = fetch('/cm/hide', { headers: { 'x-pt-dv': PTU.dv() }, cache: 'no-store' }).then(function (r) { return r.json(); })
+    .then(function (d) { if (d && d.ok && d.hide) hide = d.hide; }, function () {});
+  return {
+    ready: ready,
+    hidden: function (k, id) { return (hide[k] || []).indexOf(Number(id)) >= 0; },
+    own: function (k, id) { if (id) fetch('/cm/own', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ kind: k, id: Number(id) }) }).catch(function () {}); },
+    block: function (k, id) {
+      if (!confirm('이 글쓴이를 차단할까요?\n이 기기에서 이 사람이 쓴 글이 안 보이고, 운영자에게도 신고로 알려집니다.')) return Promise.resolve(false);
+      return fetch('/cm/block', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ kind: k, id: Number(id), dv: PTU.dv() }) })
+        .then(function (r) { return r.json(); }).then(function (d) {
+          if (!d.ok) { alert(d.error === 'self' ? '내가 쓴 글은 차단할 수 없어요.' : '차단하지 못했습니다. 잠시 뒤 다시 해 주세요.'); return false; }
+          (hide[k] = hide[k] || []).push(Number(id)); return true;
+        }, function () { return false; });
+    }
+  };
+})();
+</script>
     <script>
       // 전역 JS 에러 캐치 — 어떤 SyntaxError·ReferenceError 든 화면에 표시
       window.addEventListener('error', function(e){
@@ -307,10 +350,10 @@
             setCount(0); return;
           }
           // API는 최신순(DESC) → 채팅은 오래된→최신(아래로) 표시
-          items = items.filter(function(c){ return !isBad(c.body); });
+          items = items.filter(function(c){ return !isBad(c.body) && !CM.hidden('c', c.id); });
           const ordered = items.slice().reverse();
           box.innerHTML = ordered.map(function(c){
-            const rep = (!isLocal && c.id) ? '<span class="ytr" onclick="reportComment('+c.id+',this)">🚩 신고</span>' : '';
+            const rep = (!isLocal && c.id) ? '<span class="ytr" onclick="reportComment('+c.id+',this)">🚩 신고</span><span class="ytr" onclick="blockChat('+c.id+',this)">⛔ 차단</span>' : '';
             const tag = isLocal ? '<span class="ytr" style="opacity:1;color:#f59e0b;">미리보기</span>' : '';
             return '<div class="yt-msg"><span class="ytn" style="color:'+nickColor(c.nickname)+'">'+esc(c.nickname)+'</span><span class="ytt">'+esc(c.body)+'</span>'+rep+tag+'</div>';
           }).join('');
@@ -320,6 +363,7 @@
 
         async function refresh(){
           try {
+            await CM.ready;
             const r = await fetch(API + '?_=' + Date.now(), { headers: { 'accept':'application/json' }, cache: 'no-store' });
             if (r.ok) {
               const d = await r.json();
@@ -339,6 +383,7 @@
           const v = (t.value||'').trim();
           if(!v){ t.focus(); return; }
           if(isBad(v)){ alert('욕설·비하 표현이 들어간 메시지는 올릴 수 없어요.'); return; }
+          if(!PTU.agree()) return;
           const btn = document.querySelector('.lfc-send');
           if(btn) btn.disabled = true;
           try {
@@ -346,7 +391,7 @@
             if (r.status === 429) { alert('너무 빠르게 보냈어요. 잠시 후 다시 시도해주세요.'); return; }
             if (r.ok) {
               const d = await r.json();
-              if (d && d.ok) { t.value=''; await refresh(); return; }
+              if (d && d.ok) { CM.own('c', d.comment && d.comment.id); t.value=''; await refresh(); return; }
             }
             throw new Error('fallback');
           } catch(e){
@@ -359,6 +404,12 @@
           } finally {
             if(btn) btn.disabled = false;
           }
+        };
+
+        window.blockChat = async function(id, el){
+          if(!(await CM.block('c', id))) return;
+          fetch(REPORT, { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ id: id }) }).catch(function(){});
+          refresh();
         };
 
         window.reportComment = async function(id, el){
@@ -613,6 +664,8 @@
               '<button onclick="window.loadRealPosts && window.loadRealPosts()" class="btn btn-primary">🔄 다시 시도</button></div>';
             return;
           }
+          await CM.ready;
+          if (d && d.posts) d.posts = d.posts.filter(function(p){ return !CM.hidden('p', p.id); });
           if (!d || !d.ok || !d.posts || !d.posts.length){ c.innerHTML = postsEmptyHTML(); return; }
             c.innerHTML = '<div class="real-posts-divider">— 사용자 글 (' + d.posts.length + '개) —</div>' +
               d.posts.map(function(p){
@@ -663,6 +716,7 @@
           if(!title){ alert('제목을 입력하세요.'); return; }
           if(!body){ alert('내용을 입력하세요.'); return; }
           if(body.length < 10){ alert('내용을 좀 더 자세히 작성해주세요 (최소 10자).'); return; }
+          if(!PTU.agree()) return;
           const btn = document.querySelector('.write-modal-submit');
           if(btn){ btn.disabled = true; btn.textContent = '등록 중…'; }
           try {
@@ -685,6 +739,7 @@
               alert('등록 실패: ' + (d && d.error || '서버 응답 오류'));
               return;
             }
+            CM.own('p', d.post && d.post.id);
             document.getElementById('writeTitle').value = '';
             document.getElementById('writeBody').value = '';
             attachedSet.clear();
@@ -1053,8 +1108,8 @@
     else window.addEventListener("load", start);
   })();
   </script>
-  <script src="/war.js?v=202612092342" defer></script>
-  <script src="/hub.js?v=202612092342" defer></script>
-  <script src="/motion.js?v=202612092342" defer></script>
+  <script src="/war.js?v=202612100005" defer></script>
+  <script src="/hub.js?v=202612100005" defer></script>
+  <script src="/motion.js?v=202612100005" defer></script>
 </body>
 </html>

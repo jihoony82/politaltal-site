@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <script>if(/PolitaltalApp/.test(navigator.userAgent)){var E=document.documentElement,L={ios:true,android:true},S={ios:false,android:false},U={ios:true,android:true},P=/iPhone|iPad|iPod/.test(navigator.userAgent)?'ios':'android';E.classList.add('in-app');if(!L[P])E.classList.add('no-iap');if(!S[P])E.classList.add('no-sm');if(!U[P])E.classList.add('no-ugc');if(/^[/](community|post|login|data([.]html)?$)/.test(location.pathname)||(!L[P]&&/^[/](donate|transparency|supporters)/.test(location.pathname))||(!S[P]&&/^[/]sinmungo/.test(location.pathname)))location.replace('/');}</script>
+  <script>if(/PolitaltalApp/.test(navigator.userAgent)){var E=document.documentElement,L={ios:true,android:true},S={ios:false,android:false},U={ios:true,android:true},C={ios:false,android:true},P=/iPhone|iPad|iPod/.test(navigator.userAgent)?'ios':'android';E.classList.add('in-app');if(!L[P])E.classList.add('no-iap');if(!S[P])E.classList.add('no-sm');if(!U[P])E.classList.add('no-ugc');if(!C[P])E.classList.add('no-cm');if(/^[/](login|data([.]html)?$)/.test(location.pathname)||(!C[P]&&/^[/](community|post)/.test(location.pathname))||(!L[P]&&/^[/](donate|transparency|supporters)/.test(location.pathname))||(!S[P]&&/^[/]sinmungo/.test(location.pathname)))location.replace('/');}</script>
   <title>정치탈탈 - 내 지역구 의원, 진짜 일하고 있나요?</title>
   <meta name="description" content="공공데이터로 검증하는 제22대 국회 300명의 진짜 의정활동. 내가 뽑은 의원, 진짜 일하고 있나요?">
   <meta name="keywords" content="정치탈탈,국회의원 검색,내 지역구 의원,22대 국회의원,의정활동,출석률,발의 법안,표결,재산공개,공공데이터">
@@ -36,20 +36,20 @@
   <meta name="twitter:description" content="공공데이터로 검증하는 제22대 국회 300명의 진짜 의정활동. 내가 뽑은 의원, 진짜 일하고 있나요?">
   <meta name="twitter:image" content="https://politaltal.com/images/og-bigdata.png?v=2">
 
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=202612092342">
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png?v=202612092342">
-  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16.png?v=202612092342">
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png?v=202612092342">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=202612100005">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png?v=202612100005">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16.png?v=202612100005">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png?v=202612100005">
   <meta name="theme-color" content="#0a2540">
-  <link rel="stylesheet" href="/styles.css?v=202612092342">
+  <link rel="stylesheet" href="/styles.css?v=202612100005">
   <script>document.documentElement.classList.add("hub-js")</script><!-- 박스→카드: JS 없는 검색로봇은 전체 내용을 그대로 읽는다 -->
   <!-- PWA manifest (홈 화면 추가 시 사용 — 캐시 무력화 헬퍼) -->
-  <link rel="manifest" href="/manifest.json?v=202612092342">
+  <link rel="manifest" href="/manifest.json?v=202612100005">
   <!-- 캐시 무력화 (홈 화면 추가 사용자의 PWA 캐시도 강제 갱신) -->
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <meta name="build-id" content="202612092342">
+  <meta name="build-id" content="202612100005">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="정치탈탈">
@@ -304,6 +304,7 @@
   var H = document.documentElement;
   function dv() { try { var v = localStorage.getItem('pt_dv'); if (!v) { v = crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, function () { return (Math.random() * 16 | 0).toString(16); }); localStorage.setItem('pt_dv', v); } return v; } catch (e) { return ''; } }
   return {
+    dv: dv,
     get: function (u) { return fetch(u, { headers: { 'x-pt-dv': dv() } }).then(function (r) { return r.json(); }); },
     report: function (id) {
       if (!confirm('이 글을 신고할까요?\n운영자가 확인해 지웁니다.')) return Promise.resolve(false);
@@ -397,6 +398,7 @@
   var H = document.documentElement;
   function dv() { try { var v = localStorage.getItem('pt_dv'); if (!v) { v = crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, function () { return (Math.random() * 16 | 0).toString(16); }); localStorage.setItem('pt_dv', v); } return v; } catch (e) { return ''; } }
   return {
+    dv: dv,
     get: function (u) { return fetch(u, { headers: { 'x-pt-dv': dv() } }).then(function (r) { return r.json(); }); },
     report: function (id) {
       if (!confirm('이 글을 신고할까요?\n운영자가 확인해 지웁니다.')) return Promise.resolve(false);
@@ -467,7 +469,7 @@
       <!-- 게임 모음 진입점(편·화력과 무관한 쉬운 게임 6종) -->
       <a class="hub-tile wide" href="/games.html" data-ck="home-games" style="margin:4px 0 14px;"><span class="hi">🎮</span><b>게임 모음</b><small>높을까 낮을까 · 오늘의 국회 3문제 · 초성 퀴즈 등 6가지 — 로그인 없이 한 판 1분</small></a>
       <div class="rail-block">
-        <div class="rail-head"><div><h2 class="rail-title">오늘의 정치 핫이슈</h2><div class="rail-sub">12월 9일 · 국회 공식 기록에서 뽑은 숫자</div></div></div>
+        <div class="rail-head"><div><h2 class="rail-title">오늘의 정치 핫이슈</h2><div class="rail-sub">12월 10일 · 국회 공식 기록에서 뽑은 숫자</div></div></div>
         <div class="iss-rail"><a class="iss-card" href="/bills/2221142.html" data-ck="home-issue"><span class="iss-k">⚔️ 찬반 갈린 법안</span><strong class="iss-big">반대 70표</strong><span class="iss-t">농업발전기금법안 · 찬성 156표로 통과</span></a><a class="iss-card" href="/live.html" data-ck="home-issue"><span class="iss-k">🏛 최근 2주 본회의</span><strong class="iss-big">11건 통과</strong><span class="iss-t">내 생활에 걸리는 법이 있을까요?</span></a><a class="iss-card" href="/history.html#v=LCt8NejpIqQ" data-ck="home-issue"><span class="iss-k">📼 새 정치 비사</span><strong class="iss-big">▶ 영상</strong><span class="iss-t">평양 공항에 그가 직접 나와 있었다</span></a><a class="iss-card" href="/money.html" data-ck="home-issue"><span class="iss-k">💰 국회의원 재산 1위</span><strong class="iss-big">1,368억</strong><span class="iss-t">안철수 의원 · 꼴찌는 얼마일까요?</span></a><a class="iss-card" href="/politician/JC14718Q.html" data-ck="home-issue"><span class="iss-k">📜 대표발의 1위</span><strong class="iss-big">369건</strong><span class="iss-t">윤준병 의원 · 그대로 통과한 건 6건</span></a></div>
       </div>
       <section class="nw-box" id="nwBox" hidden>
@@ -480,7 +482,7 @@
         <p class="nw-note">한겨레·경향신문·오마이뉴스 / 조선일보·동아일보·데일리안 정치면. 성향은 흔히 쓰는 분류이고, 제목은 언론사가 쓴 그대로입니다.</p>
         <button type="button" class="fold-more" onclick="var b=document.getElementById('nwBox');b.classList.toggle('all');this.textContent=b.classList.contains('all')?'접기':'더보기'">더보기</button>
       </section>
-      <script src="/news.js?v=202612092342" defer></script>
+      <script src="/news.js?v=202612100005" defer></script>
       <div class="rail-block">
         <div class="rail-head"><div><h2 class="rail-title">정치 비사</h2><div class="rail-sub">교과서엔 한 줄, 그날의 기록은 훨씬 길다 · 48편</div></div>
           <a href="/history.html" class="rail-more">전체 &rsaquo;</a></div>
@@ -1496,7 +1498,7 @@
       <strong>본 서비스는 정부·국회·선관위 공식 서비스가 아닙니다.</strong><br>
       공공데이터(열린국회정보 OpenAPI)를 시각화한 민간 정보 플랫폼입니다.
       편향 없는 객관적 수치만 제공하며, 평가·해석은 이용자에게 위임합니다.<br>
-      데이터 기준일: 2026년 12월 09일 · 출처: open.assembly.go.kr (공공누리 제1유형)
+      데이터 기준일: 2026년 12월 10일 · 출처: open.assembly.go.kr (공공누리 제1유형)
       <div class="dz-links"><a href="/sinmungo.html">📮 신문고</a><a href="/office" class="ofc-cta-link">🏛 의원실·단체장실 센터</a><a href="/donate.html">💝 후원</a><a href="/privacy.html">개인정보처리방침</a></div>
     </div>
     
@@ -1936,8 +1938,8 @@
     else window.addEventListener("load", start);
   })();
   </script>
-  <script src="/war.js?v=202612092342" defer></script>
-  <script src="/hub.js?v=202612092342" defer></script>
-  <script src="/motion.js?v=202612092342" defer></script>
+  <script src="/war.js?v=202612100005" defer></script>
+  <script src="/hub.js?v=202612100005" defer></script>
+  <script src="/motion.js?v=202612100005" defer></script>
 </body>
 </html>
