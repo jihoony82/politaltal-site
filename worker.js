@@ -689,6 +689,51 @@ const sha16 = async (t) => [...new Uint8Array(await crypto.subtle.digest("SHA-25
   .slice(0, 8).map((x) => x.toString(16).padStart(2, "0")).join("");
 const pcOpen = async (env) => !(await env.PUSH_DB.prepare("SELECT v FROM kv WHERE k = 'pc_closed'").first());
 
+// 커뮤니티(채팅·게시글·게시글 댓글) 차단 — 글은 politaltal-comments 워커에 있고 거기엔 글쓴이 번호가 안 나와서,
+// 글을 올린 기기가 여기에 '내 글' 표시를 남긴다(같은 PC_SALT 접속 지문). kind: c=채팅, p=게시글, k=게시글 댓글 (12-09 앱 심사 1.2)
+let CM_READY = false;
+async function handleCm(request, env, url) {
+  if (!env.PUSH_DB) return pj({ ok: false, error: "store not provisioned" }, 503);
+  if (!CM_READY) {
+    await env.PUSH_DB.batch([
+      env.PUSH_DB.prepare("CREATE TABLE IF NOT EXISTS cm_own (kind TEXT NOT NULL, id INTEGER NOT NULL, au TEXT NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (kind, id))"),
+      env.PUSH_DB.prepare("CREATE INDEX IF NOT EXISTS cm_own_au ON cm_own (au)"),
+      env.PUSH_DB.prepare("CREATE TABLE IF NOT EXISTS cm_blocks (dv TEXT NOT NULL, au TEXT NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (dv, au))"),
+      env.PUSH_DB.prepare("CREATE TABLE IF NOT EXISTS cm_hide (dv TEXT NOT NULL, kind TEXT NOT NULL, id INTEGER NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (dv, kind, id))"),
+    ]);
+    CM_READY = true;
+  }
+  const path = url.pathname.replace(/\/+$/, "");
+  const who = await sha16(PC_SALT + (request.headers.get("cf-connecting-ip") || "local"));
+  const DV = /^[a-f0-9-]{36}$/, KIND = /^[cpk]$/;
+  if (path === "/cm/hide" && request.method === "GET") {           // 이 기기에서 숨길 글 번호들
+    const dv = request.headers.get("x-pt-dv") || "";
+    const hide = { c: [], p: [], k: [] };
+    if (DV.test(dv)) {
+      const { results } = await env.PUSH_DB.prepare(
+        "SELECT kind, id FROM cm_own WHERE au IN (SELECT au FROM cm_blocks WHERE dv = ?) UNION SELECT kind, id FROM cm_hide WHERE dv = ? LIMIT 5000").bind(dv, dv).all();
+      for (const r of results || []) if (hide[r.kind]) hide[r.kind].push(r.id);
+    }
+    return pj({ ok: true, hide });
+  }
+  if (request.method !== "POST") return pj({ ok: false, error: "not found" }, 404);
+  const b = await request.json().catch(() => ({}));
+  if (!KIND.test(String(b.kind || "")) || !Number.isInteger(b.id) || b.id <= 0) return pj({ ok: false, error: "invalid" }, 400);
+  if (path === "/cm/own") {                                          // 방금 올린 글 = 이 접속의 글 (먼저 남긴 쪽이 주인)
+    await env.PUSH_DB.prepare("INSERT OR IGNORE INTO cm_own (kind, id, au, at) VALUES (?, ?, ?, ?)").bind(b.kind, b.id, who, Date.now()).run();
+    return pj({ ok: true });
+  }
+  if (path === "/cm/block" && DV.test(String(b.dv || ""))) {         // 그 글쓴이 글 전부 숨김(주인 기록이 없으면 그 글만)
+    const o = await env.PUSH_DB.prepare("SELECT au FROM cm_own WHERE kind = ? AND id = ?").bind(b.kind, b.id).first();
+    if (o && o.au === who) return pj({ ok: false, error: "self" }, 400);
+    const now = Date.now();
+    if (o) await env.PUSH_DB.prepare("INSERT OR IGNORE INTO cm_blocks (dv, au, at) VALUES (?, ?, ?)").bind(b.dv, o.au, now).run();
+    await env.PUSH_DB.prepare("INSERT OR IGNORE INTO cm_hide (dv, kind, id, at) VALUES (?, ?, ?, ?)").bind(b.dv, b.kind, b.id, now).run();
+    return pj({ ok: true, all: !!o });
+  }
+  return pj({ ok: false, error: "not found" }, 404);
+}
+
 async function handlePc(request, env, url) {
   if (!env.PUSH_DB) return pj({ ok: false, error: "store not provisioned" }, 503);
   await pcReady(env);
@@ -2319,7 +2364,7 @@ export default {
     if (url.pathname === "/t") return handleHit(request, env, url).catch(NO_CONTENT);
     if (url.pathname === "/hot") return handleHot(env, url).catch(() => pj({ ok: false, error: "server" }, 500));
     const api = url.pathname.startsWith("/push/") ? handlePush : url.pathname.startsWith("/ledger/") ? handleLedger
-      : url.pathname.startsWith("/wall/") ? handleWall : url.pathname.startsWith("/pc/") ? handlePc
+      : url.pathname.startsWith("/wall/") ? handleWall : url.pathname.startsWith("/pc/") ? handlePc : url.pathname.startsWith("/cm/") ? handleCm
       : url.pathname.startsWith("/pay/") ? handlePay : url.pathname.startsWith("/war/") ? handleWar
       : url.pathname.startsWith("/ofc/") ? handleOfc : url.pathname.startsWith("/sm/") ? handleSm : null;
     if (api) {
