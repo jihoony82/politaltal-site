@@ -248,7 +248,31 @@ async function handleHit(request, env, url) {
   if (ref !== url.host) rows.push(up("visit", ""), up("ref", ref || "(직접)"));
   await env.PUSH_DB.batch(rows);
   if (HOT_PATH.test(path)) await hotCount(env, request, day, path);
+  await uvCount(env, request, day);
   return NO_CONTENT();
+}
+
+// ── 오늘 정치에 관심 가진 사람 수 (/pulse) ───────────────────────────────
+// 같은 사람(IP 해시)은 하루 1번만 센다 → stats kind 'uv'. 원본 IP는 저장하지 않는다(hot_seen 의 path='*' 줄을 같이 쓴다).
+// 'uv' 는 2026-12-11 오후부터 셌다 → 하루를 온전히 센 12-12 전까지 '어제'는 외부 유입 방문(visit)으로 대신한다.
+const UV_FROM = "2026-12-12";
+async function uvCount(env, request, day) {
+  await pcReady(env); await hotReady(env);
+  const h = await sha16(PC_SALT + day + (request.headers.get("cf-connecting-ip") || "local"));
+  const r = await env.PUSH_DB.prepare("INSERT OR IGNORE INTO hot_seen (day, h, path) VALUES (?, ?, '*')").bind(day, h).run();
+  if (r.meta.changes) await env.PUSH_DB.prepare(
+    "INSERT INTO stats (day, kind, key, n) VALUES (?, 'uv', '', 1) ON CONFLICT(day, kind, key) DO UPDATE SET n = n + 1").bind(day).run();
+}
+async function handlePulse(env) {
+  if (!env.PUSH_DB) return pj({ ok: false }, 503);
+  await statsReady(env);
+  const t = kstDay(), y = kstDay(1);
+  const { results } = await env.PUSH_DB.prepare("SELECT day, kind, n FROM stats WHERE kind IN ('uv', 'visit') AND key = '' AND day IN (?, ?)").bind(t, y).all();
+  const n = (d, k) => (results.find((r) => r.day === d && r.kind === k) || {}).n || 0;
+  return new Response(JSON.stringify({ ok: true,
+    yesterday: y >= UV_FROM ? n(y, "uv") : n(y, "visit"),
+    today: t >= UV_FROM ? n(t, "uv") : 0 }), {
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=300" } });
 }
 
 // ── 실시간 많이 찾는 정치인 (/hot) ───────────────────────────────────────
@@ -2362,6 +2386,7 @@ export default {
       try { return await handleNews(request, env, url, ctx); } catch (e) { return pj({ ok: false, error: "server" }, 500); }
     }
     if (url.pathname === "/t") return handleHit(request, env, url).catch(NO_CONTENT);
+    if (url.pathname === "/pulse") return handlePulse(env).catch(() => pj({ ok: false }, 500));
     if (url.pathname === "/hot") return handleHot(env, url).catch(() => pj({ ok: false, error: "server" }, 500));
     const api = url.pathname.startsWith("/push/") ? handlePush : url.pathname.startsWith("/ledger/") ? handleLedger
       : url.pathname.startsWith("/wall/") ? handleWall : url.pathname.startsWith("/pc/") ? handlePc : url.pathname.startsWith("/cm/") ? handleCm
