@@ -36,20 +36,20 @@
   <meta name="twitter:description" content="정치탈탈은 공약 이행률을 평가하지 않습니다. 선거공약 원문을 보존하고, 전국 243개 지자체 중 공약 데이터를 개방한 8곳을 기록합니다.">
   <meta name="twitter:image" content="https://politaltal.com/images/og-bigdata.png?v=2">
 
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=202612101842">
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png?v=202612101842">
-  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16.png?v=202612101842">
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png?v=202612101842">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=202612111020">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png?v=202612111020">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16.png?v=202612111020">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png?v=202612111020">
   <meta name="theme-color" content="#0a2540">
-  <link rel="stylesheet" href="/styles.css?v=202612101842">
+  <link rel="stylesheet" href="/styles.css?v=202612111020">
   <script>document.documentElement.classList.add("hub-js")</script><!-- 박스→카드: JS 없는 검색로봇은 전체 내용을 그대로 읽는다 -->
   <!-- PWA manifest (홈 화면 추가 시 사용 — 캐시 무력화 헬퍼) -->
-  <link rel="manifest" href="/manifest.json?v=202612101842">
+  <link rel="manifest" href="/manifest.json?v=202612111020">
   <!-- 캐시 무력화 (홈 화면 추가 사용자의 PWA 캐시도 강제 갱신) -->
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <meta name="build-id" content="202612101842">
+  <meta name="build-id" content="202612111020">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="정치탈탈">
@@ -92,7 +92,7 @@
         ['300명의 발의·표결·재산.', '잊지 않고 기록합니다.'],
         ['그들의 무기는 잊혀짐.', '우리의 무기는 기록입니다.'],
         ['당신의 커피값은', '전액 국민을 위한 좋은 일에 쓰입니다.'],
-        ['발의 21,676건, 통과 738건.', '우리는 그 차이를 봅니다.'],
+        ['발의 21,750건, 통과 738건.', '우리는 그 차이를 봅니다.'],
       ];
       try {
         const day = Math.floor(Date.now() / 86400000);
@@ -183,6 +183,16 @@
       </script>
     </div>
   </header>
+  <div class="pulse" id="pulse" hidden><span class="pulse-dot" aria-hidden="true"></span><span id="pulseTxt"></span></div>
+  <script>/* 상단 띠: 어제 하루 정치탈탈을 찾은 사람 수(같은 사람은 하루 1번) → site/worker.js /pulse */
+  fetch("/pulse").then(function (r) { return r.json(); }).then(function (d) {
+    if (!d.ok || (d.yesterday || 0) < 100) return;
+    var f = function (n) { return n.toLocaleString("ko-KR"); }, t = document.getElementById("pulseTxt");
+    t.innerHTML = "어제 하루, 우리 정치에 관심 있는 시민 <b>" + f(d.yesterday) + "명</b>이 다녀갔습니다"
+      + (d.today >= 50 ? '<span class="pulse-today"> · 오늘 지금까지 <b>' + f(d.today) + "명</b></span>" : "");
+    document.getElementById("pulse").hidden = false;
+  }).catch(function () {});
+  </script>
   <main>
     <div class="container" style="max-width:680px;">
       <a href="/" class="back-link">← 홈으로</a>
@@ -230,13 +240,13 @@
       <a href="/bills.html" class="pg-track-card">
         <div class="pg-tc-ico">📜</div>
         <div class="pg-tc-body">
-          <div class="pg-tc-t">발의 법안 21,676건</div>
+          <div class="pg-tc-t">발의 법안 21,750건</div>
           <div class="pg-tc-d">약속이 실제 법으로 이어졌는지 — 위원회·처리결과·분야별 검색</div>
         </div>
         <div class="pg-tc-arrow">→</div>
       </a>
 
-      <section class="recent-bills-section" style="margin-top:22px;"><div class="rbs-head"><div><div class="section-title">📜 최근 본회의 통과 법안</div><div class="section-sub">가결·대안반영 기준 처리일 순</div></div><a href="/bills.html" class="rbs-more">전체 검색 →</a></div><div class="recent-bills-grid"><a class="recent-bill-card" href="/bills/2223097.html"><div class="rbc-head"><span class="rbc-cat">기타</span><span class="rbc-badge bmc-blue"><span class="term-tip" data-tip="다른 법안에 흡수돼 따로 폐기된 경우. 사실상 반영된 케이스로 봅니다.">대안 반영</span></span></div><div class="rbc-title">가사소송법 일부개정법률안</div><div class="rbc-foot"><span class="rbc-author">👤 김남희 · 민주</span><span class="rbc-date">📅 2026-12-02</span></div></a><a class="recent-bill-card" href="/bills/2222597.html"><div class="rbc-head"><span class="rbc-cat">세제</span><span class="rbc-badge bmc-blue"><span class="term-tip" data-tip="다른 법안에 흡수돼 따로 폐기된 경우. 사실상 반영된 케이스로 봅니다.">대안 반영</span></span></div><div class="rbc-title">소득세법 일부개정법률안</div><div class="rbc-foot"><span class="rbc-author">👤 안도걸 · 민주</span><span class="rbc-date">📅 2026-12-02</span></div></a><a class="recent-bill-card" href="/bills/2222595.html"><div class="rbc-head"><span class="rbc-cat">세제</span><span class="rbc-badge bmc-blue"><span class="term-tip" data-tip="다른 법안에 흡수돼 따로 폐기된 경우. 사실상 반영된 케이스로 봅니다.">대안 반영</span></span></div><div class="rbc-title">법인세법 일부개정법률안</div><div class="rbc-foot"><span class="rbc-author">👤 안도걸 · 민주</span><span class="rbc-date">📅 2026-12-02</span></div></a><a class="recent-bill-card" href="/bills/2222593.html"><div class="rbc-head"><span class="rbc-cat">세제</span><span class="rbc-badge bmc-blue"><span class="term-tip" data-tip="다른 법안에 흡수돼 따로 폐기된 경우. 사실상 반영된 케이스로 봅니다.">대안 반영</span></span></div><div class="rbc-title">조세특례제한법 일부개정법률안</div><div class="rbc-foot"><span class="rbc-author">👤 안도걸 · 민주</span><span class="rbc-date">📅 2026-12-02</span></div></a><a class="recent-bill-card" href="/bills/2222585.html"><div class="rbc-head"><span class="rbc-cat">세제</span><span class="rbc-badge bmc-blue"><span class="term-tip" data-tip="다른 법안에 흡수돼 따로 폐기된 경우. 사실상 반영된 케이스로 봅니다.">대안 반영</span></span></div><div class="rbc-title">조세특례제한법 일부개정법률안</div><div class="rbc-foot"><span class="rbc-author">👤 배준영 · 국힘</span><span class="rbc-date">📅 2026-12-02</span></div></a><a class="recent-bill-card" href="/bills/2222485.html"><div class="rbc-head"><span class="rbc-cat">기타</span><span class="rbc-badge bmc-blue"><span class="term-tip" data-tip="다른 법안에 흡수돼 따로 폐기된 경우. 사실상 반영된 케이스로 봅니다.">대안 반영</span></span></div><div class="rbc-title">가사소송법 일부개정법률안</div><div class="rbc-foot"><span class="rbc-author">👤 진종오 · 국힘</span><span class="rbc-date">📅 2026-12-02</span></div></a><a class="recent-bill-card" href="/bills/2222375.html"><div class="rbc-head"><span class="rbc-cat">세제</span><span class="rbc-badge bmc-blue"><span class="term-tip" data-tip="다른 법안에 흡수돼 따로 폐기된 경우. 사실상 반영된 케이스로 봅니다.">대안 반영</span></span></div><div class="rbc-title">조세특례제한법 일부개정법률안</div><div class="rbc-foot"><span class="rbc-author">👤 오기형 · 민주</span><span class="rbc-date">📅 2026-12-02</span></div></a><a class="recent-bill-card" href="/bills/2222371.html"><div class="rbc-head"><span class="rbc-cat">세제</span><span class="rbc-badge bmc-blue"><span class="term-tip" data-tip="다른 법안에 흡수돼 따로 폐기된 경우. 사실상 반영된 케이스로 봅니다.">대안 반영</span></span></div><div class="rbc-title">조세특례제한법 일부개정법률안</div><div class="rbc-foot"><span class="rbc-author">👤 김영환 · 민주</span><span class="rbc-date">📅 2026-12-02</span></div></a></div></section>
+      <section class="recent-bills-section" style="margin-top:22px;"><div class="rbs-head"><div><div class="section-title">📜 최근 본회의 통과 법안</div><div class="section-sub">가결·대안반영 기준 처리일 순</div></div><a href="/bills.html" class="rbs-more">전체 검색 →</a></div><div class="recent-bills-grid"><a class="recent-bill-card" href="/bills/2223199.html"><div class="rbc-head"><span class="rbc-cat">교육</span><span class="rbc-badge bmc-blue"><span class="term-tip" data-tip="다른 법안에 흡수돼 따로 폐기된 경우. 사실상 반영된 케이스로 봅니다.">대안 반영</span></span></div><div class="rbc-title">고등교육법 일부개정법률안</div><div class="rbc-foot"><span class="rbc-author">👤 고민정 · 민주</span><span class="rbc-date">📅 2026-12-10</span></div></a><a class="recent-bill-card" href="/bills/2223150.html"><div class="rbc-head"><span class="rbc-cat">교육</span><span class="rbc-badge bmc-blue"><span class="term-tip" data-tip="다른 법안에 흡수돼 따로 폐기된 경우. 사실상 반영된 케이스로 봅니다.">대안 반영</span></span></div><div class="rbc-title">고등교육법 일부개정법률안</div><div class="rbc-foot"><span class="rbc-author">👤 김대식 · 국힘</span><span class="rbc-date">📅 2026-12-10</span></div></a><a class="recent-bill-card" href="/bills/2223113.html"><div class="rbc-head"><span class="rbc-cat">교육</span><span class="rbc-badge bmc-blue"><span class="term-tip" data-tip="다른 법안에 흡수돼 따로 폐기된 경우. 사실상 반영된 케이스로 봅니다.">대안 반영</span></span></div><div class="rbc-title">고등교육법 일부개정법률안</div><div class="rbc-foot"><span class="rbc-author">👤 이연희 · 민주</span><span class="rbc-date">📅 2026-12-10</span></div></a><a class="recent-bill-card" href="/bills/2223093.html"><div class="rbc-head"><span class="rbc-cat">교육</span><span class="rbc-badge bmc-blue"><span class="term-tip" data-tip="다른 법안에 흡수돼 따로 폐기된 경우. 사실상 반영된 케이스로 봅니다.">대안 반영</span></span></div><div class="rbc-title">고등교육법 일부개정법률안</div><div class="rbc-foot"><span class="rbc-author">👤 백승아 · 민주</span><span class="rbc-date">📅 2026-12-10</span></div></a><a class="recent-bill-card" href="/bills/2223088.html"><div class="rbc-head"><span class="rbc-cat">교육</span><span class="rbc-badge bmc-blue"><span class="term-tip" data-tip="다른 법안에 흡수돼 따로 폐기된 경우. 사실상 반영된 케이스로 봅니다.">대안 반영</span></span></div><div class="rbc-title">고등교육법 일부개정법률안</div><div class="rbc-foot"><span class="rbc-author">👤 서범수 · 국힘</span><span class="rbc-date">📅 2026-12-10</span></div></a><a class="recent-bill-card" href="/bills/2223045.html"><div class="rbc-head"><span class="rbc-cat">교육</span><span class="rbc-badge bmc-blue"><span class="term-tip" data-tip="다른 법안에 흡수돼 따로 폐기된 경우. 사실상 반영된 케이스로 봅니다.">대안 반영</span></span></div><div class="rbc-title">고등교육법 일부개정법률안</div><div class="rbc-foot"><span class="rbc-author">👤 이인선 · 국힘</span><span class="rbc-date">📅 2026-12-10</span></div></a><a class="recent-bill-card" href="/bills/2223035.html"><div class="rbc-head"><span class="rbc-cat">교육</span><span class="rbc-badge bmc-blue"><span class="term-tip" data-tip="다른 법안에 흡수돼 따로 폐기된 경우. 사실상 반영된 케이스로 봅니다.">대안 반영</span></span></div><div class="rbc-title">고등교육법 일부개정법률안</div><div class="rbc-foot"><span class="rbc-author">👤 정일영 · 민주</span><span class="rbc-date">📅 2026-12-10</span></div></a><a class="recent-bill-card" href="/bills/2222996.html"><div class="rbc-head"><span class="rbc-cat">교육</span><span class="rbc-badge bmc-blue"><span class="term-tip" data-tip="다른 법안에 흡수돼 따로 폐기된 경우. 사실상 반영된 케이스로 봅니다.">대안 반영</span></span></div><div class="rbc-title">고등교육법 일부개정법률안</div><div class="rbc-foot"><span class="rbc-author">👤 윤재옥 · 국힘</span><span class="rbc-date">📅 2026-12-10</span></div></a></div></section>
 
       <div class="section-title" style="margin-top:24px;">🔍 공약 데이터, 어디가 열어놨나</div>
       <div class="section-sub">전국 243개 지자체 중 공공데이터로 개방한 곳</div>
@@ -359,7 +369,7 @@
       <strong>본 서비스는 정부·국회·선관위 공식 서비스가 아닙니다.</strong><br>
       공공데이터(열린국회정보 OpenAPI)를 시각화한 민간 정보 플랫폼입니다.
       편향 없는 객관적 수치만 제공하며, 평가·해석은 이용자에게 위임합니다.<br>
-      데이터 기준일: 2026년 12월 10일 · 출처: open.assembly.go.kr (공공누리 제1유형)
+      데이터 기준일: 2026년 12월 11일 · 출처: open.assembly.go.kr (공공누리 제1유형)
       <div class="dz-links"><a href="/sinmungo.html">📮 신문고</a><a href="/office" class="ofc-cta-link">🏛 의원실·단체장실 센터</a><a href="/donate.html">💝 후원</a><a href="/privacy.html">개인정보처리방침</a></div>
     </div>
     
@@ -368,7 +378,7 @@
   <section class="tail">
     <div class="container">
       <h2 class="tail-h">이어서 보기</h2>
-      <div class="next-list"><a class="next-card" href="/local.html" data-ck="next-local"><span class="nk">시장·군수·구청장</span><strong>우리 시장·군수·구청장, 몇 % 득표로 당선됐을까요?</strong><span class="ns">전국 243명의 공약·학력·득표율을 모았습니다 →</span></a><a class="next-card" href="/bills.html" data-ck="next-bills"><span class="nk">법안</span><strong>법안 21,676건 중 통과는 738건</strong><span class="ns">100건을 내면 3건꼴 — 어떤 법이 통과됐을까요? →</span></a><a class="next-card" href="/live.html" data-ck="next-live"><span class="nk">국회 속보</span><strong>국회가 최근 통과시킨 법, 알고 계신가요?</strong><span class="ns">본회의 처리 결과를 공식 기록 그대로 정리합니다 →</span></a></div>
+      <div class="next-list"><a class="next-card" href="/local.html" data-ck="next-local"><span class="nk">시장·군수·구청장</span><strong>우리 시장·군수·구청장, 몇 % 득표로 당선됐을까요?</strong><span class="ns">전국 243명의 공약·학력·득표율을 모았습니다 →</span></a><a class="next-card" href="/bills.html" data-ck="next-bills"><span class="nk">법안</span><strong>법안 21,750건 중 통과는 738건</strong><span class="ns">100건을 내면 3건꼴 — 어떤 법이 통과됐을까요? →</span></a><a class="next-card" href="/live.html" data-ck="next-live"><span class="nk">국회 속보</span><strong>국회가 최근 통과시킨 법, 알고 계신가요?</strong><span class="ns">본회의 처리 결과를 공식 기록 그대로 정리합니다 →</span></a></div>
       
       <div class="app-card web-only">
         <div>
@@ -524,8 +534,8 @@
     else window.addEventListener("load", start);
   })();
   </script>
-  <script src="/war.js?v=202612101842" defer></script>
-  <script src="/hub.js?v=202612101842" defer></script>
-  <script src="/motion.js?v=202612101842" defer></script>
+  <script src="/war.js?v=202612111020" defer></script>
+  <script src="/hub.js?v=202612111020" defer></script>
+  <script src="/motion.js?v=202612111020" defer></script>
 </body>
 </html>
