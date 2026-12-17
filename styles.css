@@ -2427,6 +2427,26 @@ html.sheet-open, html.sheet-open body { overflow: hidden; }
 .ofn-video iframe { width: 100%; height: 100%; border: 0; display: block; }
 .ofn-yt { width: 100%; height: 100%; border: 0; background: #0f172a center / cover; cursor: pointer; position: relative; }
 .ofn-yt::after { content: '▶'; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 64px; height: 44px; border-radius: 12px; background: rgba(220,38,38,.92); color: #fff; font-size: 20px; line-height: 44px; }
+.ofn-item.pinned { background: #f8fbff; border-radius: 10px; padding: 8px 10px; margin: 0 -10px; }
+.ofn-kind, .ofn-pin, .ofn-ed { display: inline-block; margin-left: 6px; font-size: 11px; font-weight: 800; border-radius: 999px; padding: 1px 7px; vertical-align: 1px; }
+.ofn-kind { background: #eff6ff; color: #1d4ed8; }
+.ofn-pin { background: #fef3c7; color: #92400e; }
+.ofn-ed { background: #f1f5f9; color: #64748b; font-weight: 700; }
+.ofn-photos a { position: relative; display: block; cursor: zoom-in; }
+.ofn-plus { position: absolute; inset: 0; background: rgba(15,23,42,.55); color: #fff; font-size: 22px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+.ofn-vids { display: grid; gap: 8px; }
+.ofn-vrow { display: flex; gap: 6px; margin-top: 6px; overflow-x: auto; }
+.ofn-vmini { flex: none; width: 112px; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; background: #0f172a center / cover; cursor: pointer; position: relative; }
+.ofn-vmini::after { content: '▶'; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 30px; height: 22px; border-radius: 6px; background: rgba(220,38,38,.92); color: #fff; font-size: 11px; line-height: 22px; }
+.ofn-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.ofn-links a { font-size: 13px; font-weight: 700; color: #1d4ed8; background: #eff6ff; border-radius: 999px; padding: 5px 11px; text-decoration: none; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ofn-gal { position: fixed; inset: 0; z-index: 1000; background: rgba(2,6,23,.94); display: flex; align-items: center; justify-content: center; }
+.ofn-gal img { max-width: 100%; max-height: 86vh; object-fit: contain; }
+.ofn-gal-n { position: absolute; top: calc(14px + env(safe-area-inset-top)); left: 0; right: 0; text-align: center; color: #e2e8f0; font-size: 13px; font-weight: 700; }
+.ofn-gal button { position: absolute; border: 0; background: rgba(255,255,255,.14); color: #fff; border-radius: 50%; width: 44px; height: 44px; font-size: 22px; cursor: pointer; font-family: inherit; }
+.ofn-gal-x { top: calc(8px + env(safe-area-inset-top)); right: 10px; }
+.ofn-gal-p { left: 8px; top: 50%; transform: translateY(-50%); }
+.ofn-gal-q { right: 8px; top: 50%; transform: translateY(-50%); }
 .ofn-more { width: 100%; margin-top: 10px; background: #f8fafc; border: 1px solid var(--color-border); border-radius: 10px; padding: 9px; font-weight: 700; font-size: 13px; font-family: inherit; cursor: pointer; color: var(--color-text); }
 /* 홈: 지금 많이 찾는 정치인(실검) · 오늘의 핫이슈 · 정치 비사 레일 */
 .hot-box { background: #fff; border: 1px solid var(--color-border); border-radius: 14px; padding: 14px 16px 10px; margin: 16px 0 14px; }

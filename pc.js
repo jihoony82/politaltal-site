@@ -213,29 +213,72 @@ window.PTU = window.PTU || (function () {   /* 시민 글 공용(12-08 앱 심�
     $("ofnTitle").textContent = "📣 " + (o.label || o.name + " 의원실") + " 소식";
     var nl = $("ofnList"), nm = $("ofnMore");
     nl.textContent = "";
+    var who = o.label || o.name;
+    function frame(id) {                                         /* 유튜브 — 누르면 그 자리에서 재생 */
+      var f = el("iframe"); f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&playsinline=1"; f.title = "의원실 영상";
+      f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true; return f;
+    }
+    function ytThumb(id) {
+      var w = el("div", "ofn-video"), v = btn("ofn-yt", "", function () { v.replaceWith(frame(id)); });
+      v.style.backgroundImage = "url(https://i.ytimg.com/vi/" + id + "/hqdefault.jpg)"; v.setAttribute("aria-label", "의원실 영상 재생");
+      w.appendChild(v); return w;
+    }
+    function gallery(list, at) {                                 /* 사진 크게 보기 — 좌우 넘기기·밀기, 닫기 */
+      var ov = el("div", "ofn-gal"), img = el("img"), cnt = el("div", "ofn-gal-n"), i = at, x0 = null;
+      function show() { img.src = list[i]; img.alt = who + " 소식 사진 " + (i + 1); cnt.textContent = (i + 1) + " / " + list.length; }
+      function go(k) { i = (i + k + list.length) % list.length; show(); }
+      function close() { ov.remove(); document.removeEventListener("keydown", key); document.documentElement.classList.remove("sheet-open"); }
+      function key(e) { if (e.key === "Escape") close(); else if (e.key === "ArrowLeft") go(-1); else if (e.key === "ArrowRight") go(1); }
+      ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "사진 크게 보기");
+      ov.appendChild(img); ov.appendChild(cnt);
+      ov.appendChild(btn("ofn-gal-x", "✕", close));
+      if (list.length > 1) { ov.appendChild(btn("ofn-gal-p", "‹", function () { go(-1); })); ov.appendChild(btn("ofn-gal-q", "›", function () { go(1); })); }
+      ov.onclick = function (e) { if (e.target === ov) close(); };
+      ov.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+      ov.addEventListener("touchend", function (e) { if (x0 == null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); });
+      document.addEventListener("keydown", key); document.documentElement.classList.add("sheet-open");
+      document.body.appendChild(ov); show();
+    }
     function card(p) {
-      var c = el("article", "ofn-item"), d = new Date(p.at);
-      c.appendChild(el("div", "ofn-date", (d.getMonth() + 1) + "월 " + d.getDate() + "일"));
+      var c = el("article", "ofn-item" + (p.pin ? " pinned" : "")), d = new Date(p.at), top = el("div", "ofn-date");
+      top.textContent = (d.getMonth() + 1) + "월 " + d.getDate() + "일";
+      if (p.kind) top.appendChild(el("span", "ofn-kind", p.kind));
+      if (p.pin) top.appendChild(el("span", "ofn-pin", "📌 고정"));
+      if (p.edited_at) top.appendChild(el("span", "ofn-ed", "고침"));
+      c.appendChild(top);
       var body = el("p", "ofn-body", p.body); c.appendChild(body);
       if (p.body.length > 110 || p.body.split("\n").length > 3) { body.className += " clamp"; var mb = btn("ofn-open", "더 보기", function () { body.className = "ofn-body"; mb.remove(); }); c.appendChild(mb); }
-      if (p.photos.length) {
-        var g = el("div", "ofn-photos n" + p.photos.length);
-        p.photos.forEach(function (u) { var a = el("a"), i = el("img"); a.href = u; a.target = "_blank"; a.rel = "noopener"; i.src = u; i.alt = (o.label || o.name) + " 소식 사진"; i.loading = "lazy"; a.appendChild(i); g.appendChild(a); });
+      var ph = p.photos || [], yts = p.yt ? String(p.yt).split(",").filter(Boolean) : [];
+      if (ph.length) {                                           /* 사진 4장까지 바둑판, 더 있으면 넷째 칸에 +N — 누르면 크게 넘겨 보기 */
+        var shown = ph.slice(0, 4), g = el("div", "ofn-photos n" + shown.length);
+        shown.forEach(function (u, k) {
+          var a = el("a"), im = el("img"); a.href = u; a.onclick = function (e) { e.preventDefault(); gallery(ph, k); };
+          im.src = u; im.alt = who + " 소식 사진"; im.loading = "lazy"; a.appendChild(im);
+          if (k === 3 && ph.length > 4) a.appendChild(el("span", "ofn-plus", "+" + (ph.length - 4)));
+          g.appendChild(a);
+        });
         c.appendChild(g);
       }
-      if (p.yt && p.photos.length) {                               /* 사진이 있으면 영상은 접어 둔다(한마디 칸이 밀리지 않게) */
-        var vb = btn("ofn-vbtn", "▶ 의원실 영상 보기", function () {
-          var w2 = el("div", "ofn-video"), f2 = el("iframe"); f2.src = "https://www.youtube-nocookie.com/embed/" + p.yt + "?autoplay=1&playsinline=1"; f2.title = "의원실 영상";
-          f2.allow = "autoplay; encrypted-media; picture-in-picture"; f2.allowFullscreen = true; w2.appendChild(f2); vb.replaceWith(w2);
+      if (yts.length && ph.length) {                             /* 사진이 있으면 영상은 접어 둔다(한마디 칸이 밀리지 않게) */
+        var vb = btn("ofn-vbtn", "▶ 의원실 영상 " + (yts.length > 1 ? yts.length + "개 " : "") + "보기", function () {
+          var box = el("div", "ofn-vids"); yts.forEach(function (id) { box.appendChild(ytThumb(id)); }); vb.replaceWith(box);
         });
         c.appendChild(vb);
-      } else if (p.yt) {
-        var v = btn("ofn-yt", "", function () {
-          var f = el("iframe"); f.src = "https://www.youtube-nocookie.com/embed/" + p.yt + "?autoplay=1&playsinline=1"; f.title = "의원실 영상";
-          f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true; v.replaceWith(f);
-        });
-        v.style.backgroundImage = "url(https://i.ytimg.com/vi/" + p.yt + "/hqdefault.jpg)"; v.setAttribute("aria-label", "의원실 영상 재생");
-        var w = el("div", "ofn-video"); w.appendChild(v); c.appendChild(w);
+      } else if (yts.length) {
+        c.appendChild(ytThumb(yts[0]));
+        if (yts.length > 1) {
+          var rest = el("div", "ofn-vrow");
+          yts.slice(1).forEach(function (id) {
+            var t = btn("ofn-vmini", "", function () { var w = el("div", "ofn-video"); w.appendChild(frame(id)); rest.parentNode.insertBefore(w, rest); t.remove(); });
+            t.style.backgroundImage = "url(https://i.ytimg.com/vi/" + id + "/mqdefault.jpg)"; t.setAttribute("aria-label", "의원실 영상 재생"); rest.appendChild(t);
+          });
+          c.appendChild(rest);
+        }
+      }
+      if (p.links && p.links.length) {                           /* 의원실이 단 링크(홈페이지·블로그·보도자료) */
+        var lk = el("div", "ofn-links");
+        p.links.forEach(function (x) { var a = el("a", "", "🔗 " + x.l); a.href = x.u; a.target = "_blank"; a.rel = "noopener nofollow ugc"; lk.appendChild(a); });
+        c.appendChild(lk);
       }
       return c;
     }
