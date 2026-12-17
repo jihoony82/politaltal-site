@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <script>if(/PolitaltalApp/.test(navigator.userAgent)){var E=document.documentElement,L={ios:true,android:true},S={ios:false,android:false},U={ios:true,android:true},C={ios:true,android:true},P=/iPhone|iPad|iPod/.test(navigator.userAgent)?'ios':'android';E.classList.add('in-app');if(!L[P])E.classList.add('no-iap');if(!S[P])E.classList.add('no-sm');if(!U[P])E.classList.add('no-ugc');if(!C[P])E.classList.add('no-cm');if(/^[/](login|data([.]html)?$)/.test(location.pathname)||(!C[P]&&/^[/](community|post)/.test(location.pathname))||(!L[P]&&/^[/](donate|transparency|supporters)/.test(location.pathname))||(!S[P]&&/^[/]sinmungo/.test(location.pathname)))location.replace('/');}</script>
+  <title>의원실 Pro 미리 보기 — 결제하면 의원 페이지가 이렇게 달라집니다 | 정치탈탈</title>
+  <meta name="description" content="의원실 Pro(월 299,000원·부가세 포함)를 결제하면 의원 페이지 의정활동 칸 맨 위에 의원실 소식이 올라가고, 주간 민심 리포트·의정보고 자료·AI 답글 초안을 씁니다. 결제 전후 예시 화면.">
+  <meta name="keywords" content="정치탈탈,국회의원,의정활동,출석률,발의 법안,표결,재산공개,지역구,공공데이터,22대 국회,국회의원 검색,내 지역구 의원">
+  <meta name="author" content="정치탈탈">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://politaltal.com/office/pro">
+
+  <!-- 검색엔진 사이트 소유 확인 (각 사이트에서 등록 후 content 값 채우기) -->
+  <meta name="naver-site-verification" content="9e3ca58898c588a94375445bf3e90634c27da43d">
+  <meta name="google-site-verification" content="3T1zR-6vdABc-R7XTfG9TFbnljB_3DYZQroa1B6pbiE">
+  <meta name="msvalidate.01" content="50D545291AE8CB679E6A71ED05D18AC4">
+  <!-- ↑ 빙(Bing) 웹마스터: https://www.bing.com/webmasters 등록 후 받은 코드 -->
+  <!-- ↑ 다음(Daum)은 verification 메타 없음. https://register.search.daum.net 사이트 URL만 등록 -->
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="정치탈탈">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="의원실 Pro 미리 보기 — 결제하면 의원 페이지가 이렇게 달라집니다 | 정치탈탈">
+  <meta property="og:description" content="의원실 Pro(월 299,000원·부가세 포함)를 결제하면 의원 페이지 의정활동 칸 맨 위에 의원실 소식이 올라가고, 주간 민심 리포트·의정보고 자료·AI 답글 초안을 씁니다. 결제 전후 예시 화면.">
+  <meta property="og:image" content="https://politaltal.com/images/og-bigdata.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="정치탈탈 - 국회의원 의정활동 대시보드">
+  <meta property="og:url" content="https://politaltal.com/office/pro">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="의원실 Pro 미리 보기 — 결제하면 의원 페이지가 이렇게 달라집니다 | 정치탈탈">
+  <meta name="twitter:description" content="의원실 Pro(월 299,000원·부가세 포함)를 결제하면 의원 페이지 의정활동 칸 맨 위에 의원실 소식이 올라가고, 주간 민심 리포트·의정보고 자료·AI 답글 초안을 씁니다. 결제 전후 예시 화면.">
+  <meta name="twitter:image" content="https://politaltal.com/images/og-bigdata.png?v=2">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=202612171200">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png?v=202612171200">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16.png?v=202612171200">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png?v=202612171200">
+  <meta name="theme-color" content="#0a2540">
+  <link rel="stylesheet" href="/styles.css?v=202612171200">
+  <script>document.documentElement.classList.add("hub-js")</script><!-- 박스→카드: JS 없는 검색로봇은 전체 내용을 그대로 읽는다 -->
+  <!-- PWA manifest (홈 화면 추가 시 사용 — 캐시 무력화 헬퍼) -->
+  <link rel="manifest" href="/manifest.json?v=202612171200">
+  <!-- 캐시 무력화 (홈 화면 추가 사용자의 PWA 캐시도 강제 갱신) -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta name="build-id" content="202612171200">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="정치탈탈">
+  
+
+  <!-- Cloudflare Web Analytics -->
+  <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "26dbbaa3ad4d4e4a95991d64553fa612"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+  <!-- 후원 진행 배너 (사이트 최상단) — 매일 다른 감정 카피 -->
+  <div class="fundraiser-bar">
+    <div class="container fb-inner">
+      <div class="fb-copy">
+        <span class="fb-kicker">정치탈탈 후원</span>
+        <span class="fb-line" id="fbLine">
+          <strong>정치인은 4년에 한 번 옵니다.</strong> 그들의 매일은 우리가 봅니다.
+        </span>
+      </div>
+      <div class="fb-progress-wrap">
+        <div class="fb-progress-track">
+          <div class="fb-progress-fill" id="fbFill" style="width: 2%;"></div>
+          <span class="fb-progress-text" id="fbSeat">창립 후원자석 100석</span>
+        </div>
+        <div class="fb-progress-stats">
+          <span class="fb-raised" id="fbLeft">먼저 온 100명이 창립 후원자</span>
+          <span class="fb-pct" id="fbPledge">후원금은 전액 좋은 일에</span>
+        </div>
+      </div>
+      <a href="/donate.html" class="fb-donate-btn">☕ 후원하기</a>
+    </div>
+  </div>
+  <script>
+    // 후원 카피 매일 회전 (날짜 기준 → 모든 사용자에게 같은 메시지)
+    (function() {
+      const COPIES = [
+        ['정치인은 4년에 한 번 옵니다.', '그들의 매일은 우리가 봅니다.'],
+        ['투표한 의원, 그 다음은', '잊고 계셨나요?'],
+        ['선거 다음 날부터,', '우리는 추적을 시작합니다.'],
+        ['300명의 발의·표결·재산.', '잊지 않고 기록합니다.'],
+        ['그들의 무기는 잊혀짐.', '우리의 무기는 기록입니다.'],
+        ['당신의 커피값은', '전액 국민을 위한 좋은 일에 쓰입니다.'],
+        ['발의 21,898건, 통과 738건.', '우리는 그 차이를 봅니다.'],
+      ];
+      try {
+        const day = Math.floor(Date.now() / 86400000);
+        const c = COPIES[day % COPIES.length];
+        const el = document.getElementById('fbLine');
+        if (el && c) {
+          el.innerHTML = '<strong>' + c[0] + '</strong> ' + c[1];
+        }
+      } catch (e) {}
+    })();
+    // 후원자의 벽 실제 숫자(점등 수·최근 점등) — 상단 띠와 페이지 끝 후원 카드(.sup-live)가 같이 쓴다
+    (function () {
+      var ago = function (t) { var m = Math.floor((Date.now() - t) / 6e4); return m < 1 ? '방금' : m < 60 ? m + '분 전' : m < 1440 ? Math.floor(m / 60) + '시간 전' : Math.floor(m / 1440) + '일 전'; };
+      var wall = fetch('/wall/list?brief=1').then(function (r) { return r.json(); }).catch(function () { return {}; });
+      wall.then(function (d) {
+        var bar = document.querySelector('.fundraiser-bar');
+        if (!d.ok || !bar || !bar.offsetParent) return;
+        var lit = Math.min(d.n || 0, 100), s = d.last, el = document.getElementById('fbLine');
+        document.getElementById('fbFill').style.width = Math.max(lit, 2) + '%';
+        document.getElementById('fbSeat').textContent = '창립 후원자석 ' + lit + ' / 100';
+        document.getElementById('fbLeft').textContent = lit < 100 ? '창립 후원자석 ' + (100 - lit) + '석 남음' : '창립 후원자석 마감';
+        if (s && Date.now() - s.at < 3 * 864e5) {
+          var b = document.createElement('strong');
+          b.textContent = '🔔 ' + s.name + '님이 제' + s.no + '석에 불을 켰습니다';
+          el.textContent = ''; el.appendChild(b);
+          el.appendChild(document.createTextNode(' ' + ago(s.at) + (lit < 100 ? ' · 창립석 ' + (100 - lit) + '석 남음' : '')));
+        }
+      });
+      document.addEventListener('DOMContentLoaded', function () {
+        var hw = document.getElementById('hwLamps');   // 홈 후원자의 벽 카드 — 켜진 자리 수
+        if (hw) wall.then(function (d) {
+          if (!d.ok) return;
+          var n = d.n || 0;
+          [].slice.call(hw.children, 0, n).forEach(function (s) { s.className = 'on'; });
+          document.getElementById('hwCount').textContent = n < 100 ? '창립 후원자석 100석 중 ' + n + '석 켜짐 · ' + (100 - n) + '석 남음' : '후원자 ' + n + '명이 함께합니다';
+        });
+        var live = [].slice.call(document.querySelectorAll('.sup-live'));
+        if (!live.length) return;
+        var hot = fetch('/hot?p=' + encodeURIComponent(location.pathname)).then(function (r) { return r.json(); }).catch(function () { return {}; });
+        Promise.all([hot, wall]).then(function (v) {
+          var parts = [];
+          if (v[0].n >= 10) parts.push('오늘 이 페이지 조회 ' + v[0].n.toLocaleString('ko-KR') + '회');
+          if (v[1].ok) parts.push(v[1].n < 100 ? '창립 후원자석 ' + (100 - v[1].n) + '석 남음' : '후원자 ' + v[1].n + '명이 함께합니다');
+          if (!parts.length) return;
+          live.forEach(function (p) { p.textContent = parts.join(' · '); p.hidden = false; });
+        });
+      });
+    })();
+  </script>
+
+  <header class="app-header">
+    <div class="container">
+      <a href="/" class="brand">
+        <svg class="brand-logo" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-label="태극">
+          <circle cx="16" cy="16" r="15" fill="#fff" stroke="#0a2540" stroke-width="1.5"/>
+          <!-- 태극 (빨강 위 / 파랑 아래) -->
+          <path d="M 16,1 A 15,15 0 0 1 16,31 A 7.5,7.5 0 0 1 16,16 A 7.5,7.5 0 0 0 16,1 Z" fill="#c8102e"/>
+          <path d="M 16,1 A 15,15 0 0 0 16,31 A 7.5,7.5 0 0 0 16,16 A 7.5,7.5 0 0 1 16,1 Z" fill="#003478"/>
+        </svg>
+        <span>정치탈탈</span>
+      </a>
+      <div class="header-actions">
+        <a href="/donate.html" class="header-donate"
+           title="당신의 커피 한 잔이 정치 감시의 눈이 됩니다 👀 (월 1,000원~)">
+          <span class="hd-heart" aria-hidden="true">♥</span><span class="hd-text">커피 한 잔</span><span class="hd-text-s">후원</span>
+        </a>
+        <a href="/login.html" id="headerAuthBtn" class="header-login"
+           onclick="if(!location.pathname.startsWith('/login')){this.href='/login.html?return='+encodeURIComponent(location.pathname+location.search+location.hash);}">
+          로그인
+        </a>
+      </div>
+      <script>
+        (function() {
+          try {
+            const u = JSON.parse(localStorage.getItem('politaltal.user') || 'null');
+            if (u && u.name) {
+              const btn = document.getElementById('headerAuthBtn');
+              if (btn) {
+                btn.classList.add('is-user');   /* 로그인 뒤엔 보조 버튼(테두리) 모양 — 머리 줄에 꽉 찬 버튼이 둘 생기지 않게 */
+                btn.textContent = '';
+                if (u.photo) { const im = document.createElement('img'); im.src = u.photo; im.alt = ''; im.className = 'hl-photo'; btn.appendChild(im); }
+                else btn.appendChild(document.createTextNode('👤 '));
+                const nm = document.createElement('span'); nm.textContent = u.name; btn.appendChild(nm);
+              }
+            }
+          } catch (e) {}
+        })();
+      </script>
+    </div>
+  </header>
+  <div class="pulse" id="pulse" hidden><span class="pulse-dot" aria-hidden="true"></span><span id="pulseTxt"></span></div>
+  <script>/* 상단 띠: 어제 하루 정치탈탈을 찾은 사람 수(같은 사람은 하루 1번) → site/worker.js /pulse */
+  fetch("/pulse").then(function (r) { return r.json(); }).then(function (d) {
+    if (!d.ok || (d.yesterday || 0) < 100) return;
+    var f = function (n) { return n.toLocaleString("ko-KR"); }, t = document.getElementById("pulseTxt");
+    t.innerHTML = "어제 하루, 우리 정치에 관심 있는 시민 <b>" + f(d.yesterday) + "명</b>이 다녀갔습니다"
+      + (d.today >= 50 ? '<span class="pulse-today"> · 오늘 지금까지 <b>' + f(d.today) + "명</b></span>" : "");
+    document.getElementById("pulse").hidden = false;
+  }).catch(function () {});
+  </script>
+  <main>
+    <div class="container op-wrap">
+      <a href="/office" class="back-link">← 의원실 센터 안내</a>
+
+      <section class="of-hero op-hero">
+        <div class="of-kicker">🏛 의원실 Pro 미리 보기</div>
+        <h1>Pro를 쓰면 의원 페이지가<br>이렇게 달라집니다</h1>
+        <p>의원실이 직접 올린 <strong>의정활동 사진·영상</strong>이 의원 페이지 맨 위에 보이고, 시민 반응은 <strong>매주 리포트와 문자</strong>로 정리됩니다.
+          결제하기 전에, 결제하면 무엇이 생기고 어디에 어떻게 올라가는지 예시 화면으로 먼저 보세요.</p>
+        <p class="of-price-line"><b>월 299,000원</b> 부가세 포함 · 1년 결제 시 10개월 값 · 정치자금 카드·계좌 결제</p>
+        <div class="of-cta">
+          <a class="of-btn" href="/office/app?go=pro" data-ck="ofc-pro-start">Pro 시작하기</a>
+          <a class="of-btn ghost" href="#cmp">예시 화면 보기</a>
+        </div>
+      </section>
+
+      <h2 class="of-h" id="cmp">결제 전과 후, 의원 페이지 비교 <small>예시</small></h2>
+      <p class="ow-lead">시민이 보는 의원 페이지입니다. 두 화면 모두 무료 인증을 마친 의원실이고, 다른 곳은 <b>의정활동 칸 맨 위</b>뿐입니다.</p>
+      <div class="op-toggle" role="group" aria-label="비교 화면 고르기">
+        <button type="button" id="opB" aria-pressed="false">무료 인증만</button>
+        <button type="button" id="opA" aria-pressed="true">Pro 쓸 때</button>
+      </div>
+      <div class="op-cmp" id="opCmp">
+        <div class="op-col before"><h3>무료 인증만 했을 때<small>소식 칸이 빈자리로 남습니다</small></h3><div class="op-phone" aria-hidden="true"><div class="op-url">politaltal.com/politician/…</div><div class="op-scr">
+        <div class="op-prof"><div class="op-ava">홍</div><div><b>홍길동 의원 <span class="op-ok">✅ 의원실 인증</span></b><small>예시 의원 · ○○시 갑</small></div></div>
+        <div class="op-sec">의정활동</div>
+        <div class="ofn" id="ofcNews"><div class="ofn-head"><b id="ofnTitle">📣 의원실이 전하는 의정활동</b><span>의원실 제공</span></div>
+            <div id="ofnList"><div class="ofn-empty" aria-hidden="true"><div><i>📷</i>현장 사진</div><div><i>▶</i>의정 영상</div><div><i>🗓</i>일정·행사</div></div>
+              <p class="ofn-note">이 자리는 홍길동 의원실이 직접 사진·영상으로 채웁니다. 아직 올라온 소식이 없어요.
+                <a href="/office/pro" data-ofc-off>의원실이신가요? 채우면 어떻게 보이는지 →</a><a href="/office/app" data-ofc-on hidden>의원실 센터에서 올리기 →</a></p></div>
+            <button type="button" class="ofn-more" id="ofnMore" hidden></button></div>
+        <div class="op-sec">시민 한마디</div>
+        <div class="op-pc"><div class="who">시민 · 2시간 전</div>○○역 엘리베이터 공사는 언제 끝나나요?
+          <div class="op-rep"><div class="who">홍길동 의원실 · 공식 답글<span class="op-free">무료</span></div>문의 주셔서 감사합니다. 시공사에 확인해 보니 내년 3월 완공 예정입니다.</div></div>
+      </div></div></div>
+        <div class="op-col after"><h3>Pro를 쓸 때<small>의원실이 올린 소식이 바로 보입니다</small></h3><div class="op-phone" aria-hidden="true"><div class="op-url">politaltal.com/politician/…</div><div class="op-scr">
+        <div class="op-prof"><div class="op-ava">홍</div><div><b>홍길동 의원 <span class="op-ok">✅ 의원실 인증</span></b><small>예시 의원 · ○○시 갑</small></div></div>
+        <div class="op-sec">의정활동</div>
+        <div class="ofn"><div class="ofn-head"><b><i class="op-pin">1</i>📣 홍길동 의원실 소식</b><span><i class="op-pin">2</i>의원실 제공</span></div>
+          <div><article class="ofn-item"><div class="ofn-date">12월 15일</div>
+            <p class="ofn-body"><i class="op-pin">3</i>오늘 ○○동 주민센터에서 주민 간담회를 열었습니다. 통학로 안전과 공영주차장 이야기를 많이 들었고, 나온 의견은 이번 회기 상임위원회 질의에 담겠습니다.</p>
+            <div class="ofn-photos n2"><a><span class="op-ph a">📷 간담회 사진</span></a><a><span class="op-ph b">📷 현장 사진</span></a></div>
+            <button type="button" class="ofn-vbtn" tabindex="-1"><i class="op-pin">4</i>▶ 의원실 영상 보기</button></article></div>
+          <button type="button" class="ofn-more" tabindex="-1"><i class="op-pin">5</i>의원실 소식 3개 더 보기</button></div>
+        <div class="op-sec">시민 한마디</div>
+        <div class="op-pc"><div class="who">시민 · 2시간 전</div>○○역 엘리베이터 공사는 언제 끝나나요?
+          <div class="op-rep"><div class="who">홍길동 의원실 · 공식 답글<span class="op-free">무료</span></div>문의 주셔서 감사합니다. 시공사에 확인해 보니 내년 3월 완공 예정입니다.</div></div>
+      </div></div></div>
+      </div>
+      <p class="op-ex">예시 의원 '홍길동'은 가상 인물입니다. 사진 자리는 실제로는 의원실이 올린 사진이 들어갑니다.</p>
+      <ul class="op-legend">
+        <li><i class="op-pin">1</i><span><b>의정활동 칸 맨 위</b>에 '홍길동 의원실 소식'이라는 이름으로 들어갑니다.</span></li>
+        <li><i class="op-pin">2</i><span><b>'의원실 제공'</b> 꼬리표가 붙어, 정치탈탈이 쓴 글과 구분됩니다.</span></li>
+        <li><i class="op-pin">3</i><span>글은 1,000자까지. 길면 세 줄만 보이고 '더 보기'로 펼칩니다.</span></li>
+        <li><i class="op-pin">4</i><span>사진은 4장까지, 유튜브 영상은 1개. 사진이 있으면 영상은 버튼으로 접어 둡니다.</span></li>
+        <li><i class="op-pin">5</i><span>가장 최근 소식 1개가 펼쳐 보이고, 최근 5개까지는 '더 보기'로 이어집니다.</span></li>
+      </ul>
+
+      <h2 class="of-h">결제하면 할 수 있는 것</h2>
+      <div class="op-feats">
+        <div class="op-feat">
+          <div><h3>📣 의원실 소식</h3><p>현장 사진·의정 영상·일정 소식을 의원실이 직접 올립니다. 올리는 즉시 의원 페이지에 보이고, 지울 때도 의원실 센터에서 바로 지웁니다.</p>
+            <p class="where">올라가는 곳 · 홍길동 의원 페이지 의정활동 칸 맨 위</p></div>
+          <div class="op-mini"><div class="ofn" style="margin:0;"><div class="ofn-head"><b>📣 홍길동 의원실 소식</b><span>의원실 제공</span></div>
+            <div class="ofn-photos n1"><a><span class="op-ph a" style="aspect-ratio:16/9;">📷 현장 사진</span></a></div></div></div>
+        </div>
+        <div class="op-feat">
+          <div><h3>🗂 의정보고 자료 <small>국회의원만</small></h3><p>기간(1·3·6·12개월)을 고르면 국회 공개 자료로 <b>카드뉴스(인스타 세로 그림)·쇼츠 대본·의정활동 보고서 초안</b>을 바로 만듭니다. 보고서는 인쇄하거나 PDF로 저장합니다.</p>
+            <p class="where">쓰는 곳 · 의원실 센터 📣 알리기 탭(의원실 안에서만 보입니다)</p></div>
+          <div class="op-mini"><div class="op-cards"><div><small>홍길동 의원 · 의정활동</small><b>새로 낸 법안<br>4건</b></div><div><small>홍길동 의원 · 의정활동</small><b>본회의 통과<br>2건</b></div><div><small>홍길동 의원 · 의정활동</small><b>시민 한마디<br>37개</b></div></div>
+            <div class="op-tags"><span>카드뉴스</span><span>쇼츠 대본</span><span>보고서 초안</span></div></div>
+        </div>
+        <div class="op-feat">
+          <div><h3>📊 주간 민심 리포트</h3><p>한 주 동안 들어온 한마디 수, 답한 글, 평균 답변 시간, 페이지 조회, 많이 나온 낱말, 공감 많은 글을 정리합니다. 한마디가 3개 이상이면 AI가 민심을 요약합니다. <b>매주 월요일 오전 9시</b> 관리자 휴대폰으로 요약 문자가 갑니다.</p>
+            <p class="where">보는 곳 · 의원실 센터 📊 리포트 탭 + 관리자 문자</p></div>
+          <div class="op-mini"><div class="op-rpt"><div><b>12개</b><span>이번 주 한마디</span></div><div><b>9개</b><span>답한 글</span></div><div><b>1,240</b><span>페이지 조회</span></div></div>
+            <div class="op-tags"><span>통학로</span><span>주차장</span><span>엘리베이터</span></div>
+            <div class="op-sms-h">월요일 오전 9시 문자</div>
+            <div class="op-sms">[정치탈탈] 홍길동 의원실 지난주 민심
+한마디 12개(답 안 함 3개) · 페이지 조회 1,240회
+리포트: politaltal.com/office/app</div></div>
+        </div>
+        <div class="op-feat">
+          <div><h3>✨ AI 답글·답변 초안</h3><p>시민 한마디와 신문고 민원에 'AI 초안 받기'를 누르면 답글 초안이 나옵니다. <b>초안은 바로 올라가지 않고</b>, 담당자가 읽고 고쳐서 올립니다.</p>
+            <p class="where">쓰는 곳 · 의원실 센터 💬 한마디·📮 신문고 탭</p></div>
+          <div class="op-mini"><div class="op-pc"><div class="who">시민</div>○○역 엘리베이터 공사는 언제 끝나나요?</div>
+            <div class="op-ai"><b>✨ AI 초안 · 담당자가 고쳐서 올립니다</b>소중한 의견 감사합니다. 공사 일정을 시공사에 확인해 다시 안내드리겠습니다.</div></div>
+        </div>
+        <div class="op-feat">
+          <div><h3>👥 담당자 배정 · 팀원 5명</h3><p>한마디마다 담당 보좌진을 정해 빠뜨리지 않게 나눕니다. 함께 쓰는 팀원이 무료 3명에서 <b>5명</b>으로 늘어납니다.</p>
+            <p class="where">쓰는 곳 · 의원실 센터 💬 한마디·👥 팀 탭</p></div>
+          <div class="op-mini"><div class="op-team"><div>통학로 안전 문의<span>담당 김○○ 보좌관</span></div><div>주차장 민원<span>담당 이○○ 비서관</span></div><div>예산 질문<span>담당 박○○ 비서</span></div></div></div>
+        </div>
+      </div>
+      <p class="op-ex">위 화면의 숫자·글·이름은 모두 예시입니다.</p>
+
+      <h2 class="of-h">어떻게 시작하고, 어디에 올라가나요</h2>
+      <ol class="of-steps op-steps">
+        <li><b>무료 인증 먼저</b><p>Pro는 인증한 의원실에서 결제합니다. 담당자 휴대폰 문자 확인 → 의원회관 대표번호 자동 전화 숫자 4자리 → 운영자 승인(보통 하루 안).</p><small>이미 인증했다면 건너뜁니다</small></li>
+        <li><b>의원실 센터 💳 요금 탭에서 결제</b><p><b>카드</b>: 매달 자동결제. 첫 달은 바로 결제되고, 매달 같은 날 결제됩니다. 정치자금 카드도 같은 결제창에서 됩니다(카드 자동결제는 관리자가 시작·해지).<br><b>계좌이체</b>: 1개월 299,000원 또는 12개월 2,990,000원. 신청 후 안내 계좌로 입금하면 운영자가 확인해 열고 문자로 알려 드립니다.</p><small>아래 'Pro 시작하기'를 누르면 인증·로그인 뒤 요금 탭이 바로 열립니다</small></li>
+        <li><b>결제가 끝나면 바로 Pro</b><p>카드는 결제가 확인되는 즉시, 계좌이체는 입금이 확인되면 Pro가 열립니다. 대시보드에 'Pro · 0000.00.00까지'가 보입니다.</p></li>
+        <li><b>📣 알리기 탭에서 소식 올리기</b><p>글을 쓰고 사진(4장까지)이나 유튜브 주소를 넣어 올립니다. 사진은 휴대폰에서 자동으로 줄여서 올라갑니다.</p></li>
+        <li><b>올리는 즉시 의원 페이지에</b><p>홍길동 의원 페이지 의정활동 칸 맨 위에 '의원실 제공' 꼬리표와 함께 보입니다. 앱(아이폰·안드로이드)의 의원 페이지에도 같이 보입니다.</p></li>
+        <li><b>매주 월요일 아침 리포트 문자</b><p>지난주 한마디 수, 아직 답하지 않은 글, 페이지 조회수를 관리자 휴대폰으로 보내 드립니다.</p></li>
+      </ol>
+
+      <div class="op-where">
+        <div class="yes"><b>✅ 올라가는 곳</b><ul><li>우리 의원 페이지 의정활동 칸 맨 위(웹·앱)</li><li>리포트·의정보고 자료·AI 초안은 의원실 센터 안에서만(시민에게 안 보임)</li></ul></div>
+        <div class="no"><b>🚫 올라가지 않는 곳</b><ul><li>정치탈탈 홈(메인), 의원 순위·점수, 검색 순서</li><li>다른 의원의 페이지</li></ul><p class="of-note" style="margin-top:6px;">돈을 내도 순위·점수·노출은 같습니다. 모든 숫자는 국회·선관위 공개 기록에서만 나옵니다.</p></div>
+      </div>
+
+      <h2 class="of-h">요금</h2>
+      <div class="of-plans">
+        <div class="of-plan">
+          <div class="of-pname">무료</div>
+          <div class="of-price">0원</div>
+          <ul><li>의원실 인증 배지</li><li>시민 한마디 공식 답글</li><li>신문고 공식 답변</li><li>고정 3개 · 우선 신고</li><li>대시보드 · 팀원 3명</li><li>홈페이지 성적표 위젯 · 블로그용 성적표 그림</li></ul>
+        </div>
+        <div class="of-plan pro">
+          <div class="of-pname">Pro</div>
+          <div class="of-price">월 299,000원 <small>부가세 포함</small></div>
+          <div class="of-sub">1년 결제 시 10개월 값(2,990,000원, 부가세 포함)</div>
+          <ul>
+            <li><b>의원실 소식</b> — 의정활동 사진·영상을 의원 페이지 맨 위에</li>
+            <li><b>주간 민심 리포트</b> — 한마디 수·답한 비율·많이 나온 낱말·공감 많은 글, 월요일 아침 요약 문자</li>
+            <li><b>AI 답글 초안·민심 요약</b> — 초안은 담당자가 고쳐서 올림</li>
+            <li><b>담당자 배정</b> · 팀원 5명</li>
+            <li><b>의정보고 자료</b> — 기간을 고르면 카드뉴스(인스타 세로 그림)·쇼츠 대본·의정활동 보고서 초안을 국회 공개 데이터로 바로</li>
+          </ul>
+        </div>
+      </div>
+      <div class="of-fund">
+        <b>💳 정치자금으로 결제할 수 있습니다</b>
+        <ul>
+          <li>정치자금 카드(매달 자동결제) 또는 정치자금 계좌 이체</li>
+          <li>공급자 <strong>코코요</strong> 명의 세금계산서 발행</li>
+          <li>회계 증빙용 견적서 · 거래명세서 · 이용확인서(서비스 내용·기간) · 영수증을 대시보드에서 바로 인쇄·PDF 저장</li>
+        </ul>
+        <p>정치자금 지출 처리 여부는 의원실 회계책임자 또는 중앙선거관리위원회(국번 없이 1390)에 확인해 주세요.</p>
+      </div>
+
+      <h2 class="of-h">자주 묻는 것</h2>
+      <details class="of-faq"><summary>인증 없이 바로 결제할 수 있나요?</summary><p>아니요. 의원실 소식은 그 의원 페이지에 '의원실 제공'으로 올라가기 때문에, 대표번호 전화로 인증한 의원실만 결제할 수 있습니다. 인증은 무료이고 공문이 필요 없습니다.</p></details>
+      <details class="of-faq"><summary>해지는 어떻게 하나요?</summary><p>💳 요금 탭의 '자동결제 해지'를 누르면 됩니다. 이미 낸 기간은 끝까지 그대로 씁니다.</p></details>
+      <details class="of-faq"><summary>Pro 기간이 끝나면 올린 소식은요?</summary><p>기간이 끝나면 무료로 돌아가고, 올린 소식은 그때부터 의원 페이지에 보이지 않습니다. 다시 Pro를 시작하면 다시 보입니다. 공식 답글과 신문고 답변(무료 기능)은 그대로 남습니다.</p></details>
+      <details class="of-faq"><summary>선거 기간에도 소식이 보이나요?</summary><p>선거운동 기간에는 모든 의원실의 소식 올리기와 보이기를 함께 쉽니다. 공식 답글·신문고 답변은 계속 됩니다.</p></details>
+      <details class="of-faq"><summary>세금계산서와 증빙 서류는요?</summary><p>공급자 코코요 명의 세금계산서를 발행해 요금 탭에 적은 이메일로 보내 드립니다. 견적서·거래명세서·이용확인서·영수증은 결제 내역에서 바로 인쇄하거나 PDF로 저장합니다.</p></details>
+      <details class="of-faq"><summary>단체장실도 쓸 수 있나요?</summary><p>네. 소식·주간 리포트·AI 초안·담당자 배정은 단체장실도 같습니다. 의정보고 자료(카드뉴스·쇼츠 대본·보고서 초안)와 성적표 위젯은 법안 자료를 쓰기 때문에 국회의원실만 됩니다.</p></details>
+      <details class="of-faq"><summary>시민 글을 지우거나 숨길 수 있나요?</summary><p>Pro여도 의원실은 시민 글을 지울 수 없습니다. 공식 답글로 답하고, 욕설·허위사실은 우선 신고로 운영자 판단을 받습니다.</p></details>
+
+      <section class="ow-go">
+        <a class="ow-start" href="/office/app?go=pro" data-ck="ofc-pro-start">Pro 시작하기 →</a>
+        <p>아직 인증 전이라면 무료 인증부터 이어지고, 인증한 의원실은 로그인하면 💳 요금 탭이 바로 열립니다.</p>
+        <div class="ow-pro">
+          <b>결제 전에 먼저 상담하고 싶으시면</b>
+          <span class="ow-mail" id="owMail">jihoony821209@gmail.com</span>
+          <button type="button" id="owMailCopy" data-ck="ofc-pro-mail">✉️ 메일 주소 복사</button>
+          <a href="tel:01076134968" data-ck="ofc-pro-tel">📞 010-7613-4968</a>
+          <small>운영자 김지훈 · 코코요</small>
+        </div>
+      </section>
+      <p class="of-contact"><a href="/office">의원실 센터 전체 안내</a> · 정치탈탈은 정부·국회·선관위의 공식 서비스가 아닌 민간 사이트입니다.</p>
+    </div>
+    <style>
+    .of-hero { background: linear-gradient(135deg, #0a2540 0%, #1c3d5a 100%); color: #fff; border-radius: 20px; padding: 28px 22px 22px; margin: 6px 0 26px; }
+    .of-kicker { font-size: 13px; font-weight: 800; opacity: .85; }
+    .of-hero h1 { font-size: 25px; line-height: 1.35; letter-spacing: -0.6px; margin: 10px 0 12px; font-weight: 900; }
+    .of-hero p { font-size: 14.5px; line-height: 1.7; opacity: .92; }
+    .of-cta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+    .of-btn { flex: 1; min-width: 150px; text-align: center; background: #fff; color: #0a2540; border-radius: 12px; padding: 13px 10px; font-weight: 900; font-size: 15px; text-decoration: none; }
+    .of-btn.ghost { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.6); }
+    .of-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 18px; }
+    .of-nums[hidden] { display: none; }
+    .of-nums div { background: rgba(255,255,255,.1); border-radius: 12px; padding: 10px 12px; }
+    .of-nums b { display: block; font-size: 22px; font-weight: 900; }
+    .of-nums span { font-size: 11.5px; opacity: .8; }
+    .of-h { font-size: 18px; font-weight: 900; margin: 26px 0 12px; letter-spacing: -0.3px; }
+    .of-h small { font-size: 12.5px; font-weight: 700; color: var(--color-accent); margin-left: 6px; }
+    .of-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .of-card { background: #fff; border: 1px solid var(--color-border); border-radius: 14px; padding: 14px; }
+    .of-card i { font-style: normal; font-size: 22px; }
+    .of-card b { display: block; font-size: 14.5px; margin: 6px 0 4px; }
+    .of-card p { font-size: 12.5px; color: var(--color-text-soft); line-height: 1.6; }
+    .of-steps { list-style: none; counter-reset: s; display: grid; gap: 10px; }
+    .of-steps li { counter-increment: s; background: #fff; border: 1px solid var(--color-border); border-radius: 14px; padding: 14px 14px 14px 52px; position: relative; }
+    .of-steps li::before { content: counter(s); position: absolute; left: 14px; top: 14px; width: 26px; height: 26px; border-radius: 50%; background: var(--color-primary); color: #fff; font-weight: 900; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+    .of-steps b { font-size: 14.5px; }
+    .of-steps p { font-size: 13px; color: var(--color-text-soft); line-height: 1.6; margin-top: 3px; }
+    .of-note { font-size: 12.5px; color: var(--color-text-soft); margin-top: 10px; line-height: 1.6; }
+    .of-plans { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; align-items: start; }
+    .of-plan { background: #fff; border: 1px solid var(--color-border); border-radius: 16px; padding: 16px; }
+    .of-plan.pro { border: 2px solid var(--color-primary); }
+    .of-pname { font-size: 13px; font-weight: 800; color: var(--color-text-soft); }
+    .of-pname span { font-size: 11px; background: #fef3c7; color: #92400e; border-radius: 999px; padding: 2px 8px; margin-left: 4px; }
+    .of-price { font-size: 22px; font-weight: 900; margin: 4px 0 2px; }
+    .of-sub { font-size: 12px; color: var(--color-text-soft); }
+    .of-price small { font-size: 12px; font-weight: 700; color: var(--color-text-soft); }
+    .of-plan ul { margin: 10px 0 0 18px; font-size: 13px; line-height: 1.75; }
+    .of-fund { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 14px; padding: 16px; margin-top: 12px; }
+    .of-fund b { font-size: 14.5px; }
+    .of-fund ul { margin: 8px 0 8px 18px; font-size: 13px; line-height: 1.75; }
+    .of-fund p { font-size: 12px; color: var(--color-text-soft); line-height: 1.6; }
+    .of-rules { list-style: none; display: grid; gap: 8px; }
+    .of-rules li { background: #fff; border-left: 4px solid var(--color-primary); border-radius: 0 12px 12px 0; padding: 11px 14px; font-size: 13.5px; line-height: 1.65; }
+    .of-faq { background: #fff; border: 1px solid var(--color-border); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; }
+    .of-faq summary { font-weight: 800; font-size: 14px; cursor: pointer; }
+    .of-faq p { font-size: 13px; color: var(--color-text-soft); line-height: 1.7; margin-top: 8px; }
+    .of-prolink { display: block; margin-top: 10px; background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 14px; padding: 13px 14px; text-decoration: none; color: inherit; }
+    .of-prolink b { display: block; font-size: 14.5px; color: #0a2540; }
+    .of-prolink span { font-size: 13px; font-weight: 800; color: #1d4ed8; }
+    .of-contact { font-size: 12.5px; color: var(--color-text-soft); text-align: center; margin: 22px 0 8px; }
+    @media (max-width: 560px) { .of-grid, .of-plans { grid-template-columns: 1fr; } .of-hero h1 { font-size: 22px; } }
+
+    .ow-meta { font-size: 12.5px !important; opacity: .75 !important; margin-top: 10px; }
+    .ow-lead { font-size: 13.5px; color: var(--color-text-soft); line-height: 1.65; margin: -4px 0 12px; word-break: keep-all; }
+    .ow-facts, .ow-live { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .ow-facts > div, .ow-live > div { background: #fff; border: 1px solid var(--color-border); border-radius: 14px; padding: 12px 6px; text-align: center; min-width: 0; }
+    .ow-facts b, .ow-live b { display: block; font-size: 21px; font-weight: 900; letter-spacing: -0.4px; }
+    .ow-facts span, .ow-live span { font-size: 11.5px; color: var(--color-text-soft); }
+    .ow-facts .wide { grid-column: 1 / -1; }
+    .ow-facts .wide b { font-size: 15px; word-break: keep-all; }
+    .ow-live { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 8px; }
+    .ow-live[hidden], .ow-live > [hidden], .ow-trust [hidden] { display: none !important; }
+    .ow-live > div { background: #f4f6fa; border: 0; }
+    .ow-live .ow-lnote { grid-column: 1 / -1; font-size: 11.5px; color: var(--color-text-soft); line-height: 1.5; }
+    .ow-trust { list-style: none; display: grid; gap: 8px; }
+    .ow-trust li { background: #fff; border: 1px solid var(--color-border); border-radius: 12px; padding: 12px 14px; font-size: 13px; color: var(--color-text-soft); line-height: 1.6; word-break: keep-all; }
+    .ow-trust b { display: block; font-size: 16px; color: var(--color-text); margin-bottom: 2px; }
+    .ow-now { background: #fffbeb; border: 1px solid #fde68a; border-radius: 14px; padding: 16px; margin-top: 26px; }
+    .ow-now b { font-size: 15.5px; }
+    .ow-now p { font-size: 13.5px; line-height: 1.7; margin-top: 6px; word-break: keep-all; }
+    .ow-go { background: linear-gradient(135deg, #0a2540 0%, #1c3d5a 100%); color: #fff; border-radius: 20px; padding: 22px 18px; margin: 26px 0 8px; text-align: center; }
+    .ow-start { display: block; background: #fff; color: #0a2540; border-radius: 14px; padding: 16px 10px; font-size: 18px; font-weight: 900; text-decoration: none; }
+    .ow-go > p { font-size: 12.5px; opacity: .85; line-height: 1.6; margin: 10px 0 0; word-break: keep-all; }
+    .ow-pro { border-top: 1px solid rgba(255,255,255,.2); margin-top: 18px; padding-top: 16px; display: grid; gap: 8px; }
+    .ow-pro b { font-size: 15px; }
+    .ow-pro .ow-mail { font-size: 15px; font-weight: 800; user-select: all; overflow-wrap: anywhere; }
+    .ow-pro a, .ow-pro button { display: block; width: 100%; background: transparent; border: 1.5px solid rgba(255,255,255,.6); color: #fff; border-radius: 12px; padding: 11px 8px; font-weight: 800; font-size: 14.5px; font-family: inherit; text-decoration: none; cursor: pointer; }
+    .ow-pro small { font-size: 12px; opacity: .8; }
+    .of-contact a { color: inherit; font-weight: 700; }
+    #pro { scroll-margin-top: 90px; }
+
+    .op-wrap { max-width: 860px; }
+    .op-hero .of-price-line { font-size: 14px; font-weight: 800; margin-top: 14px; opacity: .95; }
+    .op-hero .of-price-line b { font-size: 22px; font-weight: 900; }
+    .op-toggle { display: none; background: #eef2f7; border-radius: 12px; padding: 4px; gap: 4px; margin-bottom: 12px; }
+    .op-toggle button { flex: 1; border: 0; background: transparent; border-radius: 9px; padding: 10px 6px; font-weight: 800; font-size: 14px; font-family: inherit; color: var(--color-text-soft); cursor: pointer; }
+    .op-toggle button[aria-pressed="true"] { background: #fff; color: var(--color-text); box-shadow: 0 1px 4px rgba(15,23,42,.12); }
+    .op-cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+    .op-col > h3 { font-size: 14.5px; font-weight: 900; margin: 0 0 8px; text-align: center; }
+    .op-col > h3 small { display: block; font-size: 12px; font-weight: 700; color: var(--color-text-soft); margin-top: 2px; }
+    .op-col.after > h3 { color: var(--color-primary); }
+    .op-phone { background: #0f172a; border-radius: 26px; padding: 10px; box-shadow: 0 10px 30px rgba(15,23,42,.18); }
+    .op-url { color: #94a3b8; font-size: 11px; text-align: center; padding: 2px 0 8px; }
+    .op-scr { background: var(--color-bg, #f8fafc); border-radius: 18px; padding: 14px 12px; pointer-events: none; user-select: none; min-height: 420px; }
+    .op-prof { display: flex; gap: 10px; align-items: center; background: #fff; border: 1px solid var(--color-border); border-radius: 14px; padding: 12px; }
+    .op-ava { width: 44px; height: 44px; border-radius: 50%; background: #cbd5e1; color: #fff; font-weight: 900; font-size: 18px; display: flex; align-items: center; justify-content: center; flex: none; }
+    .op-prof b { font-size: 15px; display: block; }
+    .op-prof small { font-size: 11.5px; color: var(--color-text-soft); }
+    .op-ok { display: inline-block; font-size: 10.5px; font-weight: 800; background: #eff6ff; color: #1d4ed8; border-radius: 999px; padding: 1px 7px; margin-left: 4px; vertical-align: 2px; }
+    .op-sec { font-size: 13px; font-weight: 900; margin: 14px 2px 6px; }
+    .op-scr .ofn { margin: 0; }
+    .op-scr .ofn-note a { display: none; }
+    .op-ph { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; font-size: 12px; font-weight: 800; color: #475569; }
+    .op-ph.a { background: linear-gradient(135deg, #dbeafe, #e0e7ff); }
+    .op-ph.b { background: linear-gradient(135deg, #dcfce7, #e0f2fe); }
+    .op-pc { background: #fff; border: 1px solid var(--color-border); border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 1.6; }
+    .op-pc .who { font-size: 11.5px; font-weight: 800; color: var(--color-text-soft); }
+    .op-rep { background: #eff6ff; border-radius: 10px; padding: 8px 10px; margin-top: 8px; font-size: 12.5px; }
+    .op-rep .who { color: #1d4ed8; }
+    .op-free { font-size: 10px; font-weight: 800; background: #f1f5f9; color: #475569; border-radius: 999px; padding: 1px 6px; margin-left: 4px; }
+    .op-pin { display: inline-flex; width: 20px; height: 20px; border-radius: 50%; background: #f59e0b; color: #fff; font-size: 11.5px; font-weight: 900; font-style: normal; align-items: center; justify-content: center; margin-right: 4px; vertical-align: 1px; flex: none; }
+    .op-legend { list-style: none; display: grid; gap: 6px; margin-top: 12px; }
+    .op-legend li { display: flex; gap: 6px; font-size: 13px; line-height: 1.55; word-break: keep-all; }
+    .op-feats { display: grid; gap: 12px; }
+    .op-feat { background: #fff; border: 1px solid var(--color-border); border-radius: 16px; padding: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: center; }
+    .op-feat h3 { font-size: 16px; font-weight: 900; margin: 0 0 6px; }
+    .op-feat h3 small { font-size: 11.5px; font-weight: 800; color: var(--color-accent); margin-left: 4px; }
+    .op-feat p { font-size: 13px; color: var(--color-text-soft); line-height: 1.65; word-break: keep-all; }
+    .op-feat .where { font-size: 12px; font-weight: 800; color: var(--color-primary); margin-top: 8px; }
+    .op-mini { background: #f8fafc; border-radius: 12px; padding: 12px; pointer-events: none; user-select: none; }
+    .op-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .op-cards div { aspect-ratio: 4 / 5; background: linear-gradient(160deg, #0a2540, #1c3d5a); color: #fff; border-radius: 8px; padding: 8px 6px; display: flex; flex-direction: column; justify-content: space-between; }
+    .op-cards small { font-size: 9px; opacity: .75; }
+    .op-cards b { font-size: 13px; line-height: 1.3; }
+    .op-tags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 8px; }
+    .op-tags span { font-size: 11px; font-weight: 700; background: #fff; border: 1px solid var(--color-border); border-radius: 999px; padding: 2px 8px; }
+    .op-rpt { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align: center; }
+    .op-rpt div { background: #fff; border-radius: 8px; padding: 8px 4px; }
+    .op-rpt b { display: block; font-size: 16px; font-weight: 900; }
+    .op-rpt span { font-size: 10.5px; color: var(--color-text-soft); }
+    .op-sms { background: #e5e7eb; border-radius: 14px 14px 14px 4px; padding: 10px 12px; font-size: 12px; line-height: 1.6; white-space: pre-line; margin-top: 8px; color: #111827; }
+    .op-sms-h { font-size: 10.5px; color: var(--color-text-soft); margin-top: 8px; font-weight: 700; }
+    .op-ai { background: #fff; border: 1.5px dashed #a5b4fc; border-radius: 10px; padding: 8px 10px; font-size: 12.5px; line-height: 1.6; margin-top: 8px; }
+    .op-ai b { font-size: 11px; color: #4f46e5; display: block; }
+    .op-team { display: grid; gap: 6px; }
+    .op-team div { background: #fff; border-radius: 8px; padding: 8px 10px; font-size: 12.5px; display: flex; justify-content: space-between; gap: 6px; }
+    .op-team span { font-size: 11px; font-weight: 800; color: #1d4ed8; background: #eff6ff; border-radius: 999px; padding: 1px 8px; white-space: nowrap; }
+    .op-where { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .op-where > div { border-radius: 14px; padding: 14px; font-size: 13px; line-height: 1.7; }
+    .op-where .yes { background: #eff6ff; border: 1px solid #bfdbfe; }
+    .op-where .no { background: #f8fafc; border: 1px solid var(--color-border); }
+    .op-where b { display: block; font-size: 14.5px; margin-bottom: 4px; }
+    .op-where ul { margin-left: 18px; }
+    .op-steps li small { display: block; font-size: 12px; color: var(--color-primary); font-weight: 800; margin-top: 4px; }
+    .op-ex { font-size: 11.5px; color: var(--color-text-soft); text-align: center; margin-top: 8px; }
+    @media (max-width: 700px) {
+      .op-toggle { display: flex; }
+      .op-cmp { grid-template-columns: 1fr; }
+      .op-cmp:not(.show-before) .op-col.before, .op-cmp.show-before .op-col.after { display: none; }
+      .op-feat, .op-where { grid-template-columns: 1fr; }
+    }
+</style>
+    <script>
+    (function () {
+      var cmp = document.getElementById('opCmp'), b = document.getElementById('opB'), a = document.getElementById('opA');
+      function pick(before) { cmp.classList.toggle('show-before', before); b.setAttribute('aria-pressed', before); a.setAttribute('aria-pressed', !before); }
+      b.onclick = function () { pick(true); }; a.onclick = function () { pick(false); };
+      var cp = document.getElementById('owMailCopy');
+      cp.onclick = function () {
+        var t = document.getElementById('owMail').textContent;
+        function ok() { cp.textContent = '✅ 복사했습니다'; }
+        if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () { cp.textContent = t; }); else cp.textContent = t;
+      };
+    })();
+    </script>
+    </main>
+  
+  <nav class="bottom-nav" aria-label="주요 메뉴">
+    <a href="/">
+      <span class="icon" aria-hidden="true">🏠</span>홈<i class="bn-bar" aria-hidden="true"></i>
+    </a>
+    <a href="/people.html">
+      <span class="icon" aria-hidden="true">👤</span>정치인<i class="bn-bar" aria-hidden="true"></i>
+    </a>
+    <a href="/pledges.html">
+      <span class="icon" aria-hidden="true">📜</span>공약·법안<i class="bn-bar" aria-hidden="true"></i>
+    </a>
+    <a href="/community.html">
+      <span class="icon" aria-hidden="true">💬</span>커뮤니티<i class="bn-bar" aria-hidden="true"></i>
+    </a>
+    <a href="/history.html">
+      <span class="icon" aria-hidden="true">📼</span>비사<i class="bn-bar" aria-hidden="true"></i>
+    </a>
+  </nav>
+  <script>
+    // 정치 용어 tooltip — 모바일 tap-to-show, 다시 탭하면 닫기
+    document.addEventListener('click', function(e) {
+      const t = e.target.closest('.term-tip');
+      if (t) {
+        document.querySelectorAll('.term-tip.tt-active').forEach(function(x) {
+          if (x !== t) x.classList.remove('tt-active');
+        });
+        t.classList.toggle('tt-active');
+        e.stopPropagation();
+      } else {
+        document.querySelectorAll('.term-tip.tt-active').forEach(function(x) {
+          x.classList.remove('tt-active');
+        });
+      }
+    });
+  </script>
+  <script>/* 방문 집계: 페이지 주소·유입 사이트 이름만 보낸다(쿠키·식별값 없음) → site/worker.js /t */
+  try { navigator.sendBeacon("/t", JSON.stringify({ p: location.pathname, r: document.referrer ? new URL(document.referrer).host : "" })); } catch (e) {}
+  /* 띠 클릭 집계: data-ck 가 붙은 링크만, 이름표(key)만 보낸다 */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("[data-ck]");
+    if (a) try { navigator.sendBeacon("/t", JSON.stringify({ c: a.getAttribute("data-ck") })); } catch (x) {}
+  });
+  /* 유튜브 띠: 채널 최신 영상(매일 수집) — 지금 보는 정치인 이름이 제목에 있으면 맨 앞으로 */
+  (function () {
+    var row = document.getElementById("ytRow");
+    if (!row) return;
+    fetch("/data/stories_videos.json").then(function (r) { return r.json(); }).then(function (d) {
+      var v = (d.latest || []).slice();
+      if (!v.length) return;
+      var name = /^[/](politician|local)[/]/.test(location.pathname) ? document.title.split(" ")[0] : "";
+      if (name.length >= 2) v = v.filter(function (x) { return (x.mine = x.title.indexOf(name) >= 0 || (x.tags || []).indexOf(name) >= 0); }).concat(v.filter(function (x) { return !x.mine; }));
+      v.slice(0, 8).forEach(function (x) {
+        var a = document.createElement("a"), img = document.createElement("img"), t = document.createElement("span");
+        a.className = "yt-card"; a.href = "https://www.youtube.com/watch?v=" + encodeURIComponent(x.id); a.target = "_blank"; a.rel = "noopener";
+        a.setAttribute("data-ck", "yt-video");
+        img.loading = "lazy"; img.alt = ""; img.src = "https://i.ytimg.com/vi/" + encodeURIComponent(x.id) + "/mqdefault.jpg";
+        a.appendChild(img);
+        if (x.mine) { var m = document.createElement("em"); m.textContent = name + " 영상"; a.appendChild(m); }
+        t.textContent = x.title; a.appendChild(t); row.appendChild(a);
+      });
+      row.hidden = false;
+    }).catch(function () {});
+  })();
+  </script>
+  <script>
+  /* ── 정치탈탈 앱 전용: 의정 속보 푸시 등록 (웹에서는 아무것도 안 함) ── */
+  (function() {
+    var Cap = window.Capacitor;
+    var inApp = !!(Cap && Cap.isNativePlatform && Cap.isNativePlatform())
+                || /PolitaltalApp/.test(navigator.userAgent || "");
+    if (!inApp || !Cap || !Cap.Plugins || !Cap.Plugins.PushNotifications) return;
+    var PN = Cap.Plugins.PushNotifications;
+    var platform = (Cap.getPlatform && Cap.getPlatform()) || "unknown";
+    var PUSH_API = "";   // 같은 오리진 /push/* (site/worker.js)
+
+    function postToken(value) {
+      try {
+        fetch(PUSH_API + "/push/register", {
+          method: "POST", headers: { "content-type": "application/json" },
+          body: JSON.stringify({ token: value, platform: platform, topics: "all" })
+        }).catch(function() {});
+      } catch (e) {}
+    }
+
+    // 딥링크: 알림 탭 → 해당 URL로 이동
+    PN.addListener("pushNotificationActionPerformed", function(ev) {
+      try {
+        var url = ev && ev.notification && ev.notification.data && ev.notification.data.url;
+        if (url) window.location.href = url;
+      } catch (e) {}
+    });
+    PN.addListener("registration", function(t) { if (t && t.value) postToken(t.value); });
+    PN.addListener("registrationError", function() {});
+
+    function start() {
+      // 안드로이드 알림 채널(중요도 높음) — send_push.py 의 channel_id 와 일치
+      if (platform === "android" && PN.createChannel) {
+        PN.createChannel({ id: "politaltal_news", name: "의정 속보",
+          description: "본회의 처리·신규 발의 속보", importance: 5, visibility: 1 }).catch(function() {});
+      }
+      PN.checkPermissions().then(function(p) {
+        if (p.receive === "granted") { PN.register(); return; }
+        // 첫 방문 1회만 권한 요청(거부 후 매번 묻지 않도록 플래그)
+        if (localStorage.getItem("pt_push_asked") === "1" && p.receive === "denied") return;
+        localStorage.setItem("pt_push_asked", "1");
+        PN.requestPermissions().then(function(r) { if (r.receive === "granted") PN.register(); });
+      }).catch(function() {});
+    }
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start);
+  })();
+  </script>
+  <script src="/war.js?v=202612171200" defer></script>
+  <script src="/hub.js?v=202612171200" defer></script>
+  <script src="/motion.js?v=202612171200" defer></script>
+</body>
+</html>
