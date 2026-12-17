@@ -208,6 +208,7 @@ h2 { font-size: 16px; font-weight: 900; margin: 0 0 10px; }
   <section id="vLogin" hidden>
     <h1>휴대폰으로 시작합니다</h1>
     <p class="lead">처음이면 로그인 뒤 의원실 인증 신청으로 이어집니다. 이미 인증한 의원실 팀원은 바로 대시보드가 열립니다.</p>
+    <p class="note" id="goProNote" hidden style="margin:-4px 0 12px;">💳 Pro 결제는 인증한 의원실에서 합니다. 로그인(처음이면 무료 인증)을 마치면 요금 탭이 바로 열립니다.</p>
     <div class="card">
       <label class="field"><span>내 휴대폰 번호</span>
         <div class="row"><input id="lgPhone" type="tel" inputmode="numeric" maxlength="13" placeholder="010-0000-0000" autocomplete="tel">
@@ -490,6 +491,7 @@ h2 { font-size: 16px; font-weight: 900; margin: 0 0 10px; }
           <b>Pro</b><div class="pr">월 299,000원 <small style="font-size:12px;color:var(--soft);">부가세 포함</small></div>
           <ul><li>의원실 소식(사진·영상)을 의원 페이지 맨 위에</li><li>의정보고 자료: 카드뉴스 · 쇼츠 대본 · 보고서 초안</li><li>주간 민심 리포트 + 월요일 아침 요약 문자</li><li>AI 답글·신문고 답변 초안 · AI 민심 요약</li><li>담당자 배정 · 팀원 5명</li></ul>
           <p class="note">1년 결제 시 10개월 값. 정치자금 지출 처리 여부는 회계책임자 또는 중앙선관위(국번 없이 1390)에 확인해 주세요. Pro 여부와 상관없이 정치탈탈의 순위·점수·노출은 같습니다.</p>
+          <a class="btn line full" href="/office/pro" style="margin-top:10px;display:block;text-align:center;text-decoration:none;">결제하면 의원 페이지가 어떻게 달라지나요? 예시 화면 보기 →</a>
         </div>
       </div>
     </div>
@@ -561,6 +563,12 @@ h2 { font-size: 16px; font-weight: 900; margin: 0 0 10px; }
 
   // ── 시작: 누구인가 ──
   var ME = null, CUR = null;
+  if (/[?&]go=pro\b/.test(location.search)) {                     // /office/pro 'Pro 시작하기' — 로그인·인증 뒤 요금 탭을 연다
+    try { localStorage.setItem("ofc_go", "pro"); } catch (e) {}
+    history.replaceState(null, "", location.pathname);
+  }
+  var goPro = function () { try { return localStorage.getItem("ofc_go") === "pro"; } catch (e) { return false; } };
+  if (goPro()) $("goProNote").hidden = false;
   function boot() {
     api("/ofc/me").then(function (d) {
       if (!d.ok) { show("vLogin"); $("who").textContent = ""; $("logout").hidden = true; return; }
@@ -693,6 +701,7 @@ h2 { font-size: 16px; font-weight: 900; margin: 0 0 10px; }
     banner();
     show("vDash");
     if (/[?&]paid=/.test(location.search)) { TAB = "tPlan"; history.replaceState(null, "", location.pathname); }
+    if (goPro()) { TAB = "tPlan"; try { localStorage.removeItem("ofc_go"); } catch (e) {} }
     INBOX = null; TEAM = null; NP = ""; KIT = null; SM = null; loadHome(); loadInbox(); tab(TAB);
   }
   function banner() {
@@ -990,7 +999,8 @@ h2 { font-size: 16px; font-weight: 900; margin: 0 0 10px; }
     var u = el("div", "upsell"), go = el("button", "btn sm", "Pro 시작하기");
     u.appendChild(el("b", "", what + "은(는) Pro 기능입니다"));
     u.appendChild(el("p", "", "의원실 소식(사진·영상), 의정보고 자료(카드뉴스·쇼츠 대본·보고서 초안), 주간 민심 리포트와 월요일 아침 요약 문자, AI 답글 초안, 담당자 배정, 팀원 5명. 월 299,000원(부가세 포함), 정치자금 카드·계좌로 결제할 수 있습니다."));
-    go.type = "button"; go.onclick = function () { tab("tPlan"); }; u.appendChild(go); box.appendChild(u);
+    go.type = "button"; go.onclick = function () { tab("tPlan"); }; u.appendChild(go);
+    var ex = el("a", "btn line sm", "예시 화면 보기"); ex.href = "/office/pro"; ex.style.marginLeft = "6px"; u.appendChild(ex); box.appendChild(u);
   }
 
   // 소식(Pro) — 사진은 폰에서 1600px·JPEG 로 줄여서 올린다
