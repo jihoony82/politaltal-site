@@ -133,6 +133,17 @@ h2 { font-size: 16px; font-weight: 900; margin: 0 0 10px; }
 .np { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin: 10px 0; }
 .np .body { font-size: 14.5px; }
 .np .yt { display: block; margin-top: 8px; font-size: 13px; font-weight: 700; color: var(--blue); }
+.np .acts { display: flex; gap: 10px; margin-left: auto; }
+.np .acts button { background: none; border: 0; font-weight: 700; font-size: 12px; color: var(--soft); padding: 0; }
+.np .acts .del { color: var(--red); }
+.np.pinned { border: 2px solid var(--blue); }
+.np .kind, .np .pin { font-size: 11px; font-weight: 800; border-radius: 999px; padding: 1px 8px; margin-left: 6px; background: #eff6ff; color: #1d4ed8; }
+.np .links a { display: inline-block; margin: 6px 8px 0 0; font-size: 13px; font-weight: 700; color: var(--blue); }
+.thumbs.many { grid-template-columns: repeat(5, 1fr); }
+#nKinds { margin: 0 0 10px; flex-wrap: wrap; }
+.nedit { background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 8px 10px; font-size: 13px; font-weight: 700; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.nedit[hidden] { display: none; }
+.nedit button { background: none; border: 0; color: var(--soft); font-weight: 700; font-size: 12.5px; }
 .week { display: flex; align-items: center; justify-content: space-between; margin: 16px 0 4px; }
 .week b { font-size: 15px; }
 .week button { border: 1.5px solid var(--line); background: #fff; border-radius: 10px; width: 40px; height: 36px; font-size: 16px; font-weight: 800; }
@@ -191,6 +202,10 @@ h2 { font-size: 16px; font-weight: 900; margin: 0 0 10px; }
 .tabs .dot { position: absolute; top: 5px; left: calc(50% + 8px); background: var(--red); color: #fff; font-size: 10.5px; border-radius: 999px; padding: 0 5px; line-height: 16px; min-width: 16px; }
 .foot { text-align: center; font-size: 12px; color: var(--soft); margin: 26px 0 10px; }
 .foot a { color: var(--soft); }
+.nb { white-space: nowrap; }
+p, li, b, span, small, h1, h2, h3, label, .note, .lead { word-break: keep-all; overflow-wrap: break-word; }
+p, li, .note, .lead { text-wrap: pretty; }
+h1, h2, h3 { text-wrap: balance; }
 </style>
 </head>
 <body>
@@ -213,7 +228,7 @@ h2 { font-size: 16px; font-weight: 900; margin: 0 0 10px; }
       <label class="field"><span>내 휴대폰 번호</span>
         <div class="row"><input id="lgPhone" type="tel" inputmode="numeric" maxlength="13" placeholder="010-0000-0000" autocomplete="tel">
           <button class="btn" id="lgSend">번호 받기</button></div></label>
-      <label class="field" id="lgCodeBox" hidden><span>문자로 받은 6자리</span>
+      <label class="field" id="lgCodeBox" hidden><span>문자로 받은 <span class="nb">6자</span>리</span>
         <div class="row"><input id="lgCode" class="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="······">
           <button class="btn blue" id="lgOk">확인</button></div></label>
       <p class="msg" id="lgMsg" role="status"></p>
@@ -250,12 +265,12 @@ h2 { font-size: 16px; font-weight: 900; margin: 0 0 10px; }
       <h1>📞 대표번호로 전화가 갑니다</h1>
       <p class="lead" id="apCallLead"></p>
       <div class="card">
-        <label class="field"><span>전화에서 불러 준 4자리</span>
+        <label class="field"><span>전화에서 불러 준 <span class="nb">4자</span>리</span>
           <div class="row"><input id="apCode" class="code" inputmode="numeric" maxlength="4" placeholder="····"><button class="btn blue" id="apOk">확인</button></div></label>
         <button class="btn line full" id="apRecall">전화 다시 받기</button>
         <p class="msg" id="apMsg3" role="status"></p>
       </div>
-      <p class="note">전화는 1분 안에 갑니다. 대표번호를 다른 직원이 받았다면 숫자를 전달받아 넣어도 됩니다. 의원실마다 하루 3번까지 걸 수 있습니다.</p>
+      <p class="note">전화는 <span class="nb">1분</span> 안에 갑니다. 대표번호를 다른 직원이 받았다면 숫자를 전달받아 넣어도 됩니다. 의원실마다 하루 3번까지 걸 수 있습니다.</p>
     </div>
     <div id="ap4" hidden>
       <div class="card done">
@@ -280,14 +295,14 @@ h2 { font-size: 16px; font-weight: 900; margin: 0 0 10px; }
       </div>
       <div class="card">
         <h2>우리 의원 페이지 조회</h2>
-        <div class="nums"><div><b id="hV0">-</b><span>오늘</span></div><div><b id="hV7">-</b><span>최근 7일</span></div><div><b id="hV30">-</b><span>최근 30일</span></div></div>
+        <div class="nums"><div><b id="hV0">-</b><span>오늘</span></div><div><b id="hV7">-</b><span><span class="nb">최근 7일</span></span></div><div><b id="hV30">-</b><span><span class="nb">최근 30일</span></span></div></div>
         <div class="bars" id="hBars" aria-label="최근 14일 조회"></div>
         <div class="bars-x"><span id="hX0"></span><span>오늘</span></div>
-        <p class="note">정치탈탈 자체 집계(검색로봇 제외). 같은 사람이 여러 번 보면 여러 번 셉니다. 최근 7일 이 페이지를 본 사람 약 <b id="hP7">-</b>명.</p>
+        <p class="note">정치탈탈 자체 집계(검색로봇 제외). 같은 사람이 여러 번 보면 여러 번 셉니다. <span class="nb">최근 7일</span> 이 페이지를 본 사람 약 <b id="hP7">-</b>명.</p>
       </div>
       <div class="card">
         <h2>시민 한마디</h2>
-        <div class="kv"><span>최근 7일 새 한마디</span><b id="hC7">-</b></div>
+        <div class="kv"><span><span class="nb">최근 7일</span> 새 한마디</span><b id="hC7">-</b></div>
         <div class="kv"><span>전체 한마디</span><b id="hC">-</b></div>
         <div class="kv"><span>인증 유효</span><b id="hUntil">-</b></div>
         <div class="kv"><span>요금제</span><b id="hPlan">-</b></div>
@@ -311,7 +326,7 @@ h2 { font-size: 16px; font-weight: 900; margin: 0 0 10px; }
         <button data-f="mine" aria-pressed="false" id="chipMine" hidden>내 담당 <span></span></button>
       </div>
       <div id="iList"></div>
-      <p class="note">의원실은 시민 글을 지우거나 숨길 수 없습니다. 욕설·허위사실은 '우선 신고'를 누르면 운영자가 24시간 안에 판단합니다.</p>
+      <p class="note">의원실은 시민 글을 지우거나 숨길 수 없습니다. 욕설·허위사실은 '우선 신고'를 누르면 운영자가 <span class="nb">24시간</span> 안에 판단합니다.</p>
     </div>
 
     <div id="tSm" hidden>
@@ -333,13 +348,16 @@ h2 { font-size: 16px; font-weight: 900; margin: 0 0 10px; }
       <div id="npPost">
       <div id="nUpsell"></div>
       <div class="card" id="nCompose" hidden>
-        <h2>의원실 소식 올리기 <span class="pro-tag">PRO</span></h2>
-        <p class="note" style="margin-top:0;">우리 페이지의 '소식' 자리에 '의원실(단체장실) 제공'으로 보입니다. 활동 사진·영상·일정을 알리세요.</p>
-        <label class="field"><span>내용</span><textarea id="nBody" maxlength="1000" placeholder="예: 오늘 교육위원회에서 특수교육 인력 확충 법안을 설명했습니다."></textarea></label>
-        <div class="cnt" id="nCnt" style="font-size:12px;color:var(--soft);text-align:right;">0 / 1000</div>
-        <div class="thumbs" id="nThumbs"></div>
-        <label class="filebtn" id="nPick">📷 사진 고르기(4장까지)<input type="file" id="nFile" accept="image/*" multiple></label>
-        <label class="field"><span>유튜브 영상 주소 <small style="font-weight:500;color:var(--soft);">선택</small></span><input id="nYt" placeholder="https://youtu.be/..."></label>
+        <h2 id="nHead">의원실 소식 올리기 <span class="pro-tag">PRO</span></h2>
+        <div class="nedit" id="nEditBar" hidden><span>✏️ 올린 소식을 고치는 중입니다</span><button type="button" id="nEditCancel">새 소식 쓰기로</button></div>
+        <p class="note" style="margin-top:0;">우리 페이지의 '소식' 자리에 '의원실(단체장실) 제공'으로 보입니다. 활동 사진·영상·일정·보도자료를 알리세요.</p>
+        <div class="chips" id="nKinds" role="group" aria-label="꼬리표"></div>
+        <label class="field"><span>내용</span><textarea id="nBody" maxlength="5000" rows="6" placeholder="예: 오늘 교육위원회에서 특수교육 인력 확충 법안을 설명했습니다."></textarea></label>
+        <div class="cnt" id="nCnt" style="font-size:12px;color:var(--soft);text-align:right;">0 / 5,000</div>
+        <div class="thumbs many" id="nThumbs"></div>
+        <label class="filebtn" id="nPick"><span id="nPickT">📷 사진 고르기(20장까지)</span><input type="file" id="nFile" accept="image/*" multiple></label>
+        <label class="field"><span>유튜브 영상 주소 <small style="font-weight:500;color:var(--soft);">선택 · 한 줄에 하나, <span class="nb">5개</span>까지</small></span><textarea id="nYt" rows="2" placeholder="https://youtu.be/..."></textarea></label>
+        <label class="field"><span>링크 <small style="font-weight:500;color:var(--soft);">선택 · 한 줄에 하나, <span class="nb">3개</span>까지 · 주소 앞에 이름을 쓰면 단추 글자가 됩니다</small></span><textarea id="nLinks" rows="2" placeholder="보도자료 https://..."></textarea></label>
         <button class="btn blue full" id="nGo">소식 올리기</button>
         <p class="msg" id="nMsg" role="status"></p>
       </div>
@@ -351,8 +369,8 @@ h2 { font-size: 16px; font-weight: 900; margin: 0 0 10px; }
         <div id="kUpsell"></div>
         <div id="kBody" hidden>
           <div class="chips" id="kMonths" role="group" aria-label="기간">
-            <button data-m="1" aria-pressed="false">1개월</button><button data-m="3" aria-pressed="true">3개월</button>
-            <button data-m="6" aria-pressed="false">6개월</button><button data-m="12" aria-pressed="false">1년</button><button data-m="0" aria-pressed="false">22대 전체</button>
+            <button data-m="1" aria-pressed="false"><span class="nb">1개월</span></button><button data-m="3" aria-pressed="true"><span class="nb">3개월</span></button>
+            <button data-m="6" aria-pressed="false"><span class="nb">6개월</span></button><button data-m="12" aria-pressed="false"><span class="nb">1년</span></button><button data-m="0" aria-pressed="false">22대 전체</button>
           </div>
           <div class="card">
             <h2>이 기간 의정활동 <span class="pro-tag">PRO</span></h2>
@@ -362,7 +380,7 @@ h2 { font-size: 16px; font-weight: 900; margin: 0 0 10px; }
           </div>
           <div class="card">
             <h2>카드뉴스</h2>
-            <p class="note" style="margin-top:0;">인스타그램·블로그용 세로 그림(1080×1350)입니다. 그림 아래 글을 고치면 바로 바뀝니다. 첫 줄은 제목, 다음 줄부터 내용입니다. '12건 — 설명'처럼 쓰면 큰 숫자로 그립니다.</p>
+            <p class="note" style="margin-top:0;">인스타그램·블로그용 세로 그림(1080×1350)입니다. 그림 아래 글을 고치면 바로 바뀝니다. 첫 줄은 제목, 다음 줄부터 내용입니다. '<span class="nb">12건</span> — 설명'처럼 쓰면 큰 숫자로 그립니다.</p>
             <div id="kSlides"></div>
             <button class="btn blue full" id="kSaveAll">카드뉴스 모두 받기(PNG)</button>
           </div>
@@ -456,7 +474,7 @@ h2 { font-size: 16px; font-weight: 900; margin: 0 0 10px; }
       </div>
       <div class="card" id="plCard" hidden>
         <h2>카드로 매달 자동결제</h2>
-        <p class="note" style="margin-top:0;">월 299,000원(부가세 포함). 정치자금 카드로도 결제할 수 있습니다. 첫 달은 바로 결제되고 매달 같은 날 결제됩니다. 언제든 해지할 수 있고, 낸 기간은 그대로 씁니다.</p>
+        <p class="note" style="margin-top:0;"><span class="nb">월 299,000원</span>(부가세 포함). 정치자금 카드로도 결제할 수 있습니다. 첫 달은 바로 결제되고 매달 같은 날 결제됩니다. 언제든 해지할 수 있고, 낸 기간은 그대로 씁니다.</p>
         <label class="field"><span>결제 알림 받을 휴대폰</span><input id="plPhone" type="tel" inputmode="numeric" maxlength="13" placeholder="010-0000-0000"></label>
         <button class="btn blue full" id="plCardGo">카드 결제창 열기</button>
         <button class="btn line full" id="plStop" hidden>자동결제 해지</button>
@@ -465,8 +483,8 @@ h2 { font-size: 16px; font-weight: 900; margin: 0 0 10px; }
       <div class="card">
         <h2>계좌이체(정치자금 계좌)</h2>
         <div class="radios" id="plMonths">
-          <label class="on"><input type="radio" name="m" value="1" checked>1개월<small>299,000원</small></label>
-          <label><input type="radio" name="m" value="12">12개월<small>2,990,000원 · 2개월 무료</small></label>
+          <label class="on"><input type="radio" name="m" value="1" checked><span class="nb">1개월</span><small><span class="nb">299,000원</span></small></label>
+          <label><input type="radio" name="m" value="12"><span class="nb">12개월</span><small><span class="nb">2,990,000원</span> · <span class="nb">2개월</span> 무료</small></label>
         </div>
         <label class="field"><span>입금자명</span><input id="plPayer" maxlength="20" placeholder="통장에 찍히는 이름"></label>
         <label class="field"><span>세금계산서·영수증 받을 곳</span><input id="plBuyer" maxlength="40" placeholder="예: 국회의원 홍길동 사무소"></label>
@@ -484,13 +502,13 @@ h2 { font-size: 16px; font-weight: 900; margin: 0 0 10px; }
       <div class="card">
         <h2>무료와 Pro</h2>
         <div class="plan">
-          <b>무료</b><div class="pr">0원</div>
-          <ul><li>📮 신문고 민원 공식 답변(문자 알림)</li><li>인증 배지</li><li>시민 한마디 공식 답글</li><li>고정 3개 · 우선 신고</li><li>대시보드 · 팀원 3명</li><li>홈페이지 성적표 위젯 · 블로그용 성적표 그림</li></ul>
+          <b>무료</b><div class="pr"><span class="nb">0원</span></div>
+          <ul><li>📮 신문고 민원 공식 답변(문자 알림)</li><li>인증 배지</li><li>시민 한마디 공식 답글</li><li>고정 <span class="nb">3개</span> · 우선 신고</li><li>대시보드 · 팀원 <span class="nb">3명</span></li><li>홈페이지 성적표 위젯 · 블로그용 성적표 그림</li></ul>
         </div>
         <div class="plan pro">
-          <b>Pro</b><div class="pr">월 299,000원 <small style="font-size:12px;color:var(--soft);">부가세 포함</small></div>
-          <ul><li>의원실 소식(사진·영상)을 의원 페이지 맨 위에</li><li>의정보고 자료: 카드뉴스 · 쇼츠 대본 · 보고서 초안</li><li>주간 민심 리포트 + 월요일 아침 요약 문자</li><li>AI 답글·신문고 답변 초안 · AI 민심 요약</li><li>담당자 배정 · 팀원 5명</li></ul>
-          <p class="note">1년 결제 시 10개월 값. 정치자금 지출 처리 여부는 회계책임자 또는 중앙선관위(국번 없이 1390)에 확인해 주세요. Pro 여부와 상관없이 정치탈탈의 순위·점수·노출은 같습니다.</p>
+          <b>Pro</b><div class="pr"><span class="nb">월 299,000원</span> <small style="font-size:12px;color:var(--soft);">부가세 포함</small></div>
+          <ul><li>의원실 소식을 의원 페이지 맨 위에 — 글 <span class="nb">5,000자</span> · 사진 <span class="nb">20장</span> · 유튜브 <span class="nb">5개</span> · 링크 <span class="nb">3개</span>, 고치기 · 대표 소식 고정</li><li>의정보고 자료: 카드뉴스 · 쇼츠 대본 · 보고서 초안</li><li>주간 민심 리포트 + 월요일 아침 요약 문자</li><li>AI 답글·신문고 답변 초안 · AI 민심 요약</li><li>담당자 배정 · 팀원 <span class="nb">10명</span></li></ul>
+          <p class="note"><span class="nb">1년</span> 결제 시 <span class="nb">10개월</span> 값. 정치자금 지출 처리 여부는 회계책임자 또는 중앙선관위(국번 없이 1390)에 확인해 주세요. Pro 여부와 상관없이 정치탈탈의 순위·점수·노출은 같습니다.</p>
           <a class="btn line full" href="/office/pro" style="margin-top:10px;display:block;text-align:center;text-decoration:none;">결제하면 의원 페이지가 어떻게 달라지나요? 예시 화면 보기 →</a>
         </div>
       </div>
@@ -998,20 +1016,42 @@ h2 { font-size: 16px; font-weight: 900; margin: 0 0 10px; }
     if (isPro()) return;
     var u = el("div", "upsell"), go = el("button", "btn sm", "Pro 시작하기");
     u.appendChild(el("b", "", what + "은(는) Pro 기능입니다"));
-    u.appendChild(el("p", "", "의원실 소식(사진·영상), 의정보고 자료(카드뉴스·쇼츠 대본·보고서 초안), 주간 민심 리포트와 월요일 아침 요약 문자, AI 답글 초안, 담당자 배정, 팀원 5명. 월 299,000원(부가세 포함), 정치자금 카드·계좌로 결제할 수 있습니다."));
+    u.appendChild(el("p", "", "의원실 소식(사진·영상), 의정보고 자료(카드뉴스·쇼츠 대본·보고서 초안), 주간 민심 리포트와 월요일 아침 요약 문자, AI 답글 초안, 담당자 배정, 팀원 10명. 월 299,000원(부가세 포함), 정치자금 카드·계좌로 결제할 수 있습니다."));
     go.type = "button"; go.onclick = function () { tab("tPlan"); }; u.appendChild(go);
     var ex = el("a", "btn line sm", "예시 화면 보기"); ex.href = "/office/pro"; ex.style.marginLeft = "6px"; u.appendChild(ex); box.appendChild(u);
   }
 
   // 소식(Pro) — 사진은 폰에서 1600px·JPEG 로 줄여서 올린다
-  var PICS = [];
+  var PICS = [], NLIM = { body: 5000, photos: 20, yt: 5, links: 3 }, NKINDS = ["현장", "의정", "일정", "보도", "공지"], NKIND = "", NEDIT = 0;
+  function lines(v) { return v.split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean); }
+  function drawKinds() {
+    var box = $("nKinds"); box.textContent = "";
+    NKINDS.forEach(function (k) {
+      var b = el("button", "", k); b.type = "button"; b.setAttribute("aria-pressed", NKIND === k ? "true" : "false");
+      b.onclick = function () { NKIND = NKIND === k ? "" : k; drawKinds(); }; box.appendChild(b);
+    });
+  }
+  function nCount() { $("nCnt").textContent = $("nBody").value.length.toLocaleString("ko-KR") + " / " + NLIM.body.toLocaleString("ko-KR"); }
+  function nReset() {
+    NEDIT = 0; NKIND = ""; PICS = []; $("nBody").value = ""; $("nYt").value = ""; $("nLinks").value = "";
+    $("nEditBar").hidden = true; $("nGo").textContent = "소식 올리기"; drawKinds(); drawPics(); nCount();
+  }
+  function nEdit(p) {
+    NEDIT = p.id; NKIND = p.kind || ""; $("nBody").value = p.body;
+    $("nYt").value = (p.yt ? p.yt.split(",") : []).map(function (v) { return "https://youtu.be/" + v; }).join("\n");
+    $("nLinks").value = (p.links || []).map(function (x) { return (x.l ? x.l + " " : "") + x.u; }).join("\n");
+    PICS = p.photos.map(function (k) { return { key: k, url: "/ofc/m/" + k }; });
+    $("nEditBar").hidden = false; $("nGo").textContent = "고친 내용 저장"; drawKinds(); drawPics(); nCount();
+    $("nCompose").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  $("nEditCancel").onclick = nReset;
   function drawPics() {
     var box = $("nThumbs"); box.textContent = "";
     PICS.forEach(function (p, i) {
       var d = el("div"), img = el("img"), x = el("button", "", "×"); img.src = p.url; img.alt = ""; x.type = "button";
       x.onclick = function () { PICS.splice(i, 1); drawPics(); }; d.appendChild(img); d.appendChild(x); box.appendChild(d);
     });
-    $("nPick").hidden = PICS.length >= 4;
+    $("nPick").hidden = PICS.length >= NLIM.photos;
   }
   function shrink(file) {
     return new Promise(function (ok, no) {
@@ -1027,7 +1067,7 @@ h2 { font-size: 16px; font-weight: 900; margin: 0 0 10px; }
     });
   }
   $("nFile").onchange = function () {
-    var files = [].slice.call(this.files, 0, 4 - PICS.length), out = $("nMsg"); this.value = "";
+    var files = [].slice.call(this.files, 0, NLIM.photos - PICS.length), out = $("nMsg"); this.value = "";
     out.className = "msg"; out.textContent = files.length ? "사진 올리는 중…" : "";
     files.reduce(function (p, f) {
       return p.then(function () { return shrink(f); }).then(function (blob) {
@@ -1039,15 +1079,22 @@ h2 { font-size: 16px; font-weight: 900; margin: 0 0 10px; }
       });
     }, Promise.resolve()).then(function () { out.textContent = ""; }).catch(function (d) { say(out, d && d.error ? d : { ok: false, error: "net" }); });
   };
-  $("nBody").oninput = function () { $("nCnt").textContent = this.value.length + " / 1000"; };
+  $("nBody").oninput = nCount;
   $("nGo").onclick = function () {
     var b = this, out = $("nMsg");
     if ($("nBody").value.trim().length < 2) { out.className = "msg err"; out.textContent = "내용을 적어 주세요."; return; }
+    var yts = lines($("nYt").value), links = lines($("nLinks").value).map(function (ln) {   // '보도자료 https://…' → 이름 + 주소
+      var m = ln.match(/^(.*?)\s*(https?:\/\/\S+)$/i); return m ? { l: m[1].trim(), u: m[2] } : { u: ln };
+    });
+    if (yts.length > NLIM.yt) { out.className = "msg err"; out.textContent = "유튜브 영상은 " + NLIM.yt + "개까지입니다."; return; }
+    if (links.length > NLIM.links) { out.className = "msg err"; out.textContent = "링크는 " + NLIM.links + "개까지입니다."; return; }
     b.disabled = true;
-    api("/ofc/post", { t: CUR.t, body: $("nBody").value, photos: PICS.map(function (p) { return p.key; }), yt: $("nYt").value.trim() }).then(function (d) {
+    var q = { t: CUR.t, body: $("nBody").value, photos: PICS.map(function (p) { return p.key; }), yts: yts, links: links, kind: NKIND };
+    if (NEDIT) q.id = NEDIT;
+    api(NEDIT ? "/ofc/post/edit" : "/ofc/post", q).then(function (d) {
       b.disabled = false;
-      say(out, d, "올렸습니다. 의원 페이지 소통 칸 맨 위에 보입니다.");
-      if (d.ok) { $("nBody").value = ""; $("nYt").value = ""; $("nCnt").textContent = "0 / 1000"; PICS = []; drawPics(); loadNews(); }
+      say(out, d, NEDIT ? "고쳤습니다. 의원 페이지에도 바로 바뀝니다." : "올렸습니다. 의원 페이지 의정활동 칸 맨 위에 보입니다.");
+      if (d.ok) { nReset(); loadNews(); }
     });
   };
   function loadNews() {
@@ -1058,16 +1105,29 @@ h2 { font-size: 16px; font-weight: 900; margin: 0 0 10px; }
       if (!d.ok) return;
       $("nQuiet").hidden = !d.quiet; if (d.quiet) $("nCompose").hidden = true;
       $("nPick").style.display = d.media ? "" : "none";
+      if (d.lim) NLIM = d.lim; if (d.kinds) NKINDS = d.kinds;
+      if (!$("nKinds").childNodes.length) drawKinds();
+      $("nBody").maxLength = NLIM.body; nCount();
+      $("nPickT").textContent = "📷 사진 고르기(" + NLIM.photos + "장까지)";
       var list = $("nList"); list.textContent = "";
       if (!d.rows.length) list.appendChild(el("p", "empty", "아직 올린 소식이 없습니다."));
       d.rows.forEach(function (p) {
-        var c = el("div", "np"), m = el("div", "meta");
-        m.appendChild(el("b", "", day(p.at))); if (p.status === "hidden") m.appendChild(el("span", "tag rep", "운영자가 숨김"));
-        var x = el("button", "x", "지우기"); x.type = "button"; x.style.cssText = "margin-left:auto;background:none;border:0;color:var(--red);font-weight:700;font-size:12px;";
-        x.onclick = function () { if (confirm("이 소식을 지울까요?")) api("/ofc/post/del", { t: CUR.t, id: p.id }).then(loadNews); };
-        m.appendChild(x); c.appendChild(m); c.appendChild(el("p", "body", p.body));
+        var c = el("div", "np" + (p.pin ? " pinned" : "")), m = el("div", "meta");
+        m.appendChild(el("b", "", day(p.at)));
+        if (p.pin) m.appendChild(el("span", "pin", "📌 맨 위 고정"));
+        if (p.kind) m.appendChild(el("span", "kind", p.kind));
+        if (p.status === "hidden") m.appendChild(el("span", "tag rep", "운영자가 숨김"));
+        var acts = el("div", "acts");
+        var pn = el("button", "", p.pin ? "고정 풀기" : "📌 고정"); pn.type = "button";
+        pn.onclick = function () { api("/ofc/post/pin", { t: CUR.t, id: p.id }).then(loadNews); };
+        var ed = el("button", "", "고치기"); ed.type = "button"; ed.onclick = function () { nEdit(p); };
+        var x = el("button", "del", "지우기"); x.type = "button";
+        x.onclick = function () { if (confirm("이 소식을 지울까요?")) api("/ofc/post/del", { t: CUR.t, id: p.id }).then(function () { if (NEDIT === p.id) nReset(); loadNews(); }); };
+        acts.appendChild(pn); acts.appendChild(ed); acts.appendChild(x);
+        m.appendChild(acts); c.appendChild(m); c.appendChild(el("p", "body", p.body));
         if (p.photos.length) { var th = el("div", "thumbs"); p.photos.forEach(function (k) { var d2 = el("div"), i = el("img"); i.src = "/ofc/m/" + k; i.alt = ""; i.loading = "lazy"; d2.appendChild(i); th.appendChild(d2); }); c.appendChild(th); }
-        if (p.yt) { var a = el("a", "yt", "▶ 유튜브 영상"); a.href = "https://youtu.be/" + p.yt; a.target = "_blank"; a.rel = "noopener"; c.appendChild(a); }
+        (p.yt ? p.yt.split(",") : []).forEach(function (v, i, all) { var a = el("a", "yt", "▶ 유튜브 영상" + (all.length > 1 ? " " + (i + 1) : "")); a.href = "https://youtu.be/" + v; a.target = "_blank"; a.rel = "noopener"; c.appendChild(a); });
+        if (p.links && p.links.length) { var lk = el("div", "links"); p.links.forEach(function (x) { var a = el("a", "", "🔗 " + x.l); a.href = x.u; a.target = "_blank"; a.rel = "noopener nofollow"; lk.appendChild(a); }); c.appendChild(lk); }
         list.appendChild(c);
       });
     });
@@ -1352,10 +1412,10 @@ h2 { font-size: 16px; font-weight: 900; margin: 0 0 10px; }
     var head = "<table><tr><th>문서 번호</th><td>" + docNo(b) + "</td></tr><tr><th>공급받는 자</th><td>" + buyer + (b.biz ? "<br>사업자·고유번호 " + esc(b.biz) : "") + "</td></tr>";
     if (kind === "quote") printDoc("견 적 서", "작성일 " + day(Date.now()), head + "<tr><th>유효기간</th><td>작성일부터 30일</td></tr></table>" + amt +
       (BILL.bank ? "<h3>입금 계좌</h3><p>" + esc(BILL.bank) + "<br>입금자명: " + esc(b.payer) + "</p>" : "") +
-      "<p class='src'>서비스: 정치탈탈(politaltal.com) 의원실 센터 Pro — 의원실 소식 게시, 의정보고 자료(카드뉴스·쇼츠 대본·보고서 초안), 주간 민심 리포트, AI 답글 초안, 담당자 배정, 팀원 5명.</p>", true);
+      "<p class='src'>서비스: 정치탈탈(politaltal.com) 의원실 센터 Pro — 의원실 소식 게시, 의정보고 자료(카드뉴스·쇼츠 대본·보고서 초안), 주간 민심 리포트, AI 답글 초안, 담당자 배정, 팀원 10명.</p>", true);
     if (kind === "stmt") printDoc("거 래 명 세 서", "거래일 " + day(b.paid_at), head + "<tr><th>결제 방법</th><td>" + (b.kind === "card" ? "카드" : "계좌이체") + "</td></tr></table>" + amt, true);
     if (kind === "use") printDoc("이 용 확 인 서", "발급일 " + day(Date.now()), head + "<tr><th>서비스</th><td>정치탈탈(politaltal.com) 의원실 센터 Pro</td></tr>" +
-      "<tr><th>이용 기간</th><td>" + period + "</td></tr><tr><th>서비스 내용</th><td>의원 페이지 '의원실 소식' 게시(사진·영상), 의정보고 자료(카드뉴스·쇼츠 대본·보고서 초안), 시민 한마디 주간 민심 리포트, AI 답글 초안, 담당자 배정, 팀원 5명</td></tr>" +
+      "<tr><th>이용 기간</th><td>" + period + "</td></tr><tr><th>서비스 내용</th><td>의원 페이지 '의원실 소식' 게시(사진·영상), 의정보고 자료(카드뉴스·쇼츠 대본·보고서 초안), 시민 한마디 주간 민심 리포트, AI 답글 초안, 담당자 배정, 팀원 10명</td></tr>" +
       "<tr><th>이용 금액</th><td>" + won(b.amount) + " (부가세 포함)</td></tr></table><p>위 의원실이 위 기간 동안 위 서비스를 이용하고 있음을 확인합니다.</p>", true);
     if (kind === "rcpt") printDoc("영 수 증", "결제일 " + day(b.paid_at), head + "<tr><th>결제 방법</th><td>" + (b.kind === "card" ? "카드" : "계좌이체") + "</td></tr></table>" + amt +
       "<p>위 금액을 정히 영수합니다.</p>" + (b.tax ? "<p class='src'>세금계산서 발행일 " + day(b.tax) + "</p>" : ""), true);

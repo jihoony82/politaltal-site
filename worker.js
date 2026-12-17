@@ -861,7 +861,7 @@ const ofcPage = (t) => (t[0] === "p" ? "/politician/" : "/local/") + t.slice(2);
 // 의원실 = 'OOO 의원실', 지자체장실 = 'OOO 서울시장실'(tels l: 다섯째 칸 = 직함)
 const ofcName = (t, tels) => { const w = tels[t] || [""]; return t[0] === "p" ? `${w[0]} 의원실` : `${w[0]} ${w[4] || "단체장"}실`; };
 const OFC_PHONE = /^01[016789]\d{7,8}$/;
-const OFC_SEATS = { free: 3, pro: 5 };
+const OFC_SEATS = { free: 3, pro: 10 };   // Pro 팀원 5→10명(대표 12-17 넉넉하게)
 const OFC_REVERIFY = 180 * 86400e3;                       // 6개월마다 ARS 다시(임기 중 담당자가 바뀌는 일이 잦다)
 const OFC_REP = ["욕설·비방", "허위사실", "개인정보 노출", "도배·광고", "기타"];
 let OFC_READY = false, OFC_TEL = null, OFC_TEL_AT = 0, OFC_FILES = null, OFC_FILES_AT = 0;
@@ -890,6 +890,8 @@ async function ofcReady(env) {
   ]);
   for (const c of ["bill_name", "bill_no", "bill_email"])          // 세금계산서·영수증 받을 곳
     await db.prepare(`ALTER TABLE ofc ADD COLUMN ${c} TEXT NOT NULL DEFAULT ''`).run().catch(() => {});
+  for (const c of ["pin INTEGER NOT NULL DEFAULT 0", "links TEXT NOT NULL DEFAULT '[]'", "kind TEXT NOT NULL DEFAULT ''", "edited_at INTEGER NOT NULL DEFAULT 0"])   // 소식 고정·링크·꼬리표·고친 때(12-17)
+    await db.prepare(`ALTER TABLE ofc_post ADD COLUMN ${c}`).run().catch(() => {});
   OFC_READY = true;
 }
 // {"p:코드": [이름, 정당, 지역구, 대표번호 숫자], "l:번호": [이름, 정당, 지역, 비서실 번호(운영자 등록, 없으면 ""), 직함]} — 현직만(임기 끝나면 빠져 자동으로 막힌다)
@@ -961,8 +963,8 @@ async function ofcPublic(env, t, origin) {                 // 정치인 페이�
   const tels = await ofcTel(env, origin);
   if (!o || !tels[t]) return null;
   const posts = o.pro_until > Date.now() && !(await ofcKv(env, "ofc_posts_off"))
-    ? (await env.PUSH_DB.prepare("SELECT id, body, photos, yt, created_at AS at FROM ofc_post WHERE t = ? AND status = 'ok' ORDER BY id DESC LIMIT 5").bind(t).all())
-      .results.map((p) => ({ ...p, photos: JSON.parse(p.photos).map((k) => "/ofc/m/" + k) }))
+    ? (await env.PUSH_DB.prepare("SELECT id, body, photos, yt, links, kind, pin, edited_at, created_at AS at FROM ofc_post WHERE t = ? AND status = 'ok' ORDER BY pin DESC, id DESC LIMIT ?").bind(t, OFC_POST.show).all())
+      .results.map((p) => ({ ...p, photos: JSON.parse(p.photos).map((k) => "/ofc/m/" + k), links: JSON.parse(p.links || "[]") }))
     : [];
   return { name: o.name, label: ofcName(t, tels), posts };
 }
@@ -1206,8 +1208,27 @@ ${last ? `<p class="l"><em>최근 통과</em> 「${esc(last[1])}」 ${esc(last[4
 // ── 의원실 센터 2단계: Pro·의원실 소식·주간 리포트·AI 답글 초안·담당자 배정 ──────────────
 // Pro = 월 299,000원(부가세 포함, 대표 10-29) · 1년 = 10개월 값. 카드 = 페이앱 매달 자동결제(정치자금 카드도 같은 결제창),
 // 계좌 = 정치자금 계좌에서 이체 → 운영자가 관리자 화면에서 입금 확인. 공급자 코코요, 세금계산서는 운영자가 홈택스에서 발행하고 여기엔 표시만.
-// 돈은 노출·순위·점수와 무관하다 — Pro 가 여는 것은 의원실 소식 칸·리포트·AI 초안·담당자 배정·팀 5명뿐.
+// 돈은 노출·순위·점수와 무관하다 — Pro 가 여는 것은 의원실 소식 칸·리포트·AI 초안·담당자 배정·팀 10명뿐.
 const OFC_PRICE = { 1: 299000, 12: 2990000 };
+// 의원실 소식 한도(대표 12-17 "너무 박하다" → 넉넉하게). 글 5,000자 · 사진 20장 · 유튜브 5개 · 링크 3개 · 하루 30개 · 의원 페이지엔 최근 20개
+const OFC_POST = { body: 5000, photos: 20, yt: 5, links: 3, day: 30, show: 20, ups: 400 };
+const OFC_KINDS = ["현장", "의정", "일정", "보도", "공지"];
+// yt 칸 = 유튜브 ID 를 쉼표로 이은 글자(예전 글은 ID 하나 — 그대로 읽힌다)
+function ofcPostIn(b, t) {
+  const body = ofcText(b.body, OFC_POST.body + 200);
+  const ytIn = (Array.isArray(b.yts) ? b.yts : String(b.yt || "").split(/[\s,]+/)).map((v) => String(v || "").trim()).filter(Boolean);
+  const yts = [...new Set(ytIn.map(ofcYt))];
+  const linkIn = (Array.isArray(b.links) ? b.links : []).map((x) => (typeof x === "string" ? { u: x } : x || {})).filter((x) => String(x.u || "").trim());
+  const links = linkIn.map((x) => {
+    const u = String(x.u).trim().slice(0, 400);
+    let h = ""; try { const p = new URL(u); if (!/^https?:$/.test(p.protocol)) return null; h = p.hostname.replace(/^www\./, ""); } catch { return null; }
+    return { u, l: ofcText(x.l, 30) || h };
+  });
+  const photos = (Array.isArray(b.photos) ? b.photos : []).filter((k) => typeof k === "string" && OFC_KEY.test(k) && k.startsWith(`${t[0]}/${t.slice(2)}/`));
+  if (body.length < 2 || body.length > OFC_POST.body || yts.includes("") || yts.length > OFC_POST.yt || links.includes(null) || links.length > OFC_POST.links ||
+      photos.length > OFC_POST.photos) return null;
+  return { body, photos: [...new Set(photos)], yt: yts.join(","), links, kind: OFC_KINDS.includes(b.kind) ? b.kind : "" };
+}
 const OFC_KEY = /^[pl]\/[A-Za-z0-9]{4,12}\/[a-f0-9]{16}\.(jpg|png|webp)$/;    // 의원실 소식 사진(R2 OFC_MEDIA)
 const ofcPro = (m) => m.pro_until > Date.now();
 const ofcAddMonths = (from, n) => { const d = new Date(from); d.setUTCMonth(d.getUTCMonth() + n); return d.getTime(); };
@@ -1427,8 +1448,9 @@ async function handleOfc2(request, env, url, path, b, t, m, tels) {
       ai: await ofcKv(env, `rep:${t}:${cur.days[0]}`), ai_on: !!env.ANTHROPIC_API_KEY });
   }
   if (path === "/ofc/posts") {                               // 소식 탭 — 우리가 올린 소식
-    const rows = (await db.prepare("SELECT id, body, photos, yt, status, created_at AS at FROM ofc_post WHERE t = ? ORDER BY id DESC LIMIT 50").bind(t).all()).results;
-    return pj({ ok: true, rows: rows.map((r) => ({ ...r, photos: JSON.parse(r.photos) })), quiet: !!(await ofcKv(env, "ofc_posts_off")), media: !!env.OFC_MEDIA });
+    const rows = (await db.prepare("SELECT id, body, photos, yt, links, kind, pin, status, edited_at, created_at AS at FROM ofc_post WHERE t = ? ORDER BY pin DESC, id DESC LIMIT 100").bind(t).all()).results;
+    return pj({ ok: true, rows: rows.map((r) => ({ ...r, photos: JSON.parse(r.photos), links: JSON.parse(r.links || "[]") })), quiet: !!(await ofcKv(env, "ofc_posts_off")), media: !!env.OFC_MEDIA,
+      lim: OFC_POST, kinds: OFC_KINDS });
   }
   if (path === "/ofc/sm") {                                  // 신문고함 — 우리에게 온 민원·청원 전부(비공개 포함). 지우기·숨기기는 없다
     await smReady(env);
@@ -1474,7 +1496,7 @@ async function handleOfc2(request, env, url, path, b, t, m, tels) {
     const c = await db.prepare("SELECT cat, title, body FROM sm WHERE id = ? AND t = ?").bind(b.id, t).first();
     if (!c) return pj({ ok: false, error: "invalid" }, 400);
     if (!env.ANTHROPIC_API_KEY) return pj({ ok: false, error: "ai_off" }, 503);
-    if (!(await ofcCount(env, "ai:" + t, 40))) return pj({ ok: false, error: "slow" }, 429);
+    if (!(await ofcCount(env, "ai:" + t, 150))) return pj({ ok: false, error: "slow" }, 429);
     const who = tels[t];
     const r = await ofcAi(env, OFC_SM_SYS, (t[0] === "p" ? `의원: ${who[0]} 의원(${who[1] || "무소속"}, ${who[2]})` : `단체장: ${who[0]} ${who[4]}(${who[1] || "무소속"}, ${who[2]})`) +
       `\n\n분야: ${c.cat}\n제목: ${c.title}\n내용:\n${c.body}\n\n이 민원에 보낼 공식 답변 초안을 써 주세요.`);
@@ -1485,7 +1507,7 @@ async function handleOfc2(request, env, url, path, b, t, m, tels) {
     if (!env.ANTHROPIC_API_KEY) return pj({ ok: false, error: "ai_off" }, 503);
     const k = await ofcKitData(env, url.origin, t, kitMonths(b.months));
     if (!k) return pj({ ok: false, error: "term" }, 404);
-    if (!(await ofcCount(env, "ai:" + t, 40))) return pj({ ok: false, error: "slow" }, 429);
+    if (!(await ofcCount(env, "ai:" + t, 150))) return pj({ ok: false, error: "slow" }, 429);
     const r = await ofcAi(env, OFC_KIT_SYS + OFC_KIT_ASK[b.kind], ofcKitText(k));
     return r.ok ? pj({ ok: true, text: r.text.slice(0, 6000) }) : pj({ ok: false, error: r.error }, 503);
   }
@@ -1558,7 +1580,7 @@ async function handleOfc2(request, env, url, path, b, t, m, tels) {
     const ext = buf[0] === 0xff && buf[1] === 0xd8 ? "jpg" : buf[0] === 0x89 && buf[1] === 0x50 ? "png"
       : buf[8] === 0x57 && buf[9] === 0x45 && buf[10] === 0x42 && buf[11] === 0x50 ? "webp" : "";
     if (!ext || buf.length < 500 || buf.length > 2.5e6) return pj({ ok: false, error: "invalid" }, 400);
-    if (!(await ofcCount(env, "up:" + t, 60))) return pj({ ok: false, error: "slow" }, 429);
+    if (!(await ofcCount(env, "up:" + t, OFC_POST.ups))) return pj({ ok: false, error: "slow" }, 429);
     const key = `${t[0]}/${t.slice(2)}/${ofcRand(8)}.${ext}`;
     await env.OFC_MEDIA.put(key, buf, { httpMetadata: { contentType: ext === "jpg" ? "image/jpeg" : "image/" + ext } });
     return pj({ ok: true, key });
@@ -1567,12 +1589,34 @@ async function handleOfc2(request, env, url, path, b, t, m, tels) {
     const no = proOnly(); if (no) return no;
     if (!m.live) return pj({ ok: false, error: m.why }, 403);
     if (await ofcKv(env, "ofc_posts_off")) return pj({ ok: false, error: "quiet" }, 403);
-    const body = ofcText(b.body, 1200), yt = ofcYt(b.yt);
-    const photos = (Array.isArray(b.photos) ? b.photos : []).filter((k) => typeof k === "string" && OFC_KEY.test(k) && k.startsWith(`${t[0]}/${t.slice(2)}/`)).slice(0, 4);
-    if (body.length < 2 || body.length > 1000 || (b.yt && !yt)) return pj({ ok: false, error: "invalid" }, 400);
-    if (!(await ofcCount(env, "post:" + t, 10))) return pj({ ok: false, error: "slow" }, 429);
-    const r = await db.prepare("INSERT INTO ofc_post (t, body, photos, yt, mem_id, created_at) VALUES (?, ?, ?, ?, ?, ?)").bind(t, body, JSON.stringify(photos), yt, m.id, now).run();
+    const v = ofcPostIn(b, t);
+    if (!v) return pj({ ok: false, error: "invalid" }, 400);
+    if (!(await ofcCount(env, "post:" + t, OFC_POST.day))) return pj({ ok: false, error: "slow" }, 429);
+    const r = await db.prepare("INSERT INTO ofc_post (t, body, photos, yt, links, kind, mem_id, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)")
+      .bind(t, v.body, JSON.stringify(v.photos), v.yt, JSON.stringify(v.links), v.kind, m.id, now).run();
     return pj({ ok: true, id: r.meta.last_row_id });
+  }
+  if (path === "/ofc/post/edit" && Number.isInteger(b.id)) {  // 소식 고치기(Pro) — 글·사진·영상·링크·꼬리표. 빠진 사진은 저장소에서도 지운다
+    const no = proOnly(); if (no) return no;
+    if (!m.live) return pj({ ok: false, error: m.why }, 403);
+    if (await ofcKv(env, "ofc_posts_off")) return pj({ ok: false, error: "quiet" }, 403);
+    const p = await db.prepare("SELECT photos FROM ofc_post WHERE id = ? AND t = ?").bind(b.id, t).first();
+    if (!p) return pj({ ok: false, error: "invalid" }, 400);
+    const v = ofcPostIn(b, t);
+    if (!v) return pj({ ok: false, error: "invalid" }, 400);
+    if (!(await ofcCount(env, "edit:" + t, 100))) return pj({ ok: false, error: "slow" }, 429);
+    await db.prepare("UPDATE ofc_post SET body = ?, photos = ?, yt = ?, links = ?, kind = ?, edited_at = ? WHERE id = ?")
+      .bind(v.body, JSON.stringify(v.photos), v.yt, JSON.stringify(v.links), v.kind, now, b.id).run();
+    if (env.OFC_MEDIA) for (const k of JSON.parse(p.photos)) if (!v.photos.includes(k)) await env.OFC_MEDIA.delete(k).catch(() => {});
+    return pj({ ok: true });
+  }
+  if (path === "/ofc/post/pin" && Number.isInteger(b.id)) {   // 대표 소식 고정(Pro) — 한 개만. 다시 누르면 풀린다
+    const no = proOnly(); if (no) return no;
+    const p = await db.prepare("SELECT pin FROM ofc_post WHERE id = ? AND t = ?").bind(b.id, t).first();
+    if (!p) return pj({ ok: false, error: "invalid" }, 400);
+    await db.batch([db.prepare("UPDATE ofc_post SET pin = 0 WHERE t = ?").bind(t),
+      ...(p.pin ? [] : [db.prepare("UPDATE ofc_post SET pin = 1 WHERE id = ?").bind(b.id)])]);
+    return pj({ ok: true, pin: !p.pin });
   }
   if (path === "/ofc/post/del" && Number.isInteger(b.id)) {
     const p = await db.prepare("SELECT photos FROM ofc_post WHERE id = ? AND t = ?").bind(b.id, t).first();
@@ -1586,7 +1630,7 @@ async function handleOfc2(request, env, url, path, b, t, m, tels) {
     const c = await db.prepare("SELECT body FROM pc WHERE id = ? AND target = ? AND parent = 0 AND off = 0 AND status = 'visible'").bind(b.id, t).first();
     if (!c) return pj({ ok: false, error: "invalid" }, 400);
     if (!env.ANTHROPIC_API_KEY) return pj({ ok: false, error: "ai_off" }, 503);
-    if (!(await ofcCount(env, "ai:" + t, 40))) return pj({ ok: false, error: "slow" }, 429);
+    if (!(await ofcCount(env, "ai:" + t, 150))) return pj({ ok: false, error: "slow" }, 429);
     const reps = (await db.prepare("SELECT body, off FROM pc WHERE parent = ? AND status = 'visible' ORDER BY id LIMIT 10").bind(b.id).all()).results;
     const who = tels[t];
     const r = await ofcAi(env, OFC_DRAFT_SYS,
@@ -1604,7 +1648,7 @@ async function handleOfc2(request, env, url, path, b, t, m, tels) {
       .bind(t, wk.start, wk.end).all()).results;
     if (rows.length < 3) return pj({ ok: false, error: "few" }, 400);
     if (!env.ANTHROPIC_API_KEY) return pj({ ok: false, error: "ai_off" }, 503);
-    if (!(await ofcCount(env, "ai:" + t, 40))) return pj({ ok: false, error: "slow" }, 429);
+    if (!(await ofcCount(env, "ai:" + t, 150))) return pj({ ok: false, error: "slow" }, 429);
     const r = await ofcAi(env, OFC_SUM_SYS, `${ofcName(t, tels)} 페이지, ${wk.days[0]}~${wk.days[6]} 시민 한마디 ${rows.length}개(공감 많은 순):\n\n` +
       rows.map((x, i) => `${i + 1}. (공감 ${x.likes}) ${x.body}`).join("\n"));
     if (!r.ok) return pj({ ok: false, error: r.error }, 503);
