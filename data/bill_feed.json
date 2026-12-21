@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T09:02:49",
+  "generated_at": "2026-12-21T09:34:24",
   "processed": [
     {
       "kind": "processed",
@@ -1812,120 +1812,6 @@
       },
       "bill_url": "/bills/2224077.html",
       "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_31E521AB80344B9AB832F7E31ABC14&ageFrom=22&ageTo=22"
-    },
-    {
-      "kind": "proposed",
-      "bill_id": "PRC_64277A6408D84220948A8E13C66238",
-      "bill_no": "2224076",
-      "bill_name": "국립소방병원의 설립 및 운영에 관한 법률 일부개정법률안",
-      "propose_dt": "2026-12-17",
-      "committee": "행정안전위원회",
-      "proposer": {
-        "mona_cd": "FH777496",
-        "name": "임호선",
-        "party": "더불어민주당",
-        "district": "충북 증평군진천군음성군",
-        "url": "/politician/FH777496.html",
-        "color": "#0a4ea2",
-        "text": "임호선의원 등 11인"
-      },
-      "bill_url": "/bills/2224076.html",
-      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_64277A6408D84220948A8E13C66238&ageFrom=22&ageTo=22"
-    },
-    {
-      "kind": "proposed",
-      "bill_id": "PRC_00B9EA0E4FDD4CE383BB3FD76AFB1C",
-      "bill_no": "2224075",
-      "bill_name": "소액사건심판법 일부개정법률안",
-      "propose_dt": "2026-12-17",
-      "committee": "법제사법위원회",
-      "proposer": {
-        "mona_cd": "0YT3774N",
-        "name": "황운하",
-        "party": "조국혁신당",
-        "district": "비례대표",
-        "url": "/politician/0YT3774N.html",
-        "color": "#0b8f8a",
-        "text": "황운하의원 등 12인"
-      },
-      "bill_url": "/bills/2224075.html",
-      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_00B9EA0E4FDD4CE383BB3FD76AFB1C&ageFrom=22&ageTo=22"
-    },
-    {
-      "kind": "proposed",
-      "bill_id": "PRC_8B917AC5A9924C708CD24298F0F380",
-      "bill_no": "2224074",
-      "bill_name": "상습ㆍ악의적 고소ㆍ고발 방지 및 피고소인ㆍ피고발인 보호에 관한 법률안",
-      "propose_dt": "2026-12-17",
-      "committee": "법제사법위원회",
-      "proposer": {
-        "mona_cd": "0YT3774N",
-        "name": "황운하",
-        "party": "조국혁신당",
-        "district": "비례대표",
-        "url": "/politician/0YT3774N.html",
-        "color": "#0b8f8a",
-        "text": "황운하의원 등 11인"
-      },
-      "bill_url": "/bills/2224074.html",
-      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_8B917AC5A9924C708CD24298F0F380&ageFrom=22&ageTo=22"
-    },
-    {
-      "kind": "proposed",
-      "bill_id": "PRC_A18A213E8EC146129D3CB4E5036EED",
-      "bill_no": "2224073",
-      "bill_name": "형사소송법 일부개정법률안",
-      "propose_dt": "2026-12-17",
-      "committee": "법제사법위원회",
-      "proposer": {
-        "mona_cd": "0YT3774N",
-        "name": "황운하",
-        "party": "조국혁신당",
-        "district": "비례대표",
-        "url": "/politician/0YT3774N.html",
-        "color": "#0b8f8a",
-        "text": "황운하의원 등 11인"
-      },
-      "bill_url": "/bills/2224073.html",
-      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_A18A213E8EC146129D3CB4E5036EED&ageFrom=22&ageTo=22"
-    },
-    {
-      "kind": "proposed",
-      "bill_id": "PRC_BA638EA70CAF4532A10D07D3F95BF3",
-      "bill_no": "2224072",
-      "bill_name": "언론중재 및 피해구제 등에 관한 법률 일부개정법률안",
-      "propose_dt": "2026-12-17",
-      "committee": "문화체육관광위원회",
-      "proposer": {
-        "mona_cd": "CC78321E",
-        "name": "최혁진",
-        "party": "무소속",
-        "district": "비례대표",
-        "url": "/politician/CC78321E.html",
-        "color": "#64748b",
-        "text": "최혁진의원 등 10인"
-      },
-      "bill_url": "/bills/2224072.html",
-      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_BA638EA70CAF4532A10D07D3F95BF3&ageFrom=22&ageTo=22"
-    },
-    {
-      "kind": "proposed",
-      "bill_id": "PRC_6C387CEF02E844499C4B81771A59CE",
-      "bill_no": "2224071",
-      "bill_name": "산업안전지도사 및 산업보건지도사에 관한 법률안",
-      "propose_dt": "2026-12-17",
-      "committee": "기후에너지환경노동위원회",
-      "proposer": {
-        "mona_cd": "XEF29171",
-        "name": "안호영",
-        "party": "더불어민주당",
-        "district": "전북 완주군진안군무주군",
-        "url": "/politician/XEF29171.html",
-        "color": "#0a4ea2",
-        "text": "안호영의원 등 10인"
-      },
-      "bill_url": "/bills/2224071.html",
-      "likms_url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_6C387CEF02E844499C4B81771A59CE&ageFrom=22&ageTo=22"
     }
   ],
   "upcoming": []

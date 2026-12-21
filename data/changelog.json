@@ -1,6 +1,18 @@
 {
   "updates": [
     {
+      "timestamp": "2026-12-21T09:33:45",
+      "deltas": {
+        "politicians": 0,
+        "bills": 202,
+        "passed": 0,
+        "votes": 0
+      },
+      "narrative": [
+        "📜 발의 의안: 21,778 → 21,980 (+202건)"
+      ]
+    },
+    {
       "timestamp": "2026-12-14T18:40:21",
       "deltas": {
         "politicians": 0,
