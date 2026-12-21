@@ -1712,15 +1712,17 @@ async function handleSm(request, env, url) {
     if (!OFC_T.test(t) || !tels[t]) return pj({ ok: false, error: "invalid" }, 400);
     const rows = (await db.prepare("SELECT id, cat, title, body, nick, status, answer, answered_at, likes, created_at AS at, " +
       "EXISTS(SELECT 1 FROM sm_mark m WHERE m.sid = sm.id AND m.k = ?) AS liked FROM sm WHERE t = ? AND pub = 1 AND hidden = 0 ORDER BY id DESC LIMIT 100").bind(ip, t).all()).results;
-    const c = await db.prepare("SELECT COUNT(*) AS n, COALESCE(SUM(status = 'done'), 0) AS done, COALESCE(SUM(pub = 0), 0) AS priv FROM sm WHERE t = ? AND hidden = 0").bind(t).first();
+    const c = await db.prepare("SELECT COUNT(*) AS n, COALESCE(SUM(status = 'done'), 0) AS done, COALESCE(SUM(status = 'seen'), 0) AS seen, COALESCE(SUM(pub = 0), 0) AS priv FROM sm WHERE t = ? AND hidden = 0").bind(t).first();
     const o = await ofcPublic(env, t, url.origin);
-    return pj({ ok: true, label: ofcName(t, tels), office: !!o, n: c.n, done: c.done, priv: c.priv, rows });
+    return pj({ ok: true, label: ofcName(t, tels), office: !!o, n: c.n, done: c.done, seen: c.seen, priv: c.priv, rows });
   }
   if (path === "/sm/recent" && !post) {                      // 전체 신문고 — 최근 공개 청원(홈·신문고 안내 페이지)
     const rows = (await db.prepare("SELECT id, t, cat, title, status, likes, created_at AS at FROM sm WHERE pub = 1 AND hidden = 0 ORDER BY id DESC LIMIT 40").all()).results
       .filter((r) => tels[r.t]).map((r) => ({ ...r, label: ofcName(r.t, tels), page: ofcPage(r.t) }));
-    const c = await db.prepare("SELECT COUNT(*) AS n, COALESCE(SUM(status = 'done'), 0) AS done FROM sm WHERE hidden = 0").first();
-    return new Response(JSON.stringify({ ok: true, n: c.n, done: c.done, rows }), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=60" } });
+    // 처리 상태 숫자는 실제 저장 상태 그대로(12-22 개선 실행서: 신문고 상태는 백엔드 상태만). 답변까지 걸린 날 = 답변 완료 건의 평균
+    const c = await db.prepare("SELECT COUNT(*) AS n, COALESCE(SUM(status = 'done'), 0) AS done, COALESCE(SUM(status = 'seen'), 0) AS seen, " +
+      "AVG(CASE WHEN status = 'done' AND answered_at > created_at THEN answered_at - created_at END) AS avg_ms FROM sm WHERE hidden = 0").first();
+    return new Response(JSON.stringify({ ok: true, n: c.n, done: c.done, seen: c.seen, avg_days: c.avg_ms ? Math.round(c.avg_ms / 864e5 * 10) / 10 : null, rows }), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=60" } });
   }
   if (path === "/sm/mine" && !post) {                        // 쓴 사람 확인 링크(?k=) — 비공개 민원·답변도 여기서
     const k = url.searchParams.get("k") || "";
