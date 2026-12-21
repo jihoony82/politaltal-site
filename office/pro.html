@@ -36,20 +36,20 @@
   <meta name="twitter:description" content="의원실 Pro(월 299,000원·부가세 포함)를 결제하면 의원 페이지 의정활동 칸 맨 위에 의원실 소식이 올라가고, 주간 민심 리포트·의정보고 자료·AI 답글 초안을 씁니다. 결제 전후 예시 화면.">
   <meta name="twitter:image" content="https://politaltal.com/images/og-bigdata.png?v=2">
 
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=202612212347">
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png?v=202612212347">
-  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16.png?v=202612212347">
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png?v=202612212347">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=202612212359">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png?v=202612212359">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16.png?v=202612212359">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png?v=202612212359">
   <meta name="theme-color" content="#0a2540">
-  <link rel="stylesheet" href="/styles.css?v=202612212347">
+  <link rel="stylesheet" href="/styles.css?v=202612212359">
   <script>document.documentElement.classList.add("hub-js")</script><!-- 박스→카드: JS 없는 검색로봇은 전체 내용을 그대로 읽는다 -->
   <!-- PWA manifest (홈 화면 추가 시 사용 — 캐시 무력화 헬퍼) -->
-  <link rel="manifest" href="/manifest.json?v=202612212347">
+  <link rel="manifest" href="/manifest.json?v=202612212359">
   <!-- 캐시 무력화 (홈 화면 추가 사용자의 PWA 캐시도 강제 갱신) -->
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <meta name="build-id" content="202612212347">
+  <meta name="build-id" content="202612212359">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="정치탈탈">
@@ -219,7 +219,7 @@
         <div class="op-col before"><h3>무료 인증만 했을 때<small>소식 칸이 빈자리로 남습니다</small></h3><div class="op-phone" aria-hidden="true"><div class="op-url">politaltal.com/politician/…</div><div class="op-scr">
         <div class="op-prof"><div class="op-ava">홍</div><div><b>홍길동 의원 <span class="op-ok">✅ 의원실 인증</span></b><small>예시 의원 · ○○시 갑</small></div></div>
         <div class="op-sec">의정활동</div>
-        <div class="ofn" id="ofcNews"><div class="ofn-head"><b id="ofnTitle">📣 의원실이 전하는 의정활동</b><span>의원실 제공</span></div>
+        <div class="ofn" id="ofcNews"><div class="ofn-head"><b id="ofnTitle">📣 의원실이 전하는 의정활동</b><span>의원실 제공 · 정치탈탈 평가와 무관</span></div>
             <div id="ofnList"><div class="ofn-empty" aria-hidden="true"><div><i>📷</i>현장 사진</div><div><i>▶</i>의정 영상</div><div><i>🗓</i>일정·행사</div></div>
               <p class="ofn-note">이 자리는 홍길동 의원실이 직접 사진·영상으로 채웁니다. 아직 올라온 소식이 없어요.
                 <a href="/office/pro" data-ofc-off>의원실이신가요? 채우면 어떻게 보이는지 →</a><a href="/office/app" data-ofc-on hidden>의원실 센터에서 올리기 →</a></p></div>
@@ -567,6 +567,7 @@
   </script>
   <script>/* 방문 집계: 페이지 주소·유입 사이트 이름만 보낸다(쿠키·식별값 없음) → site/worker.js /t */
   try { navigator.sendBeacon("/t", JSON.stringify({ p: location.pathname, r: document.referrer ? new URL(document.referrer).host : "" })); } catch (e) {}
+  try { var _q = new URLSearchParams(location.search), _c = (_q.get("utm_campaign") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 27); if (_q.get("utm_source") === "youtube" && _c) navigator.sendBeacon("/t", JSON.stringify({ c: "yt-" + _c })); } catch (e) {}   // 유튜브 설명란 링크(?utm_source=youtube&utm_campaign=시리즈) → 클릭 집계 yt-시리즈 (12-21 개선 실행서)
   /* 띠 클릭 집계: data-ck 가 붙은 링크만, 이름표(key)만 보낸다 */
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("[data-ck]");
@@ -642,8 +643,8 @@
     else window.addEventListener("load", start);
   })();
   </script>
-  <script src="/war.js?v=202612212347" defer></script>
-  <script src="/hub.js?v=202612212347" defer></script>
-  <script src="/motion.js?v=202612212347" defer></script>
+  <script src="/war.js?v=202612212359" defer></script>
+  <script src="/hub.js?v=202612212359" defer></script>
+  <script src="/motion.js?v=202612212359" defer></script>
 </body>
 </html>

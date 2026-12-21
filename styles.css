@@ -2454,6 +2454,12 @@ html.sheet-open, html.sheet-open body { overflow: hidden; }
 .hot-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px; }
 .hot-head h2 { margin: 0; font-size: 16px; font-weight: 900; color: var(--color-primary); letter-spacing: -.02em; }
 .hot-time { font-size: 11.5px; color: var(--color-text-soft); }
+.mv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.mv-card { display: block; text-decoration: none; color: inherit; border-radius: 10px; overflow: hidden; background: var(--color-bg, #f4f6fa); }
+.mv-card img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; }
+.mv-card span { display: block; padding: 7px 9px 9px; font-size: 13px; font-weight: 700; line-height: 1.35; word-break: keep-all; }
+.mv-card:focus-visible { outline: 3px solid var(--color-accent, #2563eb); outline-offset: 2px; }
+.hot-def { margin: -2px 0 8px; font-size: 11.5px; line-height: 1.45; color: var(--color-text-soft); }
 .hot-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 14px; }
 .hot-box:not(.all) .hot-list li:nth-child(n+7) { display: none; }
 .hot-more { display: block; width: 100%; margin: 6px 0 2px; padding: 8px; border: 0; border-top: 1px solid #f1f5f9; background: none; color: var(--color-text-soft); font-weight: 800; font-size: 13px; font-family: inherit; cursor: pointer; }

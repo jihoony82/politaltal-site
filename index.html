@@ -36,20 +36,20 @@
   <meta name="twitter:description" content="공공데이터로 검증하는 제22대 국회 300명의 진짜 의정활동. 내가 뽑은 의원, 진짜 일하고 있나요?">
   <meta name="twitter:image" content="https://politaltal.com/images/og-bigdata.png?v=2">
 
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=202612212347">
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png?v=202612212347">
-  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16.png?v=202612212347">
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png?v=202612212347">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=202612212359">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png?v=202612212359">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16.png?v=202612212359">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png?v=202612212359">
   <meta name="theme-color" content="#0a2540">
-  <link rel="stylesheet" href="/styles.css?v=202612212347">
+  <link rel="stylesheet" href="/styles.css?v=202612212359">
   <script>document.documentElement.classList.add("hub-js")</script><!-- 박스→카드: JS 없는 검색로봇은 전체 내용을 그대로 읽는다 -->
   <!-- PWA manifest (홈 화면 추가 시 사용 — 캐시 무력화 헬퍼) -->
-  <link rel="manifest" href="/manifest.json?v=202612212347">
+  <link rel="manifest" href="/manifest.json?v=202612212359">
   <!-- 캐시 무력화 (홈 화면 추가 사용자의 PWA 캐시도 강제 갱신) -->
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <meta name="build-id" content="202612212347">
+  <meta name="build-id" content="202612212359">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="정치탈탈">
@@ -249,6 +249,7 @@
 
         <section class="hot-box" id="hotBox" hidden>
         <div class="hot-head"><h2><i class="hot-dot"></i>실시간 급상승 정치인</h2><span class="hot-time" id="hotTime"></span></div>
+        <p class="hot-def">정치탈탈에서 최근 많이 찾아본 순서입니다(같은 사람은 하루 한 번). 지지도·평가가 아닙니다.</p>
         <ol class="hot-list" id="hotList"></ol>
         <button type="button" class="hot-more" id="hotMore" onclick="var b=document.getElementById('hotBox');b.classList.toggle('all');this.textContent=b.classList.contains('all')?'접기':'더보기 (10위까지)'">더보기 (10위까지)</button>
       </section>
@@ -492,7 +493,7 @@
         <p class="nw-note">한겨레·경향신문·오마이뉴스 / 조선일보·동아일보·데일리안 정치면. 성향은 흔히 쓰는 분류이고, 제목은 언론사가 쓴 그대로입니다.</p>
         <button type="button" class="fold-more" onclick="var b=document.getElementById('nwBox');b.classList.toggle('all');this.textContent=b.classList.contains('all')?'접기':'더보기'">더보기</button>
       </section>
-      <script src="/news.js?v=202612212347" defer></script>
+      <script src="/news.js?v=202612212359" defer></script>
       <div class="rail-block">
         <div class="rail-head"><div><h2 class="rail-title">정치 비사</h2><div class="rail-sub">교과서엔 한 줄, 그날의 기록은 훨씬 길다 · 12편</div></div>
           <a href="/history.html" class="rail-more">전체 &rsaquo;</a></div>
@@ -1874,6 +1875,7 @@
   </script>
   <script>/* 방문 집계: 페이지 주소·유입 사이트 이름만 보낸다(쿠키·식별값 없음) → site/worker.js /t */
   try { navigator.sendBeacon("/t", JSON.stringify({ p: location.pathname, r: document.referrer ? new URL(document.referrer).host : "" })); } catch (e) {}
+  try { var _q = new URLSearchParams(location.search), _c = (_q.get("utm_campaign") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 27); if (_q.get("utm_source") === "youtube" && _c) navigator.sendBeacon("/t", JSON.stringify({ c: "yt-" + _c })); } catch (e) {}   // 유튜브 설명란 링크(?utm_source=youtube&utm_campaign=시리즈) → 클릭 집계 yt-시리즈 (12-21 개선 실행서)
   /* 띠 클릭 집계: data-ck 가 붙은 링크만, 이름표(key)만 보낸다 */
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("[data-ck]");
@@ -1949,8 +1951,8 @@
     else window.addEventListener("load", start);
   })();
   </script>
-  <script src="/war.js?v=202612212347" defer></script>
-  <script src="/hub.js?v=202612212347" defer></script>
-  <script src="/motion.js?v=202612212347" defer></script>
+  <script src="/war.js?v=202612212359" defer></script>
+  <script src="/hub.js?v=202612212359" defer></script>
+  <script src="/motion.js?v=202612212359" defer></script>
 </body>
 </html>
