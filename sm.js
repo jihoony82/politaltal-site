@@ -49,8 +49,20 @@
       body.className += " clamp";
       var mb = el("button", "sm-more", "더 보기"); mb.type = "button"; mb.onclick = function () { body.className = "sm-body"; mb.remove(); }; c.appendChild(mb);
     }
-    if (r.answer) { var a = el("div", "sm-ans"); a.appendChild(el("b", "", "✅ " + label + " 답변 · " + day(r.answered_at))); a.appendChild(el("p", "", r.answer)); c.appendChild(a); }
-    else if (opt.full) c.appendChild(el("p", "sm-wait", r.status === "seen" ? label + "이 확인하고 있습니다. 답변이 오면 문자로 알려 드립니다." : "접수됐습니다. 답변이 오면 문자로 알려 드립니다."));
+    if (opt.full) {                                             /* 내 민원: 처리 단계 — 저장된 상태·날짜만 */
+      var stp = el("ol", "sm-steps"), on = { "new": 1, seen: 2, done: 3 }[r.status] || 1;
+      [["접수", r.at], ["확인 중", null], ["답변 완료", r.answered_at]].forEach(function (x, i) {
+        var li = el("li", (i < on ? "on " : "") + ["s-new", "s-seen", "s-done"][i], x[0]);
+        if (i < on && x[1]) li.appendChild(el("small", "", day(x[1])));
+        stp.appendChild(li);
+      });
+      stp.setAttribute("aria-label", "처리 단계: " + (ST[r.status] || ST["new"])[0]); c.insertBefore(stp, c.children[1]);
+    }
+    if (r.answer) {
+      var a = el("div", "sm-ans"), ah = el("b", "", "✅ " + label + " 공식 답변 · " + day(r.answered_at));
+      ah.appendChild(el("span", "sm-ans-by", "인증된 곳")); a.appendChild(ah); a.appendChild(el("p", "", r.answer)); c.appendChild(a);
+    }
+    else if (opt.full) c.appendChild(el("p", "sm-wait", r.status === "seen" ? label + "이 확인하고 있습니다. 답변이 오면 문자로 알려 드립니다." : "접수됐습니다. 아직 " + label + "이 열어 보기 전입니다. 답변이 오면 문자로 알려 드립니다."));
     if (opt.acts) {
       var acts = el("div", "sm-acts"), lk = el("button", "sm-like" + (r.liked ? " on" : ""), "🤝 함께해요 " + (r.likes || 0)), rp = el("button", "sm-rep", "신고");
       lk.type = rp.type = "button"; lk.setAttribute("aria-pressed", r.liked ? "true" : "false");
@@ -72,7 +84,7 @@
     var load = function () {
       api("/sm/list?t=" + encodeURIComponent(T)).then(function (d) {
         if (!d.ok) return;
-        [["data-sm-n", d.n], ["data-sm-done", d.done], ["data-sm-priv", d.priv]].forEach(function (x) {
+        [["data-sm-n", d.n], ["data-sm-seen", d.seen], ["data-sm-done", d.done], ["data-sm-priv", d.priv]].forEach(function (x) {
           [].forEach.call(document.querySelectorAll("[" + x[0] + "]"), function (e) { e.textContent = Number(x[1] || 0).toLocaleString("ko-KR"); });
         });
         var of = $("smOfc"); of.hidden = false; of.textContent = "";
@@ -160,14 +172,30 @@
     });
     var recent = function () { api("/sm/recent").then(function (d) {
       if (!d.ok) { failBox($("smRecent"), "최근 청원을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.", recent); return; }
-      $("smAllN").textContent = Number(d.n).toLocaleString("ko-KR"); $("smAllDone").textContent = Number(d.done).toLocaleString("ko-KR");
-      var b = $("smRecent"); b.textContent = "";
-      if (!d.rows.length) b.appendChild(el("p", "sm-empty", "아직 올라온 공개 청원이 없어요. 위에서 의원·단체장을 찾아 첫 번째로 남겨 주세요."));
-      d.rows.forEach(function (r) {
-        var a = el("a", "sm-rrow"), st = ST[r.status] || ST["new"]; a.href = r.page + ".html#sm";
-        var t = el("div", "sm-top"); t.appendChild(el("span", "sm-cat", r.cat)); t.appendChild(el("span", "sm-st " + st[1], st[0])); a.appendChild(t);
-        a.appendChild(el("b", "", r.title)); a.appendChild(el("small", "", r.label + " · 🤝 " + r.likes + " · " + day(r.at))); b.appendChild(a);
-      });
+      var fmt = function (v) { return Number(v || 0).toLocaleString("ko-KR"); };
+      $("smAllN").textContent = fmt(d.n); $("smAllDone").textContent = fmt(d.done);
+      if ($("smAllSeen")) $("smAllSeen").textContent = fmt(d.seen);
+      if ($("smAllNew")) $("smAllNew").textContent = fmt((d.n || 0) - (d.seen || 0) - (d.done || 0));
+      if ($("smAvg")) $("smAvg").textContent = d.avg_days != null ? "답변 완료된 민원은 접수부터 답변까지 평균 " + d.avg_days + "일 걸렸습니다." : "아직 답변 완료된 민원이 없어 평균 답변 기간을 낼 수 없습니다.";
+      var b = $("smRecent"), F = "";
+      var draw = function () {
+        b.textContent = "";
+        var rows = d.rows.filter(function (r) { return !F || r.status === F; });
+        if (!rows.length) b.appendChild(el("p", "sm-empty", d.rows.length ? "이 상태의 최근 공개 청원이 없어요." : "아직 올라온 공개 청원이 없어요. 위에서 의원·단체장을 찾아 첫 번째로 남겨 주세요."));
+        rows.forEach(function (r) {
+          var a = el("a", "sm-rrow"), st = ST[r.status] || ST["new"]; a.href = r.page + ".html#sm";
+          var t = el("div", "sm-top"); t.appendChild(el("span", "sm-cat", r.cat)); t.appendChild(el("span", "sm-st " + st[1], st[0])); a.appendChild(t);
+          a.appendChild(el("b", "", r.title)); a.appendChild(el("small", "", r.label + " · 🤝 " + r.likes + " · " + day(r.at))); b.appendChild(a);
+        });
+      };
+      var fb = $("smFilter");
+      if (fb && d.rows.length) {
+        fb.hidden = false;
+        [].forEach.call(fb.querySelectorAll("button"), function (x) {
+          x.onclick = function () { F = x.getAttribute("data-s"); [].forEach.call(fb.querySelectorAll("button"), function (y) { y.setAttribute("aria-pressed", y === x ? "true" : "false"); }); draw(); };
+        });
+      }
+      draw();
     }); };
     recent();
   }

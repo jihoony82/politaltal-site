@@ -57,10 +57,10 @@ img, video { height: auto; }
 
 /* ─── 정치 전장: 파랑 | 하양(중립) | 빨강 사선 — 들어오자마자 '편이 갈린 싸움터'로 보이게 ─── */
 :root { --war-b: #1d4ed8; --war-r: #dc2626; }
-body { background: linear-gradient(115deg, #dce6ff 0%, #f1f5ff 36%, #ffffff 50%, #fff3f3 64%, #ffdede 100%) fixed; }
-.fundraiser-bar { background: linear-gradient(115deg, #d3e0ff 0%, #edf2ff 40%, #ffffff 50%, #ffefef 60%, #ffd6d6 100%); }
-.app-header::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 4px; pointer-events: none;
-  background: linear-gradient(90deg, var(--war-b) 0%, var(--war-b) 42%, #fff 50%, var(--war-r) 58%, var(--war-r) 100%); }
+/* 12-22 색 체계(개선 실행서 7장): 사이트 바탕은 중립 네이비·흰색·회색. 진영 색(파랑·빨강)은 성향 대결·게임·한마디 편 표시 안에서만 쓴다 */
+body { background: #f5f7fa; }
+.fundraiser-bar { background: #eef2f7; }
+.app-header::after { content: ''; position: absolute; left: 0; right: 0; bottom: -3px; height: 3px; pointer-events: none; background: var(--color-primary); }
 .war-chip { border: 2px solid #94a3b8; background: #fff; color: var(--color-primary); border-radius: 999px; font-size: 12px; font-weight: 900;
   padding: 5px 10px; cursor: pointer; white-space: nowrap; font-family: inherit; }
 .war-chip.t-b { border-color: var(--war-b); color: var(--war-b); } .war-chip.t-r { border-color: var(--war-r); color: var(--war-r); }
@@ -2251,7 +2251,7 @@ a:hover { text-decoration: underline; }
 .sm-intro { background: #fff; border: 1px solid var(--color-border); border-radius: 16px; padding: 16px; }
 .sm-intro h2 { font-size: 18px; font-weight: 900; margin: 0 0 6px; letter-spacing: -0.4px; }
 .sm-intro p { font-size: 13.5px; color: var(--color-text-soft); line-height: 1.65; margin: 0; word-break: keep-all; }
-.sm-nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 12px 0 10px; }
+.sm-nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 12px 0 10px; }
 .sm-nums div { background: #f4f6fa; border-radius: 12px; padding: 10px 4px; text-align: center; }
 .sm-nums b { display: block; font-size: 20px; font-weight: 900; }
 .sm-nums span { font-size: 11.5px; color: var(--color-text-soft); }
@@ -2299,7 +2299,19 @@ a:hover { text-decoration: underline; }
 .sm-cat { font-size: 11.5px; font-weight: 800; background: #f1f5f9; color: #334155; border-radius: 999px; padding: 2px 9px; }
 .sm-lock { font-size: 11.5px; font-weight: 800; color: #7c3aed; }
 .sm-st { margin-left: auto; font-size: 11.5px; font-weight: 900; border-radius: 999px; padding: 2px 9px; }
-.st-new { background: #fef3c7; color: #92400e; } .st-seen { background: #e0e7ff; color: #3730a3; } .st-done { background: #dcfce7; color: #166534; }
+.st-new { background: #e2e8f0; color: #334155; } .st-seen { background: #ffedd5; color: #9a3412; } .st-done { background: #dcfce7; color: #166534; }
+/* 신문고 처리 단계(12-22 개선 실행서: 실제 저장 상태만) */
+.sm-steps { display: flex; gap: 4px; margin: 10px 0 4px; padding: 0; list-style: none; }
+.sm-steps li { flex: 1; text-align: center; font-size: 12px; font-weight: 800; color: #94a3b8; padding-top: 8px; border-top: 4px solid #e2e8f0; }
+.sm-steps li.on { color: var(--color-primary); border-top-color: #64748b; } .sm-steps li.on.s-seen { border-top-color: #ea580c; } .sm-steps li.on.s-done { border-top-color: #16a34a; }
+.sm-steps small { display: block; font-weight: 600; color: var(--color-text-soft); font-size: 11px; }
+.sm-legend { display: grid; gap: 4px; margin: 6px 0 12px; padding: 0; list-style: none; font-size: 12.5px; color: var(--color-text-soft); }
+.sm-legend .sm-st { margin-right: 6px; }
+.sm-filter { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 10px; } .sm-filter[hidden] { display: none; }
+.sm-filter button { min-height: 36px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--color-border); background: #fff; font: inherit; font-size: 13px; font-weight: 800; color: var(--color-primary); cursor: pointer; }
+.sm-filter button[aria-pressed="true"] { background: var(--color-primary); color: #fff; border-color: var(--color-primary); }
+.sm-filter button:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.sm-ans .sm-ans-by { display: inline-block; font-size: 11px; font-weight: 800; color: #166534; background: #dcfce7; border-radius: 999px; padding: 1px 8px; margin-left: 4px; }
 .sm-title { font-size: 15.5px; font-weight: 900; margin: 0; line-height: 1.4; word-break: keep-all; }
 .sm-meta { font-size: 12px; color: var(--color-text-soft); margin: 3px 0 6px; }
 .sm-body { font-size: 14px; line-height: 1.7; margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
@@ -2357,6 +2369,7 @@ html.appbar-on .to-top { bottom: calc(164px + env(safe-area-inset-bottom)); }
 .home-app a { padding: 7px 14px; border-radius: 999px; background: #fff; color: var(--color-primary); font-weight: 800; text-decoration: none; white-space: nowrap; }
 .hub-sheet .hero.war, .now-feed .hero.war { border-radius: 18px; margin: 0 0 6px; }
 .now-feed .hub-note { margin: 0 2px 16px; }
+.home-smline { font-size: 12.5px; color: var(--color-text-soft); margin: 6px 4px 12px; }
 .hub-note { font-size: 12.5px; color: var(--color-text-soft); line-height: 1.6; margin: 8px 2px 0; }
 .hub-h { font-size: 14px; font-weight: 900; color: var(--color-text-soft); margin: 22px 2px 8px; letter-spacing: -0.2px; }
 .hub-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0 18px; }
@@ -2541,6 +2554,31 @@ html.sheet-open, html.sheet-open body { overflow: hidden; }
 .hs-frame iframe, .hs-frame #hsYT { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .hs-play { position: absolute; inset: 0; margin: auto; width: 72px; height: 72px; border-radius: 999px; border: 0; background: rgba(225,29,72,.92); color: #fff; font-size: 28px; cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
 .hs-now { font-size: 14px; margin-top: 8px; line-height: 1.4; } .hs-now span { color: var(--color-accent); font-weight: 900; margin-right: 4px; }
+.hs-detail { display: inline-block; margin-top: 6px; font-size: 13px; font-weight: 800; color: var(--color-primary); text-decoration: underline; text-underline-offset: 3px; }
+.vp-badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 6px; }
+.vp-ser, .vp-pl, .vp-own { font-size: 12px; font-weight: 800; border-radius: 999px; padding: 3px 10px; }
+.vp-ser { background: var(--color-primary); color: #fff; text-decoration: none; } .vp-pl { background: #eef2f7; color: var(--color-primary); } .vp-own { background: #dcfce7; color: #166534; }
+.vp-h { font-size: 21px; font-weight: 900; line-height: 1.4; color: var(--color-primary); margin: 4px 0 6px; word-break: keep-all; }
+.vp-meta { font-size: 13px; color: var(--color-text-soft); margin: 0 0 10px; } .vp-meta a { color: var(--color-primary); font-weight: 700; }
+.vp-player { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #0a2540 center / cover no-repeat; }
+.vp-player .hs-play { position: absolute; inset: 0; margin: auto; }
+.vp-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.vp-sec { background: #fff; border: 1px solid var(--color-border); border-radius: 14px; padding: 14px 16px; margin-top: 12px; }
+.vp-sec h2 { font-size: 16px; font-weight: 900; color: var(--color-primary); margin: 0 0 8px; }
+.vp-sec p { font-size: 14.5px; line-height: 1.7; margin: 0 0 8px; word-break: keep-all; }
+.vp-fine { font-size: 12px !important; color: var(--color-text-soft); margin: 4px 0 0 !important; }
+.vp-sub { font-size: 12.5px !important; font-weight: 800; color: var(--color-text-soft); margin: 8px 0 4px !important; }
+.vp-src { margin: 0 0 6px; padding-left: 18px; font-size: 14px; line-height: 1.8; } .vp-src a { color: var(--color-primary); font-weight: 700; word-break: break-all; }
+.vp-inner { font-size: 13.5px !important; } .vp-inner a { color: var(--color-primary); font-weight: 800; }
+.vp-mems { display: grid; gap: 8px; }
+.vp-mem { display: flex; gap: 10px; align-items: center; text-decoration: none; color: inherit; border: 1px solid var(--color-border); border-radius: 12px; padding: 8px 10px; min-height: 44px; }
+.vp-mem img, .vp-ini { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; object-position: center 20%; flex: none; background: #e2e8f0; display: grid; place-items: center; font-weight: 900; }
+.vp-mem b { display: block; font-size: 15px; } .vp-mem small { display: block; font-size: 12px; color: var(--color-text-soft); } .vp-mem .vp-go { color: var(--color-primary); font-weight: 800; }
+.vp-acts { display: grid; gap: 8px; }
+.vp-cta, .vp-cta2 { display: block; text-align: center; border-radius: 12px; padding: 12px; font-weight: 900; font-size: 15px; text-decoration: none; min-height: 44px; }
+.vp-cta { background: var(--color-primary); color: #fff; } .vp-cta2 { background: #eef2f7; color: var(--color-primary); }
+.vp-mem:focus-visible, .vp-cta:focus-visible, .vp-cta2:focus-visible, .hs-detail:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.jn-live { background: #fff; border: 1px solid var(--color-border); border-radius: 14px; padding: 12px 14px; margin-top: 14px; }
 .hs-next { font-size: 12px; color: var(--color-text-soft); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hs-h { font-size: 18px; font-weight: 900; margin: 22px 0 2px; color: var(--color-primary); } .hs-h small { font-size: 12px; color: var(--color-text-soft); font-weight: 700; }
 .hs-open { width: 100%; font-family: inherit; cursor: pointer; } .hs-sec .hs-more { display: none; } .hs-sec.open .hs-more { display: block; } .hs-yt { font-size: 12px; font-weight: 700; color: var(--color-text-soft); text-decoration: none; margin-left: 6px; }
