@@ -199,6 +199,17 @@ async function handlePush(request, env, url) {
       return pj({ ok: true, tokens: results });
     }
     if (body.op === "stats") return pj(await statsSummary(env));      // 자정 요약(poc/daily_digest.py)
+    if (body.op === "clicks") {                                          // 홈 순서 정하기용(poc/daily_digest.py --clicks): 띠 클릭·인기 페이지 전부, 읽기만
+      await statsReady(env);
+      const days = Math.min(Math.max(parseInt(body.days, 10) || 30, 1), 90);
+      const q = (sql, ...a) => env.PUSH_DB.prepare(sql).bind(...a).all().then((r) => r.results, () => []);
+      const [clicks, paths, pv] = await Promise.all([
+        q("SELECT key, SUM(n) AS n FROM stats WHERE kind = 'click' AND day >= ? GROUP BY key ORDER BY n DESC LIMIT 400", kstDay(days - 1)),
+        q("SELECT key, SUM(n) AS n FROM stats WHERE kind = 'path' AND day >= ? GROUP BY key ORDER BY n DESC LIMIT 80", kstDay(days - 1)),
+        q("SELECT kind, SUM(n) AS n FROM stats WHERE kind IN ('pv', 'visit') AND day >= ? GROUP BY kind", kstDay(days - 1)),
+      ]);
+      return pj({ ok: true, days, clicks, paths, pv });
+    }
     if (body.op === "prune" && Array.isArray(body.tokens)) {      // 무효(삭제된 앱) 토큰 정리
       for (const t of body.tokens.slice(0, 500))
         await env.PUSH_DB.prepare("DELETE FROM push_tokens WHERE token = ?").bind(String(t)).run();
