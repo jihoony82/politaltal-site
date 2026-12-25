@@ -36,20 +36,20 @@
   <meta name="twitter:description" content="제22대 국회 법안·본회의 표결·의원 재산·공약 원문을 공식 기록으로 모았습니다. 기준일과 출처를 함께 표시합니다.">
   <meta name="twitter:image" content="https://politaltal.com/images/og-bigdata.png?v=2">
 
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=202612251032">
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png?v=202612251032">
-  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16.png?v=202612251032">
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png?v=202612251032">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=202612260157">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png?v=202612260157">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16.png?v=202612260157">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png?v=202612260157">
   <meta name="theme-color" content="#0a2540">
-  <link rel="stylesheet" href="/styles.css?v=202612251032">
+  <link rel="stylesheet" href="/styles.css?v=202612260157">
   <script>document.documentElement.classList.add("hub-js")</script><!-- 박스→카드: JS 없는 검색로봇은 전체 내용을 그대로 읽는다 -->
   <!-- PWA manifest (홈 화면 추가 시 사용 — 캐시 무력화 헬퍼) -->
-  <link rel="manifest" href="/manifest.json?v=202612251032">
+  <link rel="manifest" href="/manifest.json?v=202612260157">
   <!-- 캐시 무력화 (홈 화면 추가 사용자의 PWA 캐시도 강제 갱신) -->
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <meta name="build-id" content="202612251032">
+  <meta name="build-id" content="202612260157">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="정치탈탈">
@@ -199,7 +199,7 @@
       <div class="section-title">📊 정치 데이터</div>
       <div class="section-sub">국회·정부가 공개한 공식 기록만 모았습니다. 숫자는 기준일과 출처를 함께 적습니다.</div>
       <div class="hub-grid" style="margin-top:14px;"><a class="hub-tile" href="/live.html" data-ck="rec-live"><span class="hi">🏛</span><b>국회 속보</b><small>본회의 처리 결과·새 발의·오늘 일정</small></a><a class="hub-tile" href="/bills.html" data-ck="rec-bills"><span class="hi">📜</span><b>법안 검색</b><small>제22대 발의 법안 22,237건 · 처리 단계까지</small></a><a class="hub-tile" href="/list.html" data-ck="rec-votes"><span class="hi">🗳</span><b>본회의 표결</b><small>가결 법안 표결 731건 · 의원별 찬성·반대·기권</small></a><a class="hub-tile" href="/money.html" data-ck="rec-money"><span class="hi">💰</span><b>재산 공개</b><small>국회의원 재산 순위 · 공직자윤리위원회 공개 기준</small></a><a class="hub-tile" href="/pledges.html" data-ck="rec-pledges"><span class="hi">📋</span><b>공약 기록</b><small>대통령·단체장 공약 원문</small></a><a class="hub-tile" href="/#h-rank" data-ck="rec-rank"><span class="hi">🏆</span><b>진짜 일하는 의원</b><small>발의·통과·출석·재산 순위(참고 지표)</small></a><a class="hub-tile" href="/#h-data" data-ck="rec-data"><span class="hi">📊</span><b>국회 데이터 한눈에</b><small>정당별 격차·표결 흐름</small></a><a class="hub-tile" href="/presidents.html" data-ck="rec-pres"><span class="hi">🇰🇷</span><b>역대 대통령</b><small>제13대~제21대 기록</small></a><a class="hub-tile" href="/data.html" data-ck="rec-api"><span class="hi">🧰</span><b>데이터 활용</b><small>기자·연구자·시민단체용 내려받기 안내</small></a></div>
-      <p class="source-note">기준일 2026.12.25 · 출처 열린국회정보·국회 의안정보시스템·공직자윤리위원회 공개 자료. 데이터·순위·정렬은 광고·후원·유료 기능에 따라 바뀌지 않습니다.</p>
+      <p class="source-note">기준일 2026.12.26 · 출처 열린국회정보·국회 의안정보시스템·공직자윤리위원회 공개 자료. 데이터·순위·정렬은 광고·후원·유료 기능에 따라 바뀌지 않습니다.</p>
     </div>
   <section class="tail">
     <div class="container">
@@ -302,9 +302,10 @@
       if (name.length >= 2) v = v.filter(function (x) { return (x.mine = x.title.indexOf(name) >= 0 || (x.tags || []).indexOf(name) >= 0); }).concat(v.filter(function (x) { return !x.mine; }));
       v.slice(0, 8).forEach(function (x) {
         var a = document.createElement("a"), img = document.createElement("img"), t = document.createElement("span");
-        a.className = "yt-card"; a.href = "https://www.youtube.com/watch?v=" + encodeURIComponent(x.id); a.target = "_blank"; a.rel = "noopener";
+        var sv = x.short === undefined ? x.title.indexOf("저녁 뉴스 비교") < 0 : x.short;
+        a.className = sv ? "yt-card sv" : "yt-card"; a.href = "https://www.youtube.com/watch?v=" + encodeURIComponent(x.id); a.target = "_blank"; a.rel = "noopener";
         a.setAttribute("data-ck", "yt-video");
-        img.loading = "lazy"; img.alt = ""; img.src = "https://i.ytimg.com/vi/" + encodeURIComponent(x.id) + "/mqdefault.jpg";
+        img.loading = "lazy"; img.alt = ""; img.src = "https://i.ytimg.com/vi/" + encodeURIComponent(x.id) + (sv ? "/sddefault.jpg" : "/mqdefault.jpg");
         a.appendChild(img);
         if (x.mine) { var m = document.createElement("em"); m.textContent = name + " 영상"; a.appendChild(m); }
         t.textContent = x.title; a.appendChild(t); row.appendChild(a);
@@ -361,8 +362,8 @@
     else window.addEventListener("load", start);
   })();
   </script>
-  <script src="/war.js?v=202612251032" defer></script>
-  <script src="/hub.js?v=202612251032" defer></script>
-  <script src="/motion.js?v=202612251032" defer></script>
+  <script src="/war.js?v=202612260157" defer></script>
+  <script src="/hub.js?v=202612260157" defer></script>
+  <script src="/motion.js?v=202612260157" defer></script>
 </body>
 </html>
